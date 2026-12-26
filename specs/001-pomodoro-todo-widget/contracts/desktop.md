@@ -14,7 +14,7 @@ App id: `io.github.pomogum.Pomogum` (also the name of the `.desktop` file). Only
 
 ## Panel icon
 
-- Shows a small bunny face, grey while a session is paused. The remaining time is the first line of the menu, and the tooltip.
+- Shows the logo, grey while a session is paused. The remaining time is the first line of the menu, and the tooltip.
 - Menu: the session name and exact time (not clickable), Show bunny or Hide bunny, Start / Pause / Resume, Quit.
 - Double click on GNOME, or single click on KDE, shows or hides the bunny.
 - Quit shows the bunny with "Quit the app?".

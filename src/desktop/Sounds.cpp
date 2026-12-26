@@ -7,7 +7,7 @@
 #include <QSoundEffect>
 
 namespace {
-constexpr int Fastest = 500;  // ms between two ticks, for sessions made shorter to try things
+constexpr int Fastest = 900;  // ms between two ticks, so they sound the same in the sped-up test sessions
 }
 
 Sounds::Sounds(Settings *settings, PomodoroTimer *timer, Day *day, QObject *parent)

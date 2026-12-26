@@ -102,4 +102,4 @@ Different from the picture on page 31, on purpose: the line with "Sounds" and "T
 
 Checked by recording the app in a private sound server: start, one tick per second of the clock, the pop when the time is up, start, and the end of the break. A running session with the tick on used about 0.1% of one processor core, measured for 25 seconds.
 
-Not checked yet: how it sounds on the user's speakers.
+After the user tried it: the logo replaced the bunny face in the panel, and the choices in "Look and sound" now stand in shared columns that fill the width. In a normal session the tick was recorded at one per second.

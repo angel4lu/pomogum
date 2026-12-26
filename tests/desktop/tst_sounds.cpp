@@ -105,10 +105,10 @@ private slots:
         settings->setLook("dark");  // any change of the settings updates the timer too
         timer->check();
         QCOMPARE(heard(), QStringList{});
-        QTest::qWait(520);
+        QTest::qWait(920);
         pass(1);
         QCOMPARE(heard(), QStringList{"tick"});
-        QTest::qWait(520);
+        QTest::qWait(920);
         timer->pause();
         pass(1);
         timer->start();

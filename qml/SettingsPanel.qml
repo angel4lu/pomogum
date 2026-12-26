@@ -105,11 +105,16 @@ Column {
     }
 
     Section {
+        id: look
         title: "Look and sound"
         endSpace: 14
+        // the three choices fill the width; the sounds stand in the same columns
+        readonly property int gap: Math.floor((width - choices.words) / 2 / Style.cell) * Style.cell
 
         Row {
-            spacing: Style.px(12)
+            id: choices
+            readonly property int words: children.reduce((sum, choice) => sum + choice.width, 0)
+            spacing: look.gap
             Repeater {
                 model: [["system", "System"], ["light", "Light"], ["dark", "Dark"]]
                 Choice {
@@ -167,7 +172,7 @@ Column {
             }
         }
         Row {
-            spacing: Style.px(28)
+            spacing: look.gap
             Choice {
                 label: "Sounds"
                 on: panel.settings.sounds

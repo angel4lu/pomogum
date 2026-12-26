@@ -75,6 +75,9 @@ qt_add_library(desktop STATIC
 )
 qt_add_resources(desktop sounds PREFIX /sounds BASE assets/sounds FILES
     assets/sounds/break.wav assets/sounds/pop.wav assets/sounds/start.wav assets/sounds/task.wav assets/sounds/tick.wav)
+set(LOGO assets/icons/512x512/io.github.pomogum.Pomogum.png)
+set_source_files_properties(${LOGO} PROPERTIES QT_RESOURCE_ALIAS logo.png)
+qt_add_resources(desktop logo PREFIX / FILES ${LOGO})
 find_library(XCB xcb REQUIRED)
 target_link_libraries(desktop PUBLIC core ui Qt6::DBus Qt6::Widgets PRIVATE Qt6::Multimedia ${XCB})
 

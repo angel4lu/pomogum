@@ -47,7 +47,7 @@ Use a copy of a file with your own notes in it as the log file.
 11. Repeat the five prototype checks: on top, see-through with clicks passing, dragging, fullscreen video, same position.
 12. Open the settings at every offered size, with the log on and off: never a scroll bar.
 13. Switch the system between light and dark; the bunny follows when set to System.
-14. The panel icon is a bunny face; its menu shows the time, and shows and hides the bunny.
+14. The panel icon is the logo, grey while paused; its menu shows the time, and shows and hides the bunny.
 15. Listen: a blip on Start, a bloop when a task is ticked, three notes after a break. Turn on Tick: one tick per second, only in a running focus session. Turn off Sounds: silence.
 16. Leave a session running for 25 minutes: less than 1% processor (`pidstat -p $(pgrep pomogum) 60 25`), and it ends within 1 second of a clock.
 

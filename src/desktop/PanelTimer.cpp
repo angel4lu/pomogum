@@ -1,45 +1,28 @@
 #include "PanelTimer.h"
 
-#include "art/BunnyArt.h"
 #include "core/PomodoroTimer.h"
 
+#include <QBitmap>
 #include <QPainter>
 #include <QWindow>
 
-namespace {
-
-// w fur, p pink, # line
-const QStringList Face{"....wwwwwww....",
-                       "..wwwwwwwwwww..",
-                       ".wwwwwwwwwwwww.",
-                       "wwwwwwwwwwwwwww",
-                       "wpwww#www#wwwpw",
-                       "wpwww#www#wwwpw",
-                       "wpwwwwwpwwwwwpw",
-                       "wpwwwww#wwwwwpw",
-                       "wpwwwwwwwwwwwpw",
-                       ".w.wwwwwwwww.w.",
-                       "....wwwwwww...."};
-
-}
-
+// The app's logo, as wide as the icon.
 QImage PanelTimer::picture(bool paused, int size)
 {
-    const QRgb fur = paused ? BunnyArt::Dark.fur : BunnyArt::Light.fur;
+    static const QImage logo = [] {
+        const QImage file = QImage(":/logo.png").convertToFormat(QImage::Format_ARGB32_Premultiplied);
+        return file.copy(QRegion(QBitmap::fromImage(file.createAlphaMask())).boundingRect());
+    }();
+    const QImage small = logo.scaledToWidth(size, Qt::SmoothTransformation);
     QImage out(size, size, QImage::Format_ARGB32_Premultiplied);
     out.fill(Qt::transparent);
-    QPainter p(&out);
-    const int cells = int(Face.first().size()), top = (cells - int(Face.size())) / 2;
-    // every edge on a whole screen pixel, so it stays sharp in every size
-    const auto edge = [&](int cell) { return int(std::lround(double(cell) * size / cells)); };
-    for (int y = 0; y < Face.size(); ++y)
-        for (int x = 0; x < cells; ++x) {
-            const QChar c = Face[y][x];
-            if (c == '.')
-                continue;
-            const QRgb color = c == '#' ? BunnyArt::Light.line : c == 'p' ? 0xffff9dbb : fur;
-            p.fillRect(QRect(QPoint(edge(x), edge(y + top)), QPoint(edge(x + 1) - 1, edge(y + top + 1) - 1)), QColor::fromRgba(color));
-        }
+    QPainter(&out).drawImage(0, (size - small.height()) / 2, small);
+    if (paused)
+        for (int y = 0; y < size; ++y)
+            for (int x = 0; x < size; ++x) {
+                const QRgb c = out.pixel(x, y);
+                out.setPixel(x, y, qRgba(qGray(c), qGray(c), qGray(c), qAlpha(c)));
+            }
     return out;
 }
 

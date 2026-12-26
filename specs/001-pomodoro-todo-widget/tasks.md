@@ -168,6 +168,7 @@ Asked by the user after trying it (2026-12-26):
 - [X] T081 [US4] Panel icon: only the bunny face, grey while paused, the time in the menu (`src/desktop/PanelTimer.cpp`), as the user chose
 - [X] T082 [US4] Logo A2 of `docs/design/30-logo-name-round-3.html` in `assets/icons/`, and the name **Pomogum**: app id `io.github.pomogum.Pomogum`, program `pomogum`, folders, texts, README and spec
 - [X] T083 [US4] Pixel sounds (FR-050) in `src/desktop/Sounds.h` and `.cpp`, files in `assets/sounds/` made by `docs/design/31-sounds.py`; one line with "Sounds" and "Tick" in `qml/SettingsPanel.qml`; tests in `tests/desktop/tst_sounds.cpp`
+- [X] T084 [US4] The logo as the panel icon (`src/desktop/PanelTimer.cpp`), "Sounds" and "Tick" in the same columns as "System" and "Light" (`qml/SettingsPanel.qml`), and one tick per second in sped-up test sessions too (`src/desktop/Sounds.cpp`)
 
 **Checkpoint**: everything in the spec is built.
 

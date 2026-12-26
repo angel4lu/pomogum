@@ -7,14 +7,14 @@
 class PomodoroTimer;
 class QWindow;
 
-// The bunny's face in the desktop's panel, with a small menu that shows the remaining time.
+// The logo in the desktop’s panel, with a small menu that shows the remaining time.
 class PanelTimer : public QObject
 {
     Q_OBJECT
 public:
     PanelTimer(PomodoroTimer *timer, QWindow *bunny, QObject *parent = nullptr);
 
-    // A small bunny face, grey while a session is paused. The time is in the menu. Always square.
+    // The logo, grey while a session is paused. The time is in the menu. Always square.
     static QImage picture(bool paused, int size);
 
 signals:
