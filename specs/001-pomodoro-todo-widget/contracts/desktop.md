@@ -4,7 +4,7 @@ App id: `io.github.pomodoro_bunny.PomodoroBunny` (also the name of the `.desktop
 
 | Feature | Interface | If it's missing |
 |---|---|---|
-| Window | X11 through XWayland: on top, tool window, no frame, mask = outline | The app says it needs XWayland and closes |
+| Window | X11 through XWayland: on top, tool window, no frame, mask = outline, `_GTK_FRAME_EXTENTS` = the empty part above the head | The app says it needs XWayland and closes |
 | Screen scale | `org.gnome.Mutter.DisplayConfig.GetCurrentState`, or the X11 text resolution | Scale 1 |
 | Dark mode, reduced motion | `org.freedesktop.portal.Settings`, `org.freedesktop.appearance` | Light, with motion |
 | Shortcuts | `org.freedesktop.host.portal.Registry`, then `org.freedesktop.portal.GlobalShortcuts` | No shortcuts |

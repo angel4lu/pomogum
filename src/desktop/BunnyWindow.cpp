@@ -10,6 +10,7 @@
 #include <QGuiApplication>
 #include <QQmlContext>
 #include <QScreen>
+#include <xcb/xcb.h>
 
 bool BunnyWindow::prepare()
 {
@@ -59,6 +60,7 @@ BunnyWindow::BunnyWindow(Settings *settings, Today *today, PomodoroTimer *timer,
     const QPoint corner(free.right() - BunnyArt::Wide * m_cell - 10 * m_cell, free.top() + 10 * m_cell);
     m_home = inside(settings->position().value_or(corner), BunnyArt::Shut * m_cell);
     makeRoom(m_stretch);
+    markHeadroom();
 }
 
 QRect BunnyWindow::freeArea() const
@@ -93,6 +95,25 @@ void BunnyWindow::applySize()
     m_cell = cell;
     emit cellChanged();
     makeRoom(m_stretch);
+    markHeadroom();
+}
+
+// Above the head there is only room for flying gum. The desktop must know that it's empty:
+// otherwise that part stops at the top panel, and the bunny can't be dragged all the way up.
+void BunnyWindow::markHeadroom()
+{
+    const auto *x11 = qGuiApp->nativeInterface<QNativeInterface::QX11Application>();
+    if (!x11)
+        return;
+    xcb_connection_t *display = x11->connection();
+    const char name[] = "_GTK_FRAME_EXTENTS";
+    auto *atom = xcb_intern_atom_reply(display, xcb_intern_atom(display, 0, sizeof name - 1, name), nullptr);
+    if (!atom)
+        return;
+    const uint32_t empty[] = {0, 0, uint32_t(BunnyArt::Top * m_cell), 0};  // left, right, top, bottom
+    xcb_change_property(display, XCB_PROP_MODE_REPLACE, xcb_window_t(winId()), atom->atom, XCB_ATOM_CARDINAL, 32, 4, empty);
+    xcb_flush(display);
+    free(atom);
 }
 
 QPoint BunnyWindow::inside(QPoint at, int height) const
@@ -101,8 +122,9 @@ QPoint BunnyWindow::inside(QPoint at, int height) const
     for (const QScreen *s : QGuiApplication::screens())
         if (s->geometry().contains(at + QPoint(BunnyArt::Wide, BunnyArt::Shut) * m_cell / 2))
             free = s->availableGeometry();
+    const int top = free.top() - BunnyArt::Top * m_cell;  // the head may touch the panel
     return {std::clamp(at.x(), free.left(), std::max(free.left(), free.right() + 1 - BunnyArt::Wide * m_cell)),
-            std::clamp(at.y(), free.top(), std::max(free.top(), free.bottom() + 1 - height))};
+            std::clamp(at.y(), top, std::max(top, free.bottom() + 1 - height))};
 }
 
 void BunnyWindow::place(QPoint at)

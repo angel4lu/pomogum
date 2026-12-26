@@ -26,4 +26,6 @@ set_tests_properties(tst_qml PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" 
 # the real window in an invisible GNOME session; skipped where GNOME is not installed
 add_test(NAME window_check COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/gnome-session.sh 1.5
     bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/window-check.sh $<TARGET_FILE:pomodoro-bunny>)
-set_tests_properties(window_check PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 70)
+add_test(NAME window_top COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/gnome-session.sh 1.5
+    bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/window-check.sh $<TARGET_FILE:pomodoro-bunny> top)
+set_tests_properties(window_check window_top PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 70)

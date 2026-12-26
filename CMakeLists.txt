@@ -70,7 +70,8 @@ qt_add_library(desktop STATIC
     src/desktop/Notifier.h src/desktop/Notifier.cpp
     src/desktop/ScreenScale.h src/desktop/ScreenScale.cpp
 )
-target_link_libraries(desktop PUBLIC core ui Qt6::DBus)
+find_library(XCB xcb REQUIRED)
+target_link_libraries(desktop PUBLIC core ui Qt6::DBus PRIVATE ${XCB})
 
 add_executable(pomodoro-bunny src/main.cpp)
 target_link_libraries(pomodoro-bunny PRIVATE desktop uiplugin)

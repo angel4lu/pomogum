@@ -52,6 +52,7 @@ private:
     void followScreen();
     void applySize();
     void place(QPoint at);
+    void markHeadroom();
     QPoint inside(QPoint at, int height) const;
 
     Settings *m_settings;

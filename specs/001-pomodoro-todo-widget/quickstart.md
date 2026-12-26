@@ -3,7 +3,7 @@
 ## Prepare (once)
 
 ```bash
-sudo apt install qt6-base-dev qt6-declarative-dev \
+sudo apt install qt6-base-dev qt6-declarative-dev libxcb1-dev \
   qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtquick-controls \
   qml6-module-qtquick-templates qml6-module-qttest
 ```
