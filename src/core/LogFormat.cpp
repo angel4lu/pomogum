@@ -154,6 +154,16 @@ std::optional<QByteArray> replaced(const QByteArray &file, const DayData &day)
     return before + write(day, lineEnd) + lineEnd;
 }
 
+QList<SessionData> ordered(QList<SessionData> sessions, QTime dayStart)
+{
+    const auto sinceStart = [dayStart](const SessionData &s) {
+        return (dayStart.secsTo(QTime::fromString(s.start, "HH:mm")) + 86400) % 86400;
+    };
+    std::stable_sort(sessions.begin(), sessions.end(),
+                     [&](const SessionData &a, const SessionData &b) { return sinceStart(a) < sinceStart(b); });
+    return sessions;
+}
+
 DayData merged(const DayData &file, const DayData &widget)
 {
     DayData out = file;

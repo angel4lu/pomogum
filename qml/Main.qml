@@ -14,7 +14,11 @@ Item {
     property string panel: settings.listOpen ? "list" : ""   // "", "list" or "settings"
     property string ask: ""            // "", "pause", "skip", "quit", or "end" while the gum flies
     property string before: ""         // where the settings go back to
-    readonly property string view: ask === "quit" ? ask : panel
+    property bool sure: false          // "Skip without logging?"
+    // what is asked right now; the log question comes from the timer, so it is back after a restart
+    readonly property string asked: ask === "quit" || ask === "end" ? ask
+        : timer.state === "asking" ? (sure ? "sure" : "log") : ask
+    readonly property string view: ["quit", "log", "sure"].includes(asked) ? asked : panel
     readonly property int raised: view === "settings" ? 24 : 0   // the settings start higher, where the timer is
     readonly property int offsetX: 6
     readonly property int offsetY: 14
@@ -64,6 +68,7 @@ Item {
 
     Component.onCompleted: viewChanged()
     onViewChanged: {
+        content.item?.keepTyped?.()      // what replaces the list may come while the user is typing
         if (panel !== "settings")
             settings.listOpen = panel === "list"
         if (view)
@@ -72,8 +77,8 @@ Item {
         content.contentY = 0
         moving = desk.visible
         Qt.callLater(refit)
-        if (view === "quit")
-            Qt.callLater(() => content.item.begin())
+        if (view === asked)
+            Qt.callLater(() => content.item?.begin?.())
     }
 
     // The tummy fits its content, in whole bunny pixels.
@@ -134,6 +139,8 @@ Item {
     Keys.onEscapePressed: event => {
         if (ask === "quit")
             stay()
+        else if (view === "log" || view === "sure")
+            sure = !sure
         else if (ask === "pause" || ask === "skip")
             answer(false)
         else if (panel === "settings")
@@ -155,7 +162,7 @@ Item {
         dark: Style.dark
         glasses: main.view === "settings"
 
-        readonly property bool blowing: main.timer.type === "focus" && main.timer.state !== "ready"
+        readonly property bool blowing: main.timer.type === "focus" && ["running", "paused"].includes(main.timer.state)
         readonly property int steps: main.desk.reducedMotion ? 10 : 100
         mood: main.ask === "end" || main.timer.gum ? BunnyPicture.Popped
             : main.timer.type === "short" ? BunnyPicture.Tea : main.timer.type === "long" ? BunnyPicture.Nap
@@ -218,6 +225,15 @@ Item {
         }
     }
 
+    function log(yes: bool) {
+        timer.answer(yes)
+        sure = false
+        // a missing file is told now, the question was in its place
+        if (!panel && ["missing", "unreadable"].includes(today.logState))
+            panel = "list"
+        timerPanel.focusMain()
+    }
+
     // Skip and Reset are written on the feet
     component Foot: PixelButton {
         bare: true
@@ -225,7 +241,7 @@ Item {
         height: Style.px(44)
         y: (main.offsetY + 102 + Math.round(main.stretch)) * main.u - height / 2
         visible: main.view !== "settings"
-        enabled: main.timer.state !== "ready" && !main.ask
+        enabled: main.timer.state !== "ready" && !main.asked
         underlined: hovered
     }
     Foot {
@@ -256,7 +272,7 @@ Item {
         height: 38 * main.u
         visible: main.view !== "settings"
         timer: main.timer
-        ask: main.ask
+        ask: main.asked
         onWantPause: main.question("pause")
         onKeepGoing: main.answer(false)
         onConfirmed: main.answer(true)
@@ -282,7 +298,7 @@ Item {
         dot: main.u
         pixelIcon: "gear"
         text: main.view === "settings" ? "Close settings" : "Settings"
-        enabled: !main.ask
+        enabled: !main.asked
         onClicked: main.panel === "settings" ? main.leaveSettings() : main.open("settings")
     }
     PixelButton {
@@ -307,7 +323,7 @@ Item {
         background0: main.view === "list" ? Style.tint : Style.fur
         pixelIcon: main.view === "settings" ? "back" : main.view === "list" ? "minus" : "plus"
         text: main.view === "settings" ? "Back" : main.view === "list" ? "Hide tasks" : "Show tasks"
-        enabled: main.ask !== "quit" && main.ask !== "end"
+        enabled: !["quit", "end", "log", "sure"].includes(main.asked)
         onClicked: main.panel === "settings" ? main.leaveSettings() : main.open("list")
     }
 
@@ -343,7 +359,7 @@ Item {
         Loader {
             id: loader
             width: content.width
-            sourceComponent: main.shown === "list" ? listView : main.shown === "settings" ? settingsView : main.shown === "quit" ? quitView : null
+            sourceComponent: ({list: listView, settings: settingsView, quit: quitView, log: logView, sure: sureView})[main.shown] ?? null
             onHeightChanged: Qt.callLater(main.refit)
         }
     }
@@ -396,6 +412,21 @@ Item {
             today: main.today
             settings: main.settings
             onChooseFile: main.desk.chooseFile()
+        }
+    }
+    Component {
+        id: logView
+        LogQuestion {
+            timer: main.timer
+            onLogIt: main.log(true)
+            onSkipIt: main.sure = true
+        }
+    }
+    Component {
+        id: sureView
+        SkipQuestion {
+            onBack: main.sure = false
+            onSkipIt: main.log(false)
         }
     }
     Component {

@@ -12,7 +12,7 @@ Column {
     readonly property int tasks: today.day.taskCount
     readonly property string tasksText: {
         const some = tasks === 1 ? "task" : tasks + " tasks"
-        if (!tasks)
+        if (!tasks && !(today.logState !== "off" && today.hasUnsaved()))
             return ""
         switch (today.logState) {
         case "connected": return "Your tasks are saved."
@@ -22,6 +22,7 @@ Column {
         }
     }
     readonly property string sessionText: timer.state === "ready" ? ""
+        : timer.state === "asking" ? "The log question will wait for you."
         : timer.type === "focus" ? "This session will stop and won’t be logged." : "This break will stop."
     readonly property var lines: {
         const some = [sessionText, tasksText].filter(Boolean)

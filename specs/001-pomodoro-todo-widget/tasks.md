@@ -116,13 +116,13 @@
 
 **Independent Test**: quickstart.md, checks 9–10.
 
-- [ ] T050 [P] [US3] Extend `tests/core/tst_timer.cpp` and `tests/core/tst_logfile.cpp`: the Asking state, no start while asking, turning the log off while asking, a session that began yesterday, order of sessions, ` · ` inside names and notes
-- [ ] T051 [US3] Add Asking to `src/core/PomodoroTimer.cpp` and the typed name and note to `src/core/TimerStore.cpp`
-- [ ] T052 [US3] Add saving a session to the section of the day it started in `src/core/LogFile.cpp`
-- [ ] T053 [US3] Create `qml/LogQuestion.qml`: name, optional note, Log it (Enter), Skip it (Escape), "Skip without logging?" with Go back preselected and typed text kept; it opens after the burst
-- [ ] T054 [US3] Add "The log question will wait for you" to `qml/QuitQuestion.qml`, and bring the question back when the app opens
-- [ ] T055 [P] [US3] Write `tests/qml/tst_logquestion.qml`: both answers, Go back, Enter and Escape, and gum that stays until the answer
-- [ ] T056 [US3] Run quickstart checks 9–10, compare with the design page, and add the results to `design-review.md`
+- [X] T050 [P] [US3] Extend `tests/core/tst_timer.cpp` and `tests/core/tst_logfile.cpp`: the Asking state, no start while asking, turning the log off while asking, a session that began yesterday, order of sessions, ` · ` inside names and notes
+- [X] T051 [US3] Add Asking to `src/core/PomodoroTimer.cpp` and the typed name and note to `src/core/TimerStore.cpp`
+- [X] T052 [US3] Add saving a session to the section of the day it started in `src/core/LogFile.cpp`
+- [X] T053 [US3] Create `qml/LogQuestion.qml`: name, optional note, Log it (Enter), Skip it (Escape), "Skip without logging?" with Go back preselected and typed text kept; it opens after the burst
+- [X] T054 [US3] Add "The log question will wait for you" to `qml/QuitQuestion.qml`, and bring the question back when the app opens
+- [X] T055 [P] [US3] Write `tests/qml/tst_logquestion.qml`: both answers, Go back, Enter and Escape, and gum that stays until the answer
+- [X] T056 [US3] Run quickstart checks 9–10, compare with the design page, and add the results to `design-review.md`
 
 **Checkpoint**: the log file is a full record of the day.
 

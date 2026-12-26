@@ -5,7 +5,7 @@ import Bunny.Controls
 Item {
     id: panel
     required property var timer
-    property string ask: ""            // "", "pause", "skip", "quit" or "end"
+    property string ask: ""            // "", "pause", "skip", "quit", "end", "log" or "sure"
     signal wantPause()
     signal keepGoing()
     signal confirmed()
@@ -166,8 +166,17 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
-            text: ({pause: "Pause this session?", skip: "Skip this session?", quit: "Quit the app?", end: "Time’s up!"})[panel.ask] ?? panel.timer.name
+            text: ({pause: "Pause this session?", skip: "Skip this session?", quit: "Quit the app?", end: "Time’s up!",
+                    log: "Log this session?", sure: "Skip without logging?"})[panel.ask] ?? panel.timer.name
             Accessible.role: panel.ask ? Accessible.AlertMessage : Accessible.StaticText
+        }
+
+        PixelText {
+            visible: panel.ask === "log" || panel.ask === "sure"
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            color: Style.mute
+            text: panel.timer.typeName + ", " + panel.timer.span
         }
 
         Row {
@@ -195,7 +204,7 @@ Item {
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
             spacing: Style.px(6)
-            visible: panel.ask !== "quit" && panel.ask !== "end"
+            visible: !["quit", "end", "log", "sure"].includes(panel.ask)
             PixelButton {
                 id: main
                 objectName: "mainButton"

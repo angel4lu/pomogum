@@ -46,6 +46,7 @@ public:
     QString name() const { return m_name; }
     void setName(const QString &name);  // empty goes back to the default
     QString dateText() const;
+    void addSession(const SessionData &session);
     int taskCount() const { return data().taskCount(); }
 
     // Each returns whether it did something.

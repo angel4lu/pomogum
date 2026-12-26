@@ -17,9 +17,11 @@ TimerStore::TimerStore(PomodoroTimer *timer, const QString &file, QObject *paren
     m_later.setInterval(500);
     connect(&m_later, &QTimer::timeout, this, &TimerStore::save);
     connect(timer, &PomodoroTimer::changed, this, [this] {
-        // typing a name can wait a moment, everything else is saved at once
+        // typing can wait a moment, everything else is saved at once
         TimerData renamed = m_saved;
         renamed.name = m_timer->data().name;
+        renamed.typedName = m_timer->data().typedName;
+        renamed.typedNote = m_timer->data().typedNote;
         if (renamed == m_timer->data())
             m_later.start();
         else
@@ -40,8 +42,9 @@ bool TimerStore::save()
     if (t == m_saved)
         return true;
     const QJsonObject json{{"state", t.state}, {"type", t.type}, {"name", t.name}, {"minutes", t.minutes},
-                           {"endsAt", t.endsAt}, {"remaining", t.remaining}, {"startedAt", t.startedAt},
-                           {"focusDone", t.focusDone}, {"gum", t.gum}};
+                           {"endsAt", t.endsAt}, {"remaining", t.remaining}, {"startedAt", t.startedAt}, {"endedAt", t.endedAt},
+                           {"focusDone", t.focusDone}, {"gum", t.gum},
+                           {"typedName", t.typedName}, {"typedNote", t.typedNote}};
     QDir().mkpath(QFileInfo(m_file).path());
     QSaveFile file(m_file);
     if (!file.open(QIODevice::WriteOnly) || file.write(QJsonDocument(json).toJson()) < 0 || !file.commit()) {
@@ -61,11 +64,14 @@ TimerData TimerStore::read(const QString &path)
     const TimerData t{.state = json["state"].toString(), .type = json["type"].toString(), .name = json["name"].toString(),
                       .minutes = json["minutes"].toInt(), .endsAt = json["endsAt"].toInteger(),
                       .remaining = json["remaining"].toInteger(), .startedAt = json["startedAt"].toInteger(),
-                      .focusDone = json["focusDone"].toInt(), .gum = json["gum"].toBool()};
-    const bool ready = t.state == "ready", running = t.state == "running", paused = t.state == "paused";
-    const bool known = (ready || running || paused) && (t.type == "focus" || t.type == "short" || t.type == "long");
+                      .endedAt = json["endedAt"].toInteger(),
+                      .focusDone = json["focusDone"].toInt(), .gum = json["gum"].toBool(),
+                      .typedName = json["typedName"].toString(), .typedNote = json["typedNote"].toString()};
+    const bool ready = t.state == "ready", running = t.state == "running", paused = t.state == "paused", asking = t.state == "asking";
+    const bool known = (ready || running || paused || asking) && (t.type == "focus" || t.type == "short" || t.type == "long");
     const bool length = (ready && !t.minutes) || (t.minutes >= Settings::least(t.type) && t.minutes <= Settings::most(t.type));
-    if (!known || !length || t.focusDone < 0 || t.focusDone > 4 || (running && t.endsAt <= 0) || (paused && t.remaining <= 0))
+    if (!known || !length || t.focusDone < 0 || t.focusDone > 4 || (running && t.endsAt <= 0) || (paused && t.remaining <= 0)
+        || (asking && (t.startedAt <= 0 || t.endedAt < t.startedAt)))
         return {};
     return t;
 }

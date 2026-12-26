@@ -12,7 +12,9 @@ Today::Today(Settings *settings, Clock clock, QObject *parent)
     connect(&m_log, &LogFile::loaded, this, [this](const DayData &found) {
         if (found.date != m_clock.date())
             return;
-        const DayData both = LogFormat::merged(found, m_day.data());
+        DayData both = LogFormat::merged(found, m_day.data());
+        if (!m_day.data().sessions.isEmpty())
+            both.sessions = LogFormat::ordered(both.sessions, m_settings->dayStart());
         if (both != m_day.data())
             m_day.reset(both);
         if (both != found)
@@ -47,6 +49,20 @@ void Today::dayChanged(QDate, QDate to)
     m_log.flush();  // if the file is missing, yesterday waits in the log until it is back
     m_day.reset({.date = to});
     m_log.load(to);
+}
+
+void Today::logSession(const QDateTime &start, const QDateTime &end, const QString &typeName, const QString &name, const QString &note)
+{
+    if (m_log.state() == LogFile::Off)
+        return;
+    m_clock.check();
+    const SessionData session{start.toString("HH:mm"), end.toString("HH:mm"), typeName, LogFormat::clean(name), LogFormat::clean(note)};
+    const QDate date = DayClock::dateAt(start, m_settings->dayStart());
+    if (date == m_clock.date())
+        m_day.addSession(session);
+    else
+        m_log.addSession(date, session);
+    m_log.flush();
 }
 
 QString Today::logState() const

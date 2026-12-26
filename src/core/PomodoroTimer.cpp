@@ -27,7 +27,7 @@ int PomodoroTimer::most() const { return Settings::most(m_now.type); }
 
 qint64 PomodoroTimer::remaining() const
 {
-    const qint64 left = m_now.state == "running" ? m_now.endsAt - now() : m_now.state == "paused" ? m_now.remaining : length();
+    const qint64 left = m_now.state == "running" ? m_now.endsAt - now() : m_now.state != "ready" ? m_now.remaining : length();
     return std::clamp<qint64>(left, 0, length());
 }
 
@@ -63,7 +63,7 @@ void PomodoroTimer::check()
         return;
     }
     const QString type = m_now.type, name = this->name();
-    next(type == "focus");
+    finish(true);
     emit ended(type, name, over > LateMs);
 }
 
@@ -87,7 +87,7 @@ void PomodoroTimer::setMinutes(int minutes)
 
 void PomodoroTimer::start()
 {
-    if (m_now.state == "running")
+    if (m_now.state == "running" || m_now.state == "asking")
         return;
     if (m_now.state == "ready") {
         m_now.minutes = minutes();
@@ -114,13 +114,13 @@ void PomodoroTimer::pause()
 void PomodoroTimer::skip()
 {
     check();
-    if (m_now.state != "ready")
-        next(false);
+    if (m_now.state == "running" || m_now.state == "paused")
+        finish(false);
 }
 
 void PomodoroTimer::reset()
 {
-    if (m_now.state == "ready")
+    if (m_now.state != "running" && m_now.state != "paused")
         return;
     m_now.state = "ready";
     m_now.endsAt = m_now.remaining = m_now.startedAt = 0;
@@ -129,16 +129,78 @@ void PomodoroTimer::reset()
     update();
 }
 
+QString PomodoroTimer::nextType() const
+{
+    return m_now.type != "focus" ? "focus" : m_now.focusDone >= Cycle ? "long" : "short";
+}
+
+// The session is over, by itself (`full`) or with Skip. A skipped one counts for the squares too.
+void PomodoroTimer::finish(bool full)
+{
+    if (m_now.type == "focus")
+        m_now.focusDone = std::min(Cycle, m_now.focusDone + 1);
+    const bool gum = full && m_now.type == "focus";
+    if (!m_asks)
+        return next(gum);
+    m_now.remaining = full ? 0 : remaining();
+    m_now.endedAt = full ? m_now.endsAt : now();
+    m_now.endsAt = 0;
+    m_now.gum = gum;
+    m_now.typedName = name();
+    m_now.typedNote.clear();
+    m_now.state = "asking";
+    update();
+}
+
+void PomodoroTimer::answer(bool log)
+{
+    if (m_now.state != "asking")
+        return;
+    if (log) {
+        const QString typed = m_now.typedName.simplified();
+        emit logged(QDateTime::fromMSecsSinceEpoch(m_now.startedAt), QDateTime::fromMSecsSinceEpoch(m_now.endedAt),
+                    typeName(), typed.isEmpty() ? typeName() : typed, m_now.typedNote.simplified());
+    }
+    next(false);
+}
+
+void PomodoroTimer::setAsks(bool asks)
+{
+    m_asks = asks;
+    if (!asks)
+        answer(false);
+}
+
+void PomodoroTimer::setTypedName(const QString &name)
+{
+    if (m_now.state != "asking" || name == m_now.typedName)
+        return;
+    m_now.typedName = name;
+    emit changed();
+}
+
+void PomodoroTimer::setTypedNote(const QString &note)
+{
+    if (m_now.state != "asking" || note == m_now.typedNote)
+        return;
+    m_now.typedNote = note;
+    emit changed();
+}
+
+QString PomodoroTimer::span() const
+{
+    if (m_now.state != "asking")
+        return {};
+    const auto time = [](qint64 ms) { return QDateTime::fromMSecsSinceEpoch(ms).toString("HH:mm"); };
+    return time(m_now.startedAt) + " to " + time(m_now.endedAt);
+}
+
 void PomodoroTimer::next(bool gum)
 {
     TimerData ready;
     ready.gum = gum;
-    if (m_now.type == "focus") {
-        ready.focusDone = std::min(Cycle, m_now.focusDone + 1);
-        ready.type = ready.focusDone == Cycle ? "long" : "short";
-    } else {
-        ready.focusDone = m_now.type == "long" ? 0 : m_now.focusDone;
-    }
+    ready.type = nextType();
+    ready.focusDone = m_now.type == "long" ? 0 : m_now.focusDone;
     m_now = ready;
     update();
 }
@@ -147,7 +209,9 @@ void PomodoroTimer::restore(const TimerData &data)
 {
     m_now = data;
     if (m_now.state == "running" && m_now.endsAt <= now())
-        next(m_now.type == "focus");
+        finish(true);
+    else if (m_now.state == "asking" && !m_asks)
+        next(false);
     else
         update();
 }

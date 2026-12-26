@@ -3,6 +3,7 @@
 #include "DayData.h"
 
 #include <QByteArray>
+#include <QTime>
 #include <optional>
 
 // The text format of the log file: specs/001-pomodoro-todo-widget/contracts/log-file.md
@@ -24,6 +25,7 @@ std::optional<DayData> read(const QByteArray &section, QDate date);  // nothing 
 std::optional<QByteArray> replaced(const QByteArray &file, const DayData &day);
 
 // Both days in one, without repeating tasks that are in both. The first one leads.
+QList<SessionData> ordered(QList<SessionData> sessions, QTime dayStart);  // by start time, in a day that starts then
 DayData merged(const DayData &file, const DayData &widget);
 
 }

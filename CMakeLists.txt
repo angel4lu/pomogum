@@ -53,8 +53,8 @@ qt_add_qml_module(ui
     OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/Bunny
     DEPENDENCIES TARGET controls
     QML_FILES
-        qml/EditLine.qml qml/Main.qml qml/Notice.qml qml/PhaseGroup.qml qml/QuitQuestion.qml
-        qml/SettingsPanel.qml qml/TaskList.qml qml/TaskRow.qml qml/TimerPanel.qml
+        qml/EditLine.qml qml/LogQuestion.qml qml/Main.qml qml/Notice.qml qml/PhaseGroup.qml qml/QuitQuestion.qml
+        qml/SettingsPanel.qml qml/SkipQuestion.qml qml/TaskList.qml qml/TaskRow.qml qml/TimerPanel.qml
     SOURCES
         src/art/BunnyArt.h src/art/BunnyArt.cpp
         src/art/BunnyItem.h src/art/BunnyItem.cpp

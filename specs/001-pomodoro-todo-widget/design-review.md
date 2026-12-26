@@ -37,3 +37,15 @@ Not checked yet: real sleep of the computer (only simulated), and hearing the so
 Differences on purpose:
 - Gum that would be cut by the edge of the window is left out while it flies.
 - The explanation of the four squares is a pixel box instead of the browser's tooltip.
+
+## Story 3: log question (2026-12-25, light)
+
+| View | Result |
+|---|---|
+| "Log this session?" with gum on the face | Same |
+| "Skip without logging?" | Same |
+| Quit while the question is open | Same |
+
+Also checked in the invisible GNOME session: the question and the typed note come back after quitting with × and after `kill -9`, and one logged session appears once in the file, with the existing notes unchanged.
+
+Not checked yet: starting with the shortcut while the question is open (quickstart check 10). The shortcuts come with story 4; the timer itself already refuses to start.

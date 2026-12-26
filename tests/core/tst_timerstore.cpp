@@ -16,9 +16,11 @@ class TestTimerStore : public QObject
 
     QString file() const { return dir->filePath("deep/folder/timer.json"); }
     // like opening the app; the old one is simply gone, as after a crash
+    bool asks = false;
     void open()
     {
         timer = std::make_unique<PomodoroTimer>(settings.get(), [this] { return time; });
+        timer->setAsks(asks);
         store = std::make_unique<TimerStore>(timer.get(), file());
     }
     void write(const QByteArray &text)
@@ -34,6 +36,7 @@ class TestTimerStore : public QObject
 private slots:
     void init()
     {
+        asks = false;
         store.reset();
         timer.reset();
         dir = std::make_unique<QTemporaryDir>();
@@ -89,6 +92,31 @@ private slots:
         QCOMPARE(timer->left(), 25 * 60);
     }
 
+    void theQuestionComesBack()
+    {
+        asks = true;
+        open();
+        timer->start();
+        time = time.addSecs(7200);
+        open();  // it ended while the app was closed
+        QCOMPARE(timer->state(), "asking");
+        QCOMPARE(timer->span(), "09:00 to 09:25");
+        timer->setTypedName("Papers");
+        timer->setTypedNote("two done");
+        store->save();
+        time = time.addDays(1);
+        open();
+        QCOMPARE(timer->state(), "asking");
+        QCOMPARE(timer->span(), "09:00 to 09:25");
+        QCOMPARE(timer->typedName(), "Papers");
+        QCOMPARE(timer->typedNote(), "two done");
+        QCOMPARE(timer->focusDone(), 1);
+        asks = false;  // the log was turned off meanwhile
+        open();
+        QCOMPARE(timer->state(), "ready");
+        QCOMPARE(timer->type(), "short");
+    }
+
     void nameIsSavedSoon()
     {
         timer->setName("Thesis");
@@ -103,6 +131,7 @@ private slots:
         QTest::newRow("unknown state") << json("{'state': 'flying', 'type': 'focus'}");
         QTest::newRow("no end") << json("{'state': 'running', 'type': 'focus', 'minutes': 25}");
         QTest::newRow("no length") << json("{'state': 'running', 'type': 'focus', 'endsAt': 99999999999999}");
+        QTest::newRow("question without times") << json("{'state': 'asking', 'type': 'focus', 'minutes': 25}");
         QTest::newRow("too long") << json("{'state': 'ready', 'type': 'short', 'minutes': 700}");
         QTest::newRow("too many squares") << json("{'state': 'ready', 'type': 'short', 'focusDone': 9}");
     }

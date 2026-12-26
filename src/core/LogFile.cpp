@@ -23,13 +23,14 @@ void LogFile::setPath(const QString &path)
     m_soon.stop();
     if (path.isEmpty()) {
         m_waiting.clear();
+        m_late.clear();
         m_watch.stop();
         setState(Off);
     } else {
         m_watch.start();
         QByteArray content;
         setState(readFile(content) ? Connected : Missing);
-        if (!m_waiting.isEmpty())
+        if (hasUnsaved())
             m_soon.start();
     }
 }
@@ -98,6 +99,15 @@ void LogFile::save(const DayData &day)
         m_soon.start();
 }
 
+void LogFile::addSession(QDate date, const SessionData &session)
+{
+    if (m_state == Off)
+        return;
+    m_late[date] << session;
+    if (!m_soon.isActive())
+        m_soon.start();
+}
+
 bool LogFile::flush()
 {
     m_soon.stop();
@@ -106,7 +116,7 @@ bool LogFile::flush()
     if (!readWanted())
         return false;
     for (int tries = 0; tries < 5; ++tries) {
-        if (m_waiting.isEmpty())
+        if (!hasUnsaved())
             return true;
         QByteArray was;
         if (!readFile(was))
@@ -128,6 +138,20 @@ bool LogFile::flush()
             }
             now = *next;
         }
+        for (auto it = m_late.cbegin(); it != m_late.cend(); ++it) {
+            DayData day{.date = it.key()};
+            const LogFormat::Place place = LogFormat::find(now, it.key());
+            if (place.kind == LogFormat::Place::Found)
+                if (const auto old = LogFormat::read(now.sliced(place.start, place.length), it.key()))
+                    day = *old;
+            day.sessions << it.value();
+            const auto next = LogFormat::replaced(now, day);  // refuses a section it can't understand
+            if (!next) {
+                setState(Unreadable);
+                return false;
+            }
+            now = *next;
+        }
         if (now != was) {
             if (beforeReplace)
                 beforeReplace();
@@ -143,6 +167,7 @@ bool LogFile::flush()
         for (auto it = m_waiting.cbegin(); it != m_waiting.cend(); ++it)
             m_known << it.key();
         m_waiting.clear();
+        m_late.clear();
         setState(Connected);
         return true;
     }

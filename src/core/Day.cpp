@@ -151,6 +151,12 @@ bool Day::removePhase(int phase)
     return true;
 }
 
+void Day::addSession(const SessionData &session)
+{
+    m_sessions << session;  // sessions are answered one after the other, so this is their order
+    emit edited();
+}
+
 void Day::setOpen(int phase, bool open)
 {
     if (!has(phase) || m_phases[phase].open == open)

@@ -228,6 +228,82 @@ private slots:
         QCOMPARE(timer->left(), 5 * 60);
     }
 
+    void asksWhenTheLogIsOn()
+    {
+        QSignalSpy logged(timer.get(), &PomodoroTimer::logged);
+        timer->setAsks(true);
+        timer->setName("Papers");
+        timer->start();
+        pass(600);
+        timer->pause();
+        pass(600);
+        timer->start();
+        pass(900);
+        QCOMPARE(timer->state(), "asking");
+        QCOMPARE(timer->type(), "focus");
+        QCOMPARE(timer->nextType(), "short");
+        QCOMPARE(timer->span(), "09:00 to 09:35");  // the pause is part of it
+        QCOMPARE(timer->left(), 0);
+        QCOMPARE(timer->focusDone(), 1);
+        QVERIFY(timer->gum());
+        // nothing but an answer goes on
+        timer->start();
+        timer->pause();
+        timer->skip();
+        timer->reset();
+        pass(7200);
+        QCOMPARE(timer->state(), "asking");
+        QCOMPARE(timer->focusDone(), 1);
+        QCOMPARE(timer->typedName(), "Papers");
+        timer->setTypedName("Key papers");
+        timer->setTypedNote("  two  done ");
+        timer->answer(true);
+        QCOMPARE(logged.size(), 1);
+        QCOMPARE(logged[0][0].toDateTime().time(), QTime(9, 0));
+        QCOMPARE(logged[0][1].toDateTime().time(), QTime(9, 35));
+        QCOMPARE(logged[0][2].toString(), "Focus");
+        QCOMPARE(logged[0][3].toString(), "Key papers");
+        QCOMPARE(logged[0][4].toString(), "two done");
+        QCOMPARE(timer->state(), "ready");
+        QCOMPARE(timer->type(), "short");
+        QVERIFY(!timer->gum());
+        timer->answer(true);
+        QCOMPARE(logged.size(), 1);
+    }
+
+    void asksAfterSkipAndBreaks()
+    {
+        QSignalSpy logged(timer.get(), &PomodoroTimer::logged);
+        timer->setAsks(true);
+        timer->start();
+        pass(60);
+        timer->skip();
+        QCOMPARE(timer->state(), "asking");
+        QCOMPARE(timer->span(), "09:00 to 09:01");
+        QVERIFY(!timer->gum());
+        timer->answer(false);
+        QCOMPARE(logged.size(), 0);
+        finish();
+        QCOMPARE(timer->state(), "asking");
+        QCOMPARE(timer->type(), "short");
+        timer->setTypedName("");
+        timer->answer(true);
+        QCOMPARE(logged[0][3].toString(), "Short break");  // an empty name is the type
+        QCOMPARE(timer->type(), "focus");
+        QCOMPARE(timer->focusDone(), 1);
+    }
+
+    void turningTheLogOffClosesTheQuestion()
+    {
+        QSignalSpy logged(timer.get(), &PomodoroTimer::logged);
+        timer->setAsks(true);
+        finish();
+        timer->setAsks(false);
+        QCOMPARE(timer->state(), "ready");
+        QCOMPARE(timer->type(), "short");
+        QCOMPARE(logged.size(), 0);
+    }
+
     void ticksByItself()
     {
         PomodoroTimer quick(settings.get(), systemTime, 60);  // a minute lasts 60 ms

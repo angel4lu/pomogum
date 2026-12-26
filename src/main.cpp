@@ -70,6 +70,10 @@ int main(int argc, char *argv[])
     Settings settings(testing ? folder.absoluteFilePath("settings.ini") : Settings::defaultFile());
     Today today(&settings);
     PomodoroTimer timer(&settings, systemTime, options.isSet(quick) ? 1000 : 60'000);
+    const auto ask = [&] { timer.setAsks(today.logState() != "off"); };
+    ask();
+    QObject::connect(&today, &Today::logChanged, &timer, ask);
+    QObject::connect(&timer, &PomodoroTimer::logged, &today, &Today::logSession);
     TimerStore store(&timer, testing ? folder.absoluteFilePath("timer.json") : TimerStore::defaultFile());
     DesktopSettings desktop;
     Notifier notifier(Name);
@@ -80,7 +84,7 @@ int main(int argc, char *argv[])
     QObject::connect(&only, &OnlyOne::asked, &window, &BunnyWindow::showBunny);
     QObject::connect(&notifier, &Notifier::clicked, &window, &BunnyWindow::showBunny);
     QObject::connect(&timer, &PomodoroTimer::ended, &notifier, [&](const QString &type, const QString &name) {
-        notifier.sessionEnded(type, name, timer.type());
+        notifier.sessionEnded(type, name, timer.state() == "asking" ? timer.nextType() : timer.type());
     });
     QObject::connect(&app, &QCoreApplication::aboutToQuit, &today, [&] {
         today.saveNow();

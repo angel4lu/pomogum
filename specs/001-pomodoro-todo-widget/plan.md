@@ -97,7 +97,7 @@ qml/
 ├── Main.qml             # the bunny and what is in its tummy
 ├── TimerPanel.qml
 ├── TaskList.qml, PhaseGroup.qml, TaskRow.qml, EditLine.qml
-├── LogQuestion.qml, QuitQuestion.qml, Notice.qml
+├── LogQuestion.qml, SkipQuestion.qml, QuitQuestion.qml, Notice.qml
 ├── SettingsPanel.qml
 └── controls/            # PixelButton, PixelCheck, PixelField, Stepper, PixelScrollBar, Section, colours and sizes
 assets/                  # fonts, app icon, .desktop file

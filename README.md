@@ -2,7 +2,7 @@
 
 A small always-on-top desktop widget that combines a **daily to-do list organised in phases** with a **focus/break timer**, held by a retro pixel bunny that blows bubblegum while you focus. It can also keep a log in any text file you choose.
 
-> **Status:** parts 1 and 2 of 4 work: today's tasks, the log file for tasks, and the timer. Logging sessions comes next.
+> **Status:** parts 1 to 3 of 4 work: today's tasks, the timer, and the log file for tasks and sessions. Dark mode, sizes and the panel timer come next.
 
 ## Features (planned)
 
@@ -68,4 +68,4 @@ This project uses [Spec Kit](https://github.com/github/spec-kit):
 4. Design: final look ✅, small window test on the desktop ✅
 5. `/speckit-plan`: technology and architecture ✅
 6. `/speckit-tasks`: task list ✅
-7. `/speckit-implement`: build it, one story at a time (tasks and log ✅, timer ✅, log question, presence)
+7. `/speckit-implement`: build it, one story at a time (tasks and log ✅, timer ✅, log question ✅, presence)

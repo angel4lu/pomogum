@@ -39,6 +39,9 @@ public:
         m_today = std::make_unique<Today>(m_settings.get(), [] { return QDateTime({2026, 12, 25}, {10, 42}); });
         m_time = QDateTime({2026, 12, 25}, {10, 42});
         m_timer = std::make_unique<PomodoroTimer>(m_settings.get(), [this] { return m_time; });
+        m_timer->setAsks(false);
+        QObject::connect(m_today.get(), &Today::logChanged, m_timer.get(), [this] { m_timer->setAsks(m_today->logState() != "off"); });
+        QObject::connect(m_timer.get(), &PomodoroTimer::logged, m_today.get(), &Today::logSession);
         QQmlEngine::setObjectOwnership(m_timer.get(), QQmlEngine::CppOwnership);
         QQmlEngine::setObjectOwnership(m_today.get(), QQmlEngine::CppOwnership);
         QQmlEngine::setObjectOwnership(m_settings.get(), QQmlEngine::CppOwnership);
