@@ -22,57 +22,52 @@ Column {
         color: Style.mute
     }
 
-    // a box with its words beside it
-    component Choice: Item {
-        id: choice
+    // every line: its name on the left, its control on the right
+    component Line: Item {
+        id: line
         required property string label
-        required property bool on
-        property int role: Accessible.CheckBox
-        signal picked()
-        width: words.x + words.width
-        height: Style.px(32)
-        PixelCheck {
-            id: pick
+        default property alias control: place.data
+        width: parent.width
+        height: Style.px(36)
+        PixelText { anchors.verticalCenter: parent.verticalCenter; text: line.label }
+        Item {
+            id: place
+            anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            text: choice.label
-            Accessible.role: choice.role
-            checked: choice.on
+            width: childrenRect.width
+            height: childrenRect.height
+        }
+    }
+    component Switch: Line {
+        id: turn
+        required property bool on
+        signal picked()
+        MouseArea {
+            parent: turn
+            anchors.fill: parent
+            z: -1
+            cursorShape: Qt.PointingHandCursor
+            onClicked: box.click()
+        }
+        PixelCheck {
+            id: box
+            text: turn.label
+            checked: turn.on
             onClicked: {
-                choice.picked()
-                checked = Qt.binding(() => choice.on)
+                turn.picked()
+                checked = Qt.binding(() => turn.on)
             }
         }
-        PixelText {
-            id: words
-            anchors.left: pick.right
-            anchors.leftMargin: Style.px(6)
-            anchors.verticalCenter: parent.verticalCenter
-            text: choice.label
-        }
-        MouseArea { anchors.fill: words; cursorShape: Qt.PointingHandCursor; onClicked: pick.click() }
     }
 
     Section {
         first: true
         title: "Log"
 
-        Item {
-            width: parent.width
-            height: Style.px(36)
-            PixelText { anchors.verticalCenter: parent.verticalCenter; text: "Keep a log" }
-            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: keep.click() }
-            PixelCheck {
-                id: keep
-                objectName: "keepLog"
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                text: "Keep a log"
-                checked: panel.settings.logOn
-                onClicked: {
-                    panel.today.keepLog(!panel.settings.logOn)
-                    checked = Qt.binding(() => panel.settings.logOn)
-                }
-            }
+        Switch {
+            label: "Keep a log"
+            on: panel.settings.logOn
+            onPicked: panel.today.keepLog(!panel.settings.logOn)
         }
         Item {
             visible: panel.settings.logOn
@@ -105,34 +100,20 @@ Column {
     }
 
     Section {
-        id: look
         title: "Look and sound"
-        endSpace: 14
-        // the three choices fill the width; the sounds stand in the same columns
-        readonly property int gap: Math.floor((width - choices.words) / 2 / Style.cell) * Style.cell
 
-        Row {
-            id: choices
-            readonly property int words: children.reduce((sum, choice) => sum + choice.width, 0)
-            spacing: look.gap
-            Repeater {
-                model: [["system", "System"], ["light", "Light"], ["dark", "Dark"]]
-                Choice {
-                    required property var modelData
-                    label: modelData[1]
-                    on: panel.settings.look === modelData[0]
-                    role: Accessible.RadioButton
-                    onPicked: panel.settings.look = modelData[0]
-                }
+        Line {
+            label: "Theme"
+            PixelChoice {
+                label: "Theme"
+                options: [["system", "System"], ["light", "Light"], ["dark", "Dark"]]
+                value: panel.settings.look
+                onPicked: value => panel.settings.look = value
             }
         }
-        Item {
-            width: parent.width
-            height: Style.px(36)
-            PixelText { anchors.verticalCenter: parent.verticalCenter; text: "Size" }
+        Line {
+            label: "Size"
             Row {
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
                 spacing: Style.px(4)
                 // at the last size, the focus goes to the other button
                 function step(by: int, from: Item, other: Item) {
@@ -171,33 +152,24 @@ Column {
                 }
             }
         }
-        Row {
-            spacing: look.gap
-            Choice {
-                label: "Sounds"
-                on: panel.settings.sounds
-                onPicked: panel.settings.sounds = !panel.settings.sounds
-            }
-            Choice {
-                label: "Tick"
-                on: panel.settings.tick
-                enabled: panel.settings.sounds
-                opacity: enabled ? 1 : .5
-                onPicked: panel.settings.tick = !panel.settings.tick
-            }
+        Switch {
+            label: "Sounds"
+            on: panel.settings.sounds
+            onPicked: panel.settings.sounds = !panel.settings.sounds
+        }
+        Switch {
+            label: "Tick every second"
+            on: panel.settings.tick
+            enabled: panel.settings.sounds
+            opacity: enabled ? 1 : .5
+            onPicked: panel.settings.tick = !panel.settings.tick
         }
     }
 
-    component Minutes: Item {
+    component Minutes: Line {
         id: row
         required property string type
-        required property string label
-        width: parent.width
-        height: Style.px(36)
-        PixelText { anchors.verticalCenter: parent.verticalCenter; text: row.label }
         Stepper {
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
             label: row.label
             value: panel.settings[row.type + "Minutes"]
             least: panel.settings.least(row.type)
@@ -206,24 +178,14 @@ Column {
         }
     }
     Section {
-        title: "Default minutes"
-        endSpace: 14
+        title: "Default times"
         Minutes { type: "focus"; label: "Focus" }
         Minutes { type: "short"; label: "Short break" }
         Minutes { type: "long"; label: "Long break" }
-    }
-
-    Section {
-        title: "Day"
-        endSpace: 14
-        Item {
-            width: parent.width
-            height: Style.px(36)
-            PixelText { anchors.verticalCenter: parent.verticalCenter; text: "Starts at" }
+        Line {
+            label: "Day starts at"
             PixelField {
                 objectName: "dayStart"
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
                 width: Style.px(116)
                 height: Style.px(32)
                 horizontalAlignment: TextInput.AlignHCenter

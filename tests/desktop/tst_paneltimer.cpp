@@ -22,13 +22,20 @@ private slots:
             QVERIFY(gum.red() > gum.green() + 60);
         }
     }
-    void sharpWhereItsPixelsFit()
+    void fillsTheSquare()
     {
+        const QImage image = PanelTimer::picture(false, 40);
+        int rows = 0;
         QSet<QRgb> colours;
-        const QImage image = PanelTimer::picture(false, 48);
-        for (int y = 0; y < 48; ++y)
-            for (int x = 0; x < 48; ++x)
+        for (int y = 0; y < 40; ++y) {
+            bool used = false;
+            for (int x = 0; x < 40; ++x) {
                 colours << image.pixel(x, y);
+                used = used || qAlpha(image.pixel(x, y));
+            }
+            rows += used;
+        }
+        QVERIFY(rows >= 36);          // it looked small beside other icons
         QCOMPARE(colours.size(), 6);  // nothing, line, white and three pinks: no blurred edges
     }
     void pausedIsGrey()

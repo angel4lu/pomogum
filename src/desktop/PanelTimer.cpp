@@ -6,11 +6,11 @@
 #include <QPainter>
 #include <QWindow>
 
-// The app's logo, as wide as the icon.
+// The app's logo with its ears closer to the gum, so it can be larger in a square.
 QImage PanelTimer::picture(bool paused, int size)
 {
     static const QImage logo = [] {
-        const QImage file = QImage(":/logo.png").convertToFormat(QImage::Format_ARGB32_Premultiplied);
+        const QImage file = QImage(":/panel.png").convertToFormat(QImage::Format_ARGB32_Premultiplied);
         return file.copy(QRegion(QBitmap::fromImage(file.createAlphaMask())).boundingRect());
     }();
     const QImage small = logo.scaledToWidth(size, Qt::SmoothTransformation);

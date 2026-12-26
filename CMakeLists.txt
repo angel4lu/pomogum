@@ -38,7 +38,7 @@ qt_add_qml_module(controls
     RESOURCE_PREFIX /qt/qml
     OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/Bunny/Controls
     QML_FILES
-        qml/controls/FocusRing.qml qml/controls/NewLine.qml qml/controls/PixelButton.qml qml/controls/PixelCheck.qml
+        qml/controls/FocusRing.qml qml/controls/NewLine.qml qml/controls/PixelButton.qml qml/controls/PixelCheck.qml qml/controls/PixelChoice.qml
         qml/controls/PixelField.qml qml/controls/PixelIcon.qml qml/controls/PixelScrollBar.qml
         qml/controls/PixelText.qml qml/controls/Section.qml qml/controls/Stepper.qml qml/controls/Style.qml qml/controls/TextButton.qml
     RESOURCES assets/fonts/VT323-Regular.ttf assets/fonts/Silkscreen-Regular.ttf
@@ -75,9 +75,7 @@ qt_add_library(desktop STATIC
 )
 qt_add_resources(desktop sounds PREFIX /sounds BASE assets/sounds FILES
     assets/sounds/break.wav assets/sounds/pop.wav assets/sounds/start.wav assets/sounds/task.wav assets/sounds/tick.wav)
-set(LOGO assets/icons/512x512/io.github.pomogum.Pomogum.png)
-set_source_files_properties(${LOGO} PROPERTIES QT_RESOURCE_ALIAS logo.png)
-qt_add_resources(desktop logo PREFIX / FILES ${LOGO})
+qt_add_resources(desktop panel PREFIX / BASE assets/icons FILES assets/icons/panel.png)
 find_library(XCB xcb REQUIRED)
 target_link_libraries(desktop PUBLIC core ui Qt6::DBus Qt6::Widgets PRIVATE Qt6::Multimedia ${XCB})
 

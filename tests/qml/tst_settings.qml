@@ -83,31 +83,30 @@ Item {
             verify(content.contentHeight <= content.height, content.contentHeight + " in " + content.height)
             verify(110 + fakeDesk.room <= 232, "height: " + (110 + fakeDesk.room))
         }
-        function test_columnsLineUp_data() { return [3, 4, 5, 6, 7, 8, 9, 10, 12].map(cell => ({tag: cell, cell: cell})) }
-        function test_columnsLineUp(row) {
+        function test_controlsEndTogether_data() { return [3, 4, 5, 6, 7, 8, 9, 10, 12].map(cell => ({tag: cell, cell: cell})) }
+        function test_controlsEndTogether(row) {
             fakeDesk.cell = row.cell
             press("Settings")
             wait(120)
-            const at = {}
-            for (const name of ["System", "Light", "Dark", "Sounds", "Tick"]) {
+            const ends = ["Keep a log", "Dark", "Larger", "Sounds", "Longer focus", "Longer long break"].map(name => {
                 go(name)
-                at[name] = root.Window.activeFocusItem.mapToItem(root, 0, 0).x
-            }
-            compare(at.Sounds, at.System)
-            compare(at.Tick, at.Light)
-            verify(Math.abs((at.Dark - at.Light) - (at.Light - at.System)) < 24 * row.cell / 4)
+                const i = root.Window.activeFocusItem
+                return i.mapToItem(root, i.width, 0).x
+            })
+            for (const end of ends)
+                compare(end, ends[0])
         }
         function test_sounds() {
             press("Settings")
-            press("Tick")
+            press("Tick every second")
             compare(bench.settings.tick, true)
             press("Sounds")
             compare(bench.settings.sounds, false)
             compare(bench.settings.tick, true)   // remembered for when the sounds are back
             keyClick(Qt.Key_Tab)
-            verify(focused() !== "Tick")         // nothing to choose while everything is silent
+            verify(focused() !== "Tick every second")         // nothing to choose while everything is silent
             press("Sounds")
-            press("Tick")
+            press("Tick every second")
             compare(bench.settings.sounds, true)
             compare(bench.settings.tick, false)
         }
