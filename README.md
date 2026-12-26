@@ -57,4 +57,5 @@ This project uses [Spec Kit](https://github.com/github/spec-kit):
 3. `/speckit-clarify`: resolve open points ✅
 4. Design: final look ✅, small window test on the desktop ✅
 5. `/speckit-plan`: technology and architecture ✅
-6. `/speckit-tasks` → `/speckit-implement`
+6. `/speckit-tasks`: task list ✅
+7. `/speckit-implement`: build it, one story at a time
