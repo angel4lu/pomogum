@@ -166,7 +166,8 @@ Asked by the user after trying it (2026-12-26):
 - [X] T079 [US4] Don't show the scroll bar while the tummy is still opening (`qml/Main.qml`)
 - [ ] T080 [US4] Tick sound "Pixel" (FR-049): one line "Tick sound" in `qml/SettingsPanel.qml`, played with Qt Multimedia from `src/desktop/`; the settings must still fit without a scroll bar
 - [X] T081 [US4] Panel icon: only the bunny face, grey while paused, the time in the menu (`src/desktop/PanelTimer.cpp`), as the user chose
-- [ ] T082 [US4] Logo and name: the user picks from `docs/design/30-logo-name-round-3.html` (round 3, from favourites 1, 5, 6, 9 of page 29); then update the spec, the icons in `assets/`, the app id and the texts
+- [ ] T082 [US4] Logo and name. Logo: chosen (A2 of `docs/design/30-logo-name-round-3.html`, the gum bunny with tomato leaves) and drawn into `assets/icons/`. Name: still open, the user picks from `docs/design/31-logo-sounds-names.html`; then update the spec, the app id, the file names and the texts
+- [ ] T083 [US4] Pixel sounds besides the tick (gum pops, break over, session starts, task ticked off): the user picks from `docs/design/31-logo-sounds-names.html`; then the spec first (new requirement, one "Sound" line in the settings), then build together with T080 in `src/desktop/`
 
 **Checkpoint**: everything in the spec is built.
 
