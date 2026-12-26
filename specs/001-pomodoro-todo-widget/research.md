@@ -47,7 +47,7 @@
 
 ## 8. Panel timer
 
-- **Decision**: Qt's `QSystemTrayIcon`, showing a bunny face (first the minutes were drawn in the icon; the user found them too small). The menu shows the exact time, Show/Hide bunny, Start/Pause and Quit.
+- **Decision**: Qt's `QSystemTrayIcon`, showing the logo (first the minutes were drawn in the icon; the user found them too small). The menu shows the exact time, Show/Hide bunny, Start/Pause and Quit.
 - **Rationale**: Part of Qt, and works on Ubuntu's GNOME and on KDE. Reading the code of Ubuntu's panel extension showed that a single click opens the menu and only a double click reaches the app.
 - **Alternatives**: A hand-written indicator with a text label (`XAyatanaLabel`): shows full time on Ubuntu, but not on KDE, and needs its own menu protocol. Could be added later.
 
