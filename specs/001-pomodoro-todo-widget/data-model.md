@@ -68,7 +68,7 @@ Quit  (Asking)            ► Asking, next time the app opens
 
 - Next type: after focus, a short break, or a long break when `focusDone` is 4; after any break, focus.
 - A skipped focus session counts as done for the squares (a deliberate deviation, recorded in the spec).
-- Pausing or skipping a focus session asks first. The question is part of the interface; the timer keeps running and its end closes the question.
+- Skipping or resetting a focus session asks first; pausing does not. The question is part of the interface; the timer keeps running and its end closes the question.
 - Turning the log off while Asking goes to Ready without logging.
 - When the app opens with a Running state whose `endsAt` has passed, the session ended at `endsAt`; the pop is not replayed.
 - Gum appears when a focus session reaches its end (not on Skip). It goes when the log question is answered or, with the log off, when the next session starts.

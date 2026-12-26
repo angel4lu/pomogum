@@ -5,8 +5,7 @@ import Bunny.Controls
 Item {
     id: panel
     required property var timer
-    property string ask: ""            // "", "pause", "skip", "quit", "end", "log" or "sure"
-    signal wantPause()
+    property string ask: ""            // "", "skip", "reset", "quit", "end", "log" or "sure"
     signal keepGoing()
     signal confirmed()
 
@@ -17,12 +16,10 @@ Item {
     // what Start, Pause and Resume do
     function go() {
         clock.close(true)
-        if (timer.state !== "running")
-            timer.start()
-        else if (timer.type === "focus")
-            wantPause()
-        else
+        if (timer.state === "running")
             timer.pause()
+        else
+            timer.start()
     }
 
     Column {
@@ -166,7 +163,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
-            text: ({pause: "Pause this session?", skip: "Skip this session?", quit: "Quit the app?", end: "Time’s up!",
+            text: ({skip: "Skip this session?", reset: "Reset this session?", quit: "Quit the app?", end: "Time’s up!",
                     log: "Log this session?", sure: "Skip without logging?"})[panel.ask] ?? panel.timer.name
             Accessible.role: panel.ask ? Accessible.AlertMessage : Accessible.StaticText
         }
@@ -208,15 +205,15 @@ Item {
             PixelButton {
                 id: main
                 objectName: "mainButton"
-                readonly property bool asking: panel.ask === "pause" || panel.ask === "skip"
+                readonly property bool asking: panel.ask === "skip" || panel.ask === "reset"
                 go: true
                 width: asking ? implicitWidth : Math.max(implicitWidth, Style.px(104))
-                text: asking ? "Keep going" : panel.ready ? "Start" : panel.timer.state === "paused" ? "Resume" : "Pause"
+                text: asking ? (panel.timer.state === "paused" ? "Go back" : "Keep going") : panel.ready ? "Start" : panel.timer.state === "paused" ? "Resume" : "Pause"
                 onClicked: asking ? panel.keepGoing() : panel.go()
             }
             PixelButton {
                 visible: main.asking
-                text: panel.ask === "skip" ? "Skip" : "Pause"
+                text: panel.ask === "skip" ? "Skip" : "Reset"
                 onClicked: panel.confirmed()
             }
         }

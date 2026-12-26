@@ -21,7 +21,7 @@ A window prototype (since replaced by the app) passed on the user's desktop the 
 - Q: Should the to-do list and the timer be one window or two separate ones? → A: One window (recommended option, adopted at the user's request).
 - Q: Does the widget have a character that reacts? → A: Yes; for the MVP, only a bunny blowing a bubblegum bubble that grows during the session and pops when the time is up.
 - Q: Are the timer lengths fixed? → A: No; the defaults follow the Pomodoro Technique (25 min focus) and the user can change them.
-- Q: Can a focus session be paused when something interrupts it? → A: Yes, Pause and Skip stay available, but each asks for confirmation in a pop-up first, so that interrupting a session is a deliberate choice.
+- Q: Can a focus session be paused when something interrupts it? → A: Yes, Pause and Skip stay available, but each asks for confirmation in a pop-up first, so that interrupting a session is a deliberate choice. (Changed on 2026-12-26: Pause no longer asks; Skip and Reset do.)
 - Q: Can the next session start while the log prompt is unanswered? → A: No; the prompt appears after every focus and break session, and the user must choose Log or Skip before the next one can start.
 - Q: Can the user plan tomorrow in the MVP? → A: No; the MVP has no Tomorrow feature. Everything in the widget belongs to today. (This replaces "lets the user plan tomorrow" in the original input above.)
 - Q: How does the bubblegum show that time is running out? → A: "Stretched thin" (option 3 of `docs/design/10-bubblegum-behaviour.html`): the bubble grows until it covers the bunny's whole face, the gum gets thinner until it is see-through, the bunny's eyes widen and finally squeeze shut, and the popped gum stays on its face and ear until the log prompt is answered. (This extends the earlier answer about the character.)
@@ -72,17 +72,17 @@ The user can name what they are about to do, and starts a focus timer (25 minute
 
 1. **Given** the timer is idle on a focus phase, **When** the user looks at the name field, **Then** it says "Focus" and can be edited; if it is left empty, it goes back to "Focus".
 2. **Given** the timer is idle on a break phase, **When** the user looks at the name field, **Then** it says "Short break" or "Long break" and can be edited in the same way.
-3. **Given** a session is running, **When** the user pauses (confirming the pop-up if it is a focus session) and later resumes, **Then** the remaining time and the bubble continue from where they were paused.
+3. **Given** a session is running, **When** the user pauses, which happens at once, and later resumes, **Then** the remaining time and the bubble continue from where they were paused.
 4. **Given** a focus session reaches zero, **When** it ends, **Then** the user gets a desktop notification and a sound, and the next phase is shown ready but not started.
 5. **Given** the 4th focus session of a cycle ends, **When** the next phase is offered, **Then** it is a long break (15 min by default); after other focus sessions it is a short break (5 min by default).
-6. **Given** a session is running, **When** the user presses Reset, **Then** the same phase restarts from its full length and nothing is asked about logging.
+6. **Given** a session is running, **When** the user presses Reset (and confirms it if it is a focus session), **Then** the same phase restarts from its full length and nothing is asked about logging.
 7. **Given** a session is running, **When** the screen is locked, or the widget comes back after a crash or a restart of the computer, **Then** the session continues, and on return the remaining time is correct.
 8. **Given** a focus session is running, **When** time passes, **Then** the bunny's bubble grows steadily from small at the start until it is slightly bigger than the bunny's face at the end, without touching the clock, and the gum becomes more see-through in steps.
 9. **Given** a focus session reaches zero, **When** it ends, **Then** the bubble pops once, together with the notification and sound, and the gum stays on the bunny's face and ear until the log question is answered or, with the log off, until the next session starts.
 10. **Given** the user changed the focus length to 30 minutes in settings, **When** the next focus session starts, **Then** it lasts 30 minutes.
-11. **Given** a focus session is running, **When** the user presses Pause or Skip, **Then** a pop-up asks them to confirm, with "Keep going" as the preselected choice, and the timer keeps running until they confirm.
+11. **Given** a focus session is running or paused, **When** the user presses Skip or Reset, **Then** a pop-up asks them to confirm, with "Keep going" ("Go back" if paused) as the preselected choice, and a running timer keeps running until they confirm.
 12. **Given** the confirmation pop-up is open, **When** the user chooses "Keep going" or presses Escape, **Then** the pop-up closes and the session is unaffected.
-13. **Given** a break is running, **When** the user presses Pause or Skip, **Then** it happens immediately, without a pop-up.
+13. **Given** a break is running, **When** the user presses Pause, Skip or Reset, **Then** it happens immediately, without a pop-up.
 14. **Given** a focus session is in its last fifth, **When** the user looks at the bunny, **Then** its widened eyes are visible through the thin gum, and the remaining time is still fully readable below the bubble.
 15. **Given** a focus session is running, **When** 10 seconds remain, **Then** the bubble shivers and the bunny squeezes its eyes shut until the pop.
 16. **Given** the timer is idle and the default focus length is 25 minutes, **When** the user clicks the clock, types 40 and presses Start, **Then** this session lasts 40 minutes and the next focus session is 25 minutes again.
@@ -149,7 +149,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **Words are still in the new-task line when the list is closed or replaced**: they become a task, so they are not lost.
 - **Empty task text or empty day name**: empty task text is not saved; an empty day name goes back to "My day".
 - **Focus session reaches zero while the confirmation pop-up is open**: the pop-up closes and the session ends normally.
-- **Pause shortcut used while the widget is hidden**: the widget appears with the confirmation pop-up; the session is not paused until the user confirms.
+- **Pause shortcut used while the widget is hidden**: the session pauses at once and the widget stays hidden; the panel/tray shows that it is paused.
 - **Session ends while the quit question is open**: the quit question closes and the session ends normally.
 - **Quitting while the log question is open**: the log question, with what was typed, is there again the next time the app opens.
 - **Quitting during a session**: the session stops and is not logged; the next time, the same type of session is ready from its full length. This differs from a crash, restart or logout, after which the session continues (FR-017).
@@ -183,12 +183,12 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **FR-013**: A session's name MUST default to its type ("Focus", "Short break" or "Long break") and be editable. An empty name MUST go back to the default.
 - **FR-014**: The timer MUST NOT start the next phase automatically; it MUST show the next phase ready and wait for the user.
 - **FR-015**: When a session ends, the widget MUST show a desktop notification and play a sound.
-- **FR-016**: Skip MUST, once confirmed where FR-041 requires it, end the current session and continue as if it had ended (log question if the log is on, then next phase). Reset MUST restart the current phase from its full length without a log prompt.
+- **FR-016**: Skip MUST, once confirmed where FR-041 requires it, end the current session and continue as if it had ended (log question if the log is on, then next phase). Reset MUST, once confirmed where FR-041 requires it, restart the current phase from its full length without a log prompt.
 - **FR-017**: The timer and any pending log prompt MUST survive screen locking, sleep, crashes, and restarts of the computer or the desktop session, without losing time accuracy.
 - **FR-018**: The timer MUST be independent of the task list: sessions are not attached to tasks.
 - **FR-044**: The widget MUST show four small squares, filled for each focus session completed towards the next long break, with a tooltip that explains them.
 
-- **FR-041**: During a focus session, Pause and Skip MUST each show a confirmation pop-up inside the widget, with the list open or closed, and also when triggered by a keyboard shortcut. "Keep going" MUST be the preselected choice, and the timer MUST keep running until the user confirms. Resume, and Pause and Skip during breaks, MUST NOT ask for confirmation.
+- **FR-041**: During a focus session, running or paused, Skip and Reset MUST each show a confirmation pop-up inside the widget, with the list open or closed. The choice that changes nothing MUST be preselected ("Keep going", or "Go back" while paused), and a running timer MUST keep running until the user confirms. Pause and Resume, and Skip and Reset during breaks, MUST NOT ask for confirmation.
 
 **Character**
 

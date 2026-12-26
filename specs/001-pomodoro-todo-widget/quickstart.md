@@ -35,7 +35,7 @@ Use a copy of a file with your own notes in it as the log file.
 
 ### Story 2: timer
 5. Start a focus session: the bubble grows, thins from about half, and the eyes widen near the end. It pops with one notification and one sound. The break is ready but not started.
-6. Pause: it asks first, with "Keep going" preselected, and the time keeps running.
+6. Pause: it pauses at once. Skip and Reset ask first, with "Keep going" preselected, and the time keeps running.
 7. Kill the app during a session (`pkill -9 pomodoro-bunny`) and open it: the remaining time is right. Repeat with the computer asleep.
 8. Click the clock, set 40, start, then reset: the next focus session is back at the default.
 

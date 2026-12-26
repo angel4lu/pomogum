@@ -18,7 +18,7 @@ App id: `io.github.pomodoro_bunny.PomodoroBunny` (also the name of the `.desktop
 | `toggle-bunny` | Show or hide the bunny | Ctrl+Alt+B |
 | `start-pause` | Start, pause or resume | Ctrl+Alt+P |
 
-- `start-pause` during focus shows the bunny with the pause question; it does not pause by itself.
+- `start-pause` pauses and resumes at once, also while the bunny is hidden.
 - While the log question is open, it shows the bunny with that question.
 
 ## Panel icon

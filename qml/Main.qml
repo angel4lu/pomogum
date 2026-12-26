@@ -12,7 +12,7 @@ Item {
 
     readonly property int u: Style.cell
     property string panel: settings.listOpen ? "list" : ""   // "", "list" or "settings"
-    property string ask: ""            // "", "pause", "skip", "quit", or "end" while the gum flies
+    property string ask: ""            // "", "skip", "reset", "quit", or "end" while the gum flies
     property string before: ""         // where the settings go back to
     property bool sure: false          // "Skip without logging?"
     // what is asked right now; the log question comes from the timer, so it is back after a restart
@@ -141,7 +141,7 @@ Item {
             stay()
         else if (view === "log" || view === "sure")
             sure = !sure
-        else if (ask === "pause" || ask === "skip")
+        else if (ask === "skip" || ask === "reset")
             answer(false)
         else if (panel === "settings")
             leaveSettings()
@@ -203,17 +203,21 @@ Item {
         bunny.burst = 0
         flying.start()
     }
-    function question(what: string) {
+    // Skip and Reset: only a focus session asks first
+    function leaveSession(what: string) {
         ask = what
-        timerPanel.focusMain()
+        if (timer.type === "focus")
+            timerPanel.focusMain()
+        else
+            answer(true)
     }
     function answer(yes: bool) {
         const what = ask
         ask = ""
-        if (yes && what === "pause")
-            timer.pause()
-        else if (yes && what === "skip")
+        if (yes && what === "skip")
             timer.skip()
+        else if (yes && what === "reset")
+            timer.reset()
         timerPanel.focusMain()
     }
     Connections {
@@ -247,20 +251,12 @@ Item {
     Foot {
         x: (main.offsetX + 36 - 11) * main.u
         text: "Skip"
-        onClicked: {
-            if (main.timer.type === "focus" && main.timer.state === "running")
-                return main.question("skip")
-            main.timer.skip()
-            timerPanel.focusMain()
-        }
+        onClicked: main.leaveSession("skip")
     }
     Foot {
         x: (main.offsetX + 64 - 11) * main.u
         text: "Reset"
-        onClicked: {
-            main.timer.reset()
-            timerPanel.focusMain()
-        }
+        onClicked: main.leaveSession("reset")
     }
 
     TimerPanel {
@@ -273,7 +269,6 @@ Item {
         visible: main.view !== "settings"
         timer: main.timer
         ask: main.asked
-        onWantPause: main.question("pause")
         onKeepGoing: main.answer(false)
         onConfirmed: main.answer(true)
     }

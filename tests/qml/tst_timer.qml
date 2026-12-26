@@ -60,55 +60,69 @@ Item {
             press("Start")
             compare(timer.state, "running")
             compare(focused(), "Pause")
+            bench.pass(60)
+            keyClick(Qt.Key_Return)              // pausing asks nothing
+            compare(timer.state, "paused")
+            compare(message(), "Focus")
+            compare(focused(), "Resume")
+            bench.pass(60)
+            compare(timer.left, 24 * 60)
             keyClick(Qt.Key_Return)
-            compare(message(), "Pause this session?")
+            compare(timer.state, "running")
+        }
+        function test_skipAndResetAskInFocus_data() {
+            return [{tag: "Skip", next: "short"}, {tag: "Reset", next: "focus"}]
+        }
+        function test_skipAndResetAskInFocus(data) {
+            press("Start")
+            press(data.tag)
+            compare(message(), data.tag + " this session?")
             compare(focused(), "Keep going")
             bench.pass(60)
             compare(timer.left, 24 * 60)          // it goes on while it asks
             keyClick(Qt.Key_Return)
             compare(message(), "Focus")
             compare(timer.state, "running")
-            keyClick(Qt.Key_Return)
+            press(data.tag)
             keyClick(Qt.Key_Escape)
-            compare(timer.state, "running")
             compare(message(), "Focus")
+            compare(timer.state, "running")
             press("Pause")
-            press("Pause")
+            press(data.tag)                       // also while paused
+            compare(message(), data.tag + " this session?")
+            compare(focused(), "Go back")
+            keyClick(Qt.Key_Return)
             compare(timer.state, "paused")
             compare(focused(), "Resume")
-            keyClick(Qt.Key_Return)
-            compare(timer.state, "running")
-        }
-        function test_skipAsksOnlyInFocus() {
-            press("Start")
-            press("Skip")
-            compare(message(), "Skip this session?")
-            compare(focused(), "Keep going")
-            press("Skip")
-            compare(timer.type, "short")
+            press(data.tag)
+            press(data.tag)
+            compare(timer.state, "ready")
+            compare(timer.type, data.next)
             compare(focused(), "Start")
-            compare(bunny().mood, BunnyPicture.Tea)
-            keyClick(Qt.Key_Return)
-            keyClick(Qt.Key_Return)              // a break pauses at once
-            compare(timer.state, "paused")
-            press("Skip")
-            compare(timer.type, "focus")
         }
-        function test_resetAsksNothing() {
+        function test_breaksAskNothing() {
+            timer.start()
+            timer.skip()
+            compare(bunny().mood, BunnyPicture.Tea)
             press("Start")
-            bench.pass(600)
+            keyClick(Qt.Key_Return)
+            compare(timer.state, "paused")
             press("Reset")
             compare(timer.state, "ready")
-            compare(timer.left, 25 * 60)
+            compare(timer.type, "short")
             compare(focused(), "Start")
+            keyClick(Qt.Key_Return)
+            press("Skip")
+            compare(timer.type, "focus")
+            compare(message(), "")
         }
         function test_endClosesQuestions() {
-            for (const ask of ["pause", "skip", "quit"]) {
+            for (const ask of ["skip", "reset", "quit"]) {
                 timer.start()
                 if (ask === "quit")
                     fakeDesk.quitAsked()
                 else
-                    main.question(ask)
+                    main.leaveSession(ask)
                 compare(main.ask, ask)
                 bench.pass(25 * 60)
                 compare(main.ask, "")

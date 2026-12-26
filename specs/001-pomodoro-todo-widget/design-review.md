@@ -69,3 +69,7 @@ Differences on purpose:
 ### Later the same day: count at the end, softer titles
 
 Compared with option 3 of [Softer bold](../../docs/design/25-softer-bold.html): the list, typing a task, all done and the settings are the same (Look comes with story 4). The title of the "missing file" message uses the same soft bold.
+
+### Questions during a focus session (2026-12-26, asked by the user)
+
+On purpose different from version 10: Pause happens at once. "Reset this session?" looks like "Skip this session?". While paused, the preselected button says "Go back" instead of "Keep going", because the session stays paused.

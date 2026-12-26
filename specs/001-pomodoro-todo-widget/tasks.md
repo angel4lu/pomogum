@@ -138,6 +138,7 @@ Phases are removed from this version, so parts of T020, T022, T027–T029 no lon
 - [X] T073 [US1] Rewrite `tests/qml/tst_tasks.qml`, compare with the design page and update `design-review.md`
 
 - [X] T074 [US1] Move the count to the end of the list in `qml/TaskList.qml` and make titles softer in `qml/controls/PixelText.qml`, as in option 3 of `docs/design/25-softer-bold.html`
+- [X] T075 [US2] Pause at once, and ask before Reset as well as Skip during focus, in `qml/Main.qml` and `qml/TimerPanel.qml`
 
 ---
 
@@ -149,7 +150,7 @@ Phases are removed from this version, so parts of T020, T022, T027–T029 no lon
 
 - [ ] T057 [P] [US4] Implement `src/desktop/PanelTimer.h` and `.cpp`: minutes in the icon, seconds in the last minute, a menu whose first available entry is Show bunny / Hide bunny, double click, and Quit that asks (contracts/desktop.md)
 - [ ] T058 [P] [US4] Implement `src/desktop/Shortcuts.h` and `.cpp`: register with the portal, bind `toggle-bunny` (Ctrl+Alt+B) and `start-pause` (Ctrl+Alt+P), and work without them if refused
-- [ ] T059 [US4] Connect the shortcuts and the panel in `src/main.cpp`: pausing a focus session shows the bunny with its question, and starting is refused while the log question is open
+- [ ] T059 [US4] Connect the shortcuts and the panel in `src/main.cpp`: pausing and resuming happen at once, and starting is refused while the log question is open
 - [ ] T060 [US4] Add the section "Look" to `qml/SettingsPanel.qml`: System / Light / Dark, and size 75–150%, offering only sizes that fit
 - [ ] T061 [US4] Apply dark colours and size changes at once in `qml/Main.qml` and `src/desktop/BunnyWindow.cpp`; use the largest size that fits when the screen changes
 - [X] T062 [US4] Remember whether the list was open, in `src/core/Settings.cpp` and `qml/Main.qml`
