@@ -20,7 +20,6 @@ QtObject {
     readonly property color pinkInk: "#40395c"
 
     readonly property int text: px(20)
-    readonly property int heading: px(24)
     readonly property string family: vt.name
     readonly property string digits: silkscreen.name
 

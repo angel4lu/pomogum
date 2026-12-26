@@ -4,7 +4,6 @@ import QtQuick.Templates as T
 // Words that can be clicked to edit them.
 T.Button {
     id: button
-    property bool heading: false
     property bool struck: false
     property int align: Text.AlignLeft
 
@@ -21,7 +20,6 @@ T.Button {
     contentItem: PixelText {
         id: label
         text: button.text
-        heading: button.heading
         color: button.struck ? Style.mute : Style.ink
         font.strikeout: button.struck
         font.underline: button.hovered && !button.struck

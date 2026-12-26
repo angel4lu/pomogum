@@ -137,6 +137,8 @@ Phases are removed from this version, so parts of T020, T022, T027–T029 no lon
 - [X] T072 [US1] Replace `qml/PhaseGroup.qml` with one list in `qml/TaskList.qml`: an always ready line for a new task, and one count beside the date
 - [X] T073 [US1] Rewrite `tests/qml/tst_tasks.qml`, compare with the design page and update `design-review.md`
 
+- [X] T074 [US1] Move the count to the end of the list in `qml/TaskList.qml` and make titles softer in `qml/controls/PixelText.qml`, as in option 3 of `docs/design/25-softer-bold.html`
+
 ---
 
 ## Phase 6: User Story 4 - Keep the widget present but unobtrusive (P4)

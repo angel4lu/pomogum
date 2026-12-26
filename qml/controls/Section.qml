@@ -17,7 +17,7 @@ Column {
         visible: section.title
         heading: true
         text: section.title
-        height: Style.px(30)
+        height: Style.px(26)
         verticalAlignment: Text.AlignTop
     }
 }

@@ -51,4 +51,4 @@ Use a copy of a file with your own notes in it as the log file.
 15. Leave a session running for 25 minutes: less than 1% processor (`pidstat -p $(pgrep pomodoro-bunny) 60 25`), and it ends within 1 second of a clock.
 
 ### Look
-16. Compare every view with [the approved design](../../docs/design/20-final-look-quit-button.html) and [the final list](../../docs/design/23-final-list.html), side by side, in light and dark.
+16. Compare every view with [the approved design](../../docs/design/20-final-look-quit-button.html) and [the final list](../../docs/design/25-softer-bold.html) (option 3), side by side, in light and dark.

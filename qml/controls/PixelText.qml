@@ -1,19 +1,19 @@
 import QtQuick
 
 Text {
-    // the pixel font has no bold: the letters are drawn twice, a little apart, so they stay crisp
+    // the pixel font has no bold: the letters are drawn twice, a fifth of a bunny pixel apart, for a soft bold
     property bool heading: false
 
     color: Style.ink
     font.family: Style.family
-    font.pixelSize: heading ? Style.heading : Style.text
-    font.letterSpacing: heading ? Style.cell * .375 : 0
+    font.pixelSize: Style.text
+    font.letterSpacing: heading ? Style.cell * .2 : 0
     textFormat: Text.PlainText
     renderType: Text.NativeRendering
 
     Text {
         visible: parent.heading
-        x: Math.max(1, Math.round(Style.cell * .375))
+        x: Math.max(1, Math.round(Style.cell * .2))
         width: parent.width
         height: parent.height
         text: parent.heading ? parent.text : ""

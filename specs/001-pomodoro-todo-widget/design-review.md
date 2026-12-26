@@ -65,3 +65,7 @@ Also checked in the invisible GNOME session, with a copy of a real file from bef
 Differences on purpose:
 - The dots of the empty tick box are square, like every other pixel (the browser draws them round). Same number, size and places, after fixing two missing corners the user noticed.
 - Words still in the new-task line when the list closes become a task.
+
+### Later the same day: count at the end, softer titles
+
+Compared with option 3 of [Softer bold](../../docs/design/25-softer-bold.html): the list, typing a task, all done and the settings are the same (Look comes with story 4). The title of the "missing file" message uses the same soft bold.

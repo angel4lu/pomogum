@@ -10,7 +10,7 @@
 
 ## Approved Design
 
-The look and behaviour were approved on 2026-12-25: [Final look, version 10](../../docs/design/20-final-look-quit-button.html). Run `python3 docs/design/try-it.py` from the project folder to try it with a real test file. Earlier rounds are in `docs/design/` for reference only. Changed on 2026-12-26: phases were removed from this version. The list is now as in [Final list](../../docs/design/23-final-list.html); everything else is still as in version 10. Where the page and this spec differ, this spec wins.
+The look and behaviour were approved on 2026-12-25: [Final look, version 10](../../docs/design/20-final-look-quit-button.html). Run `python3 docs/design/try-it.py` from the project folder to try it with a real test file. Earlier rounds are in `docs/design/` for reference only. Changed on 2026-12-26: phases were removed from this version. The list is now as in [Final list](../../docs/design/23-final-list.html), but with the count at the end and softer titles, as in option 3 of [Softer bold](../../docs/design/25-softer-bold.html); everything else is still as in version 10. Where the page and this spec differ, this spec wins.
 
 A window prototype (since replaced by the app) passed on the user's desktop the same day: always on top, see-through, clicks passing around the bunny, dragging, fullscreen and position.
 
@@ -52,7 +52,7 @@ The user opens the widget and sees today's date and an optional name for the day
 1. **Given** the log is on and the file has nothing for today, **When** the user adds the first task, **Then** a section for today containing that task is added to the file, and the rest of the file is unchanged.
 2. **Given** today has tasks, **When** the user marks a task done, **Then** the task shows as done with its completion time, in the widget and, if the log is on, in the file.
 3. **Given** a done task, **When** the user marks it not done, **Then** its completion time is removed.
-4. **Given** a list of 3 tasks, **When** all of them are done, **Then** the count beside the date reads "3/3" and is shown as complete.
+4. **Given** a list of 3 tasks, **When** all of them are done, **Then** the count at the end of the list reads "3/3" and is shown as complete.
 5. **Given** the log is on and today has tasks, **When** the user closes and reopens the widget, **Then** the same tasks, order and completion states are shown.
 6. **Given** the user types a day name, **When** they confirm it, **Then** it appears at the right of the date in the widget and, if the log is on, in the file.
 7. **Given** the log is off and today has at least one task, **When** the user presses ×, **Then** the quit question warns that the tasks will be lost, and the app closes only if they press Quit.
@@ -172,7 +172,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **FR-005**: The list MUST end with an empty line that is always ready to type a new task in; Enter MUST add the task and leave the line ready for the next one.
 - **FR-006**: Users MUST be able to add, edit, delete and reorder tasks.
 - **FR-007**: Users MUST be able to mark a task done or not done. Marking it done MUST record the completion time; marking it not done MUST clear it.
-- **FR-008**: While there are tasks, the list MUST show one count (done/total) beside the date, and show it as complete when all tasks are done.
+- **FR-008**: While there are tasks, the list MUST show one count (done/total) at the end of the list, on the line for a new task, and show it as complete when all tasks are done.
 - **FR-010**: Unfinished tasks MUST NOT be carried over to the next day; each new day starts with an empty list. Logged sessions MUST NOT be listed with the tasks.
 - **FR-009**: The main view MUST have a × that quits the app. It MUST always ask "Quit the app?" first, with Stay preselected (Escape = Stay) and Quit in red, the only use of red. The question MUST say if a session will stop, and if tasks or changes will be lost because the log is off or its file can't be reached. The timer MUST keep running until Quit is pressed. Quitting from the panel/tray MUST ask the same question.
 

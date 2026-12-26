@@ -64,30 +64,10 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             text: page.day.dateText
         }
-        Rectangle {
-            id: count
-            objectName: "count"
-            anchors.left: date.right
-            anchors.leftMargin: Style.px(10)
-            anchors.verticalCenter: parent.verticalCenter
-            width: number.implicitWidth + Style.px(8)
-            height: number.implicitHeight
-            visible: page.day.taskCount > 0
-            readonly property bool all: page.day.doneCount === page.day.taskCount
-            readonly property alias text: number.text
-            color: all ? Style.pink : "transparent"
-            PixelText {
-                id: number
-                anchors.centerIn: parent
-                text: page.day.doneCount + "/" + page.day.taskCount
-                color: count.all ? Style.pinkInk : Style.ink
-                Accessible.name: page.day.doneCount + " of " + page.day.taskCount + " done"
-            }
-        }
         TextButton {
             id: dayName
             objectName: "dayName"
-            anchors.left: count.visible ? count.right : date.right
+            anchors.left: date.right
             anchors.leftMargin: Style.px(20)
             anchors.right: parent.right
             align: Text.AlignRight
@@ -114,13 +94,38 @@ Column {
             model: page.day
             TaskRow { list: page }
         }
-        NewLine {
-            id: newTask
+        Item {
             width: parent.width
-            label: "New task"
-            onAccepted: text => {
-                if (page.day.addTask(text))
-                    newTask.text = ""
+            height: newTask.implicitHeight
+            NewLine {
+                id: newTask
+                width: count.visible ? count.x - Style.px(10) : parent.width
+                label: "New task"
+                onAccepted: text => {
+                    if (page.day.addTask(text))
+                        newTask.text = ""
+                }
+            }
+            // of all tasks; pink when everything is done
+            Rectangle {
+                id: count
+                objectName: "count"
+                readonly property bool all: page.day.doneCount === page.day.taskCount
+                readonly property alias text: number.text
+                visible: page.day.taskCount > 0
+                anchors.right: parent.right
+                anchors.rightMargin: all ? 0 : -Style.px(4)    // without the pink, the text itself is at the edge
+                anchors.verticalCenter: parent.verticalCenter
+                width: number.implicitWidth + Style.px(8)
+                height: number.implicitHeight
+                color: all ? Style.pink : "transparent"
+                PixelText {
+                    id: number
+                    anchors.centerIn: parent
+                    text: page.day.doneCount + "/" + page.day.taskCount
+                    color: count.all ? Style.pinkInk : Style.ink
+                    Accessible.name: page.day.doneCount + " of " + page.day.taskCount + " done"
+                }
             }
         }
     }
