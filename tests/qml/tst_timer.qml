@@ -13,6 +13,11 @@ Item {
         property int cell: 4
         property int freeCells: 340
         property bool byKeyboard: true
+        property bool dark: false
+        property int percent: 100
+        property bool canGrow: true
+        property bool canShrink: true
+        function stepSize(by) {}
         property bool reducedMotion: true
         property bool visible: true
         property int quits: 0

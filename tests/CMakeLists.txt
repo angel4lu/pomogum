@@ -9,6 +9,7 @@ bunny_test(tst_settings core/tst_settings.cpp core)
 bunny_test(tst_bunnyart art/tst_bunnyart.cpp ui)
 target_compile_definitions(tst_bunnyart PRIVATE REFERENCE="${CMAKE_CURRENT_SOURCE_DIR}/art/reference")
 bunny_test(tst_screenscale desktop/tst_screenscale.cpp desktop)
+bunny_test(tst_paneltimer desktop/tst_paneltimer.cpp desktop)
 bunny_test(tst_dayclock core/tst_dayclock.cpp core)
 bunny_test(tst_day core/tst_day.cpp core)
 bunny_test(tst_logformat core/tst_logformat.cpp core)
@@ -28,4 +29,6 @@ add_test(NAME window_check COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/gnom
     bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/window-check.sh $<TARGET_FILE:pomodoro-bunny>)
 add_test(NAME window_top COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/gnome-session.sh 1.5
     bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/window-check.sh $<TARGET_FILE:pomodoro-bunny> top)
-set_tests_properties(window_check window_top PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 70)
+add_test(NAME window_panel COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/gnome-session.sh 1.5
+    bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/window-check.sh $<TARGET_FILE:pomodoro-bunny> panel)
+set_tests_properties(window_check window_top window_panel PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 70)

@@ -11,7 +11,8 @@
 ## 2. Staying on top and remembering the position
 
 - **Decision**: Always run through XWayland (`QT_QPA_PLATFORM=xcb`), with the "stay on top" and "tool window" flags.
-- **Rationale**: Wayland doesn't let an app stay on top or choose its place; XWayland windows still can. Checked here: on top, exact position, no keyboard taken, stays behind fullscreen video.
+- **Rationale**: Wayland doesn't let an app stay on top or choose its place; XWayland windows still can. Checked here: on top, exact position, no keyboard taken.
+- **Corrected on 2026-12-26**: this section used to say that the window stays behind fullscreen video. It doesn't: GNOME keeps "stay on top" windows above fullscreen apps. The app now notices a fullscreen app on its screen and steps aside (see contracts/desktop.md).
 - **Alternatives**: Plain Wayland (not possible). Layer-shell (KDE only, not GNOME).
 
 ## 3. See-through window and clicks

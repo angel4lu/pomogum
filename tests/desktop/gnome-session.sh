@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs a command inside a separate, invisible GNOME session, so the real desktop is never touched.
 #   gnome-session.sh SCALE command [arguments]      for example: gnome-session.sh 1.5 bash check.sh
-# Inside, $BUNNY_HOME is an empty folder for the test, and `shell_eval CODE` runs code in GNOME Shell.
+# Inside, $BUNNY_HOME is an empty folder for the test, `shell_eval CODE` runs code in GNOME Shell, and `set_scale SCALE` changes the scale.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 if [ "${1:-}" != --inside ]; then
@@ -25,6 +25,20 @@ fi
 shift; SCALE=$1; shift
 shell_eval() { gdbus call --session --dest org.gnome.Shell --object-path /org/gnome/Shell --method org.gnome.Shell.Eval "$1"; }
 export -f shell_eval
+set_scale() {
+python3 - "$1" <<'P'
+import sys
+from gi.repository import Gio, GLib
+bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+def call(method, args=None):
+    return bus.call_sync('org.gnome.Mutter.DisplayConfig', '/org/gnome/Mutter/DisplayConfig', 'org.gnome.Mutter.DisplayConfig', method, args, None, 0, -1, None).unpack()
+serial, monitors, _, _ = call('GetCurrentState')
+mode = monitors[0][1][0]
+scale = min(mode[5], key=lambda s: abs(s - float(sys.argv[1])))
+call('ApplyMonitorsConfig', GLib.Variant('(uua(iiduba(ssa{sv}))a{sv})', (serial, 1, [(0, 0, scale, 0, True, [(monitors[0][0][0], mode[0], {})])], {})))
+P
+}
+export -f set_scale
 gsettings set org.gnome.mutter experimental-features "['scale-monitor-framebuffer','xwayland-native-scaling']"
 gsettings set org.gnome.desktop.background picture-uri ''
 gsettings set org.gnome.desktop.background primary-color '#dcd8df'
@@ -36,17 +50,7 @@ for _ in $(seq 60); do shell_eval 1 2>/dev/null | grep -q true && break; sleep .
 export WAYLAND_DISPLAY=bunny-test
 DISPLAY=$(grep -oE 'X11 display[^:]*:[0-9]+' "$BUNNY_HOME/shell.log" | grep -oE ':[0-9]+' | tail -1); export DISPLAY
 XAUTHORITY=$(ls "$XDG_RUNTIME_DIR"/.mutter-Xwaylandauth* 2>/dev/null | head -1); export XAUTHORITY
-python3 - "$SCALE" <<'P'
-import sys
-from gi.repository import Gio, GLib
-bus = Gio.bus_get_sync(Gio.BusType.SESSION)
-def call(method, args=None):
-    return bus.call_sync('org.gnome.Mutter.DisplayConfig', '/org/gnome/Mutter/DisplayConfig', 'org.gnome.Mutter.DisplayConfig', method, args, None, 0, -1, None).unpack()
-serial, monitors, _, _ = call('GetCurrentState')
-mode = monitors[0][1][0]
-scale = min(mode[5], key=lambda s: abs(s - float(sys.argv[1])))
-call('ApplyMonitorsConfig', GLib.Variant('(uua(iiduba(ssa{sv}))a{sv})', (serial, 1, [(0, 0, scale, 0, True, [(monitors[0][0][0], mode[0], {})])], {})))
-P
+set_scale "$SCALE"
 shell_eval 'Main.overview.hide(); 1' >/dev/null; sleep 1
 "$@"; RESULT=$?
 kill $SHELL_PID; wait $SHELL_PID 2>/dev/null

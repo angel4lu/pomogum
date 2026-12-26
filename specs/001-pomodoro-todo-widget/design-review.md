@@ -73,3 +73,19 @@ Compared with option 3 of [Softer bold](../../docs/design/25-softer-bold.html): 
 ### Questions during a focus session (2026-12-26, asked by the user)
 
 On purpose different from version 10: Pause happens at once. "Reset this session?" looks like "Skip this session?". While paused, the preselected button says "Go back" instead of "Keep going", because the session stays paused.
+
+## Story 4: presence (2026-12-26, light and dark)
+
+| View | Result |
+|---|---|
+| Settings with Look, light and dark at 100% | Same, with the softer titles chosen later |
+| Settings at 75% and 125%, light and dark | In proportion, everything visible, no scroll bar |
+| Main view in dark | The approved dimmed bunny |
+
+The [panel icon and its menu](../../docs/design/26-panel-icon.png) were not on the design page: no session, running, last minute, paused. **Waiting for the user's approval.**
+
+Also checked in the invisible GNOME session: "System" follows the desktop at once; 150% isn't offered where the settings wouldn't fit, and is used when the screen's scale changes; place, size and open list after a restart; the panel menu; both shortcuts from another app, also after a restart; Ctrl+Alt+P with an open log question shows the question and starts nothing (quickstart check 10). The settings never scroll, tested with the log on, off, without a file and with a missing file. A running session used 0.16% of one processor core, measured for 25 seconds.
+
+Found and fixed: the bunny covered fullscreen apps. The earlier note that it stays behind them was wrong. It now steps aside and comes back afterwards.
+
+Not checked yet: the user's own desktop (quickstart checks 11 to 15), a real film in fullscreen, two screens, and KDE.

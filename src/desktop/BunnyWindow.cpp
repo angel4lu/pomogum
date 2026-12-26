@@ -1,6 +1,7 @@
 #include "BunnyWindow.h"
 
 #include "DesktopSettings.h"
+#include "FullscreenWatch.h"
 #include "ScreenScale.h"
 #include "art/BunnyItem.h"
 #include "core/PomodoroTimer.h"
@@ -41,6 +42,7 @@ BunnyWindow::BunnyWindow(Settings *settings, Today *today, PomodoroTimer *timer,
     connect(&m_moved, &QTimer::timeout, this, [this] { m_settings->setPosition(m_home); });
     connect(&m_picker, &FilePicker::chosen, this, &BunnyWindow::fileChosen);
     connect(settings, &Settings::changed, this, &BunnyWindow::applySize);
+    connect(settings, &Settings::changed, this, &BunnyWindow::desktopChanged);  // the look
     connect(desktop, &DesktopSettings::changed, this, &BunnyWindow::desktopChanged);
     connect(this, &QWindow::screenChanged, this, &BunnyWindow::followScreen);
 
@@ -61,6 +63,20 @@ BunnyWindow::BunnyWindow(Settings *settings, Today *today, PomodoroTimer *timer,
     m_home = inside(settings->position().value_or(corner), BunnyArt::Shut * m_cell);
     makeRoom(m_stretch);
     markHeadroom();
+    m_watch = std::make_unique<FullscreenWatch>(this);
+    connect(m_watch.get(), &FullscreenWatch::changed, this, &BunnyWindow::stepAside);
+}
+
+BunnyWindow::~BunnyWindow() = default;
+
+// Behind a fullscreen app, and on top again afterwards.
+void BunnyWindow::stepAside(bool fullscreen)
+{
+    setFlag(Qt::WindowStaysOnTopHint, !fullscreen);
+    if (fullscreen)
+        lower();
+    else
+        raise();
 }
 
 QRect BunnyWindow::freeArea() const
@@ -72,6 +88,8 @@ QRect BunnyWindow::freeArea() const
             return s->availableGeometry();
     return screen()->availableGeometry();
 }
+
+bool BunnyWindow::dark() const { return m_settings->look() == "dark" || (m_settings->look() == "system" && m_desktop->dark()); }
 
 bool BunnyWindow::reducedMotion() const { return m_desktop->reducedMotion(); }
 
@@ -89,10 +107,19 @@ void BunnyWindow::followScreen()
 void BunnyWindow::applySize()
 {
     const double scale = ScreenScale::of(screen());
-    const int cell = ScreenScale::bunnyPixel(ScreenScale::largestFitting(m_settings->size(), scale, freeArea().height()), scale);
-    if (cell == m_cell)
+    const int free = freeArea().height(), size = ScreenScale::largestFitting(m_settings->size(), scale, free);
+    const int cell = ScreenScale::bunnyPixel(size, scale);
+    if (cell == m_cell && size == m_size && free == m_free && scale == m_scale)
         return;
+    m_scale = scale;
+    const bool resized = cell != m_cell;
     m_cell = cell;
+    m_size = size;
+    m_free = free;
+    if (resized && isVisible()) {  // a larger bunny at the edge moves back onto the screen
+        m_home = inside(m_home, BunnyArt::Shut * m_cell);
+        m_moved.start();
+    }
     emit cellChanged();
     makeRoom(m_stretch);
     markHeadroom();
@@ -115,6 +142,17 @@ void BunnyWindow::markHeadroom()
     xcb_flush(display);
     free(atom);
 }
+
+int BunnyWindow::nextSize(int by) const
+{
+    const int i = int(ScreenScale::Sizes.indexOf(m_size)) + by;
+    if (i < 0 || i >= ScreenScale::Sizes.size())
+        return m_size;
+    const int next = ScreenScale::Sizes[i];
+    return by < 0 || ScreenScale::fits(next, m_scale, m_free) ? next : m_size;
+}
+
+void BunnyWindow::stepSize(int by) { m_settings->setSize(nextSize(by)); }
 
 QPoint BunnyWindow::inside(QPoint at, int height) const
 {
@@ -170,8 +208,7 @@ bool BunnyWindow::event(QEvent *event)
     case QEvent::MouseButtonPress: keyboard(false); break;
     case QEvent::Close:
         event->ignore();
-        showBunny();
-        emit quitAsked();
+        askQuit();
         return true;
     default: break;
     }
@@ -182,6 +219,22 @@ void BunnyWindow::showBunny()
 {
     show();
     raise();
+    if (m_placed != position())
+        setPosition(m_placed);  // the desktop may have put it elsewhere
+}
+
+void BunnyWindow::toggle()
+{
+    if (isVisible())
+        hide();
+    else
+        showBunny();
+}
+
+void BunnyWindow::askQuit()
+{
+    showBunny();
+    emit quitAsked();
 }
 
 void BunnyWindow::quitApp()

@@ -34,6 +34,7 @@ Item {
     focus: true
 
     Binding { target: Style; property: "cell"; value: main.desk.cell }
+    Binding { target: Style; property: "dark"; value: main.desk.dark }
     Binding { target: Style; property: "showFocus"; value: main.desk.byKeyboard }
 
     function open(what: string) {
@@ -410,6 +411,7 @@ Item {
     Component {
         id: settingsView
         SettingsPanel {
+            desk: main.desk
             today: main.today
             settings: main.settings
             onChooseFile: main.desk.chooseFile()

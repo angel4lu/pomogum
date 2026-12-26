@@ -47,7 +47,7 @@ Use a copy of a file with your own notes in it as the log file.
 11. Repeat the five prototype checks: on top, see-through with clicks passing, dragging, fullscreen video, same position.
 12. Open the settings at every offered size, with the log on and off: never a scroll bar.
 13. Switch the system between light and dark; the bunny follows when set to System.
-14. The panel icon shows the time; its menu shows and hides the bunny; both shortcuts work from another app.
+14. The panel icon shows the time; its menu shows and hides the bunny; both shortcuts work from another app. The shortcuts need the installed app (`cmake --install build --prefix ~/.local`); the first time, the desktop asks which keys to use.
 15. Leave a session running for 25 minutes: less than 1% processor (`pidstat -p $(pgrep pomodoro-bunny) 60 25`), and it ends within 1 second of a clock.
 
 ### Look

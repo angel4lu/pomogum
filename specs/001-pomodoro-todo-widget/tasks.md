@@ -148,14 +148,14 @@ Phases are removed from this version, so parts of T020, T022, T027–T029 no lon
 
 **Independent Test**: quickstart.md, checks 11–15.
 
-- [ ] T057 [P] [US4] Implement `src/desktop/PanelTimer.h` and `.cpp`: minutes in the icon, seconds in the last minute, a menu whose first available entry is Show bunny / Hide bunny, double click, and Quit that asks (contracts/desktop.md)
-- [ ] T058 [P] [US4] Implement `src/desktop/Shortcuts.h` and `.cpp`: register with the portal, bind `toggle-bunny` (Ctrl+Alt+B) and `start-pause` (Ctrl+Alt+P), and work without them if refused
-- [ ] T059 [US4] Connect the shortcuts and the panel in `src/main.cpp`: pausing and resuming happen at once, and starting is refused while the log question is open
-- [ ] T060 [US4] Add the section "Look" to `qml/SettingsPanel.qml`: System / Light / Dark, and size 75–150%, offering only sizes that fit
-- [ ] T061 [US4] Apply dark colours and size changes at once in `qml/Main.qml` and `src/desktop/BunnyWindow.cpp`; use the largest size that fits when the screen changes
+- [X] T057 [P] [US4] Implement `src/desktop/PanelTimer.h` and `.cpp`: minutes in the icon, seconds in the last minute, a menu whose first available entry is Show bunny / Hide bunny, double click, and Quit that asks (contracts/desktop.md)
+- [X] T058 [P] [US4] Implement `src/desktop/Shortcuts.h` and `.cpp`: register with the portal, bind `toggle-bunny` (Ctrl+Alt+B) and `start-pause` (Ctrl+Alt+P), and work without them if refused
+- [X] T059 [US4] Connect the shortcuts and the panel in `src/main.cpp`: pausing and resuming happen at once, and starting is refused while the log question is open
+- [X] T060 [US4] Add the section "Look" to `qml/SettingsPanel.qml`: System / Light / Dark, and size 75–150%, offering only sizes that fit
+- [X] T061 [US4] Apply dark colours and size changes at once in `qml/Main.qml` and `src/desktop/BunnyWindow.cpp`; use the largest size that fits when the screen changes
 - [X] T062 [US4] Remember whether the list was open, in `src/core/Settings.cpp` and `qml/Main.qml`
-- [ ] T063 [P] [US4] Write `tests/qml/tst_settings.qml`: no scrolling at any offered size with the log on and off, and the focus staying on the size buttons
-- [ ] T064 [US4] Extend `tests/desktop/window-check.sh`: fullscreen windows stay above, position and size after a restart
+- [X] T063 [P] [US4] Write `tests/qml/tst_settings.qml`: no scrolling at any offered size with the log on and off, and the focus staying on the size buttons
+- [X] T064 [US4] Extend `tests/desktop/window-check.sh`: fullscreen windows stay above, position and size after a restart
 - [ ] T065 [US4] Run quickstart checks 11–15 with the user, compare dark mode and all sizes with the design page, and add the results to `design-review.md`
 
 **Checkpoint**: everything in the spec is built.

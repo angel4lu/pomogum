@@ -2,7 +2,7 @@
 
 A small always-on-top desktop widget that combines a **daily to-do list** with a **focus/break timer**, held by a retro pixel bunny that blows bubblegum while you focus. It can also keep a log in any text file you choose.
 
-> **Status:** parts 1 to 3 of 4 work: today's tasks, the timer, and the log file for tasks and sessions. Dark mode, sizes and the panel timer come next.
+> **Status:** all four parts work: today's tasks, the timer, the log file, and dark mode, sizes, the panel timer and shortcuts. The final checks come next.
 
 ## Features (planned)
 
@@ -39,7 +39,7 @@ cmake -B build -G Ninja && cmake --build build
 ./build/pomodoro-bunny
 ```
 
-The packages to install first are in the [quickstart](specs/001-pomodoro-todo-widget/quickstart.md). To see a whole session in 25 seconds: `./build/pomodoro-bunny --test-profile /tmp/bunny --minutes-as-seconds`. To add the app to your apps menu: `cmake --install build --prefix ~/.local`
+The packages to install first are in the [quickstart](specs/001-pomodoro-todo-widget/quickstart.md). To see a whole session in 25 seconds: `./build/pomodoro-bunny --test-profile /tmp/bunny --minutes-as-seconds`. To add the app to your apps menu, which the shortcuts (Ctrl+Alt+B and Ctrl+Alt+P) need: `cmake --install build --prefix ~/.local`
 
 ## Target platforms
 
@@ -66,4 +66,4 @@ This project uses [Spec Kit](https://github.com/github/spec-kit):
 4. Design: final look ✅, small window test on the desktop ✅
 5. `/speckit-plan`: technology and architecture ✅
 6. `/speckit-tasks`: task list ✅
-7. `/speckit-implement`: build it, one story at a time (tasks and log ✅, timer ✅, log question ✅, presence)
+7. `/speckit-implement`: build it, one story at a time (tasks and log ✅, timer ✅, log question ✅, presence ✅, final checks)

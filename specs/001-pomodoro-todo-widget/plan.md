@@ -84,6 +84,7 @@ src/
 │   └── TimerStore.*     # timer state on disk
 ├── desktop/             # one small class per desktop feature
 │   ├── BunnyWindow.*    # on top, outline, dragging, position
+│   ├── FullscreenWatch.*# steps aside for fullscreen apps
 │   ├── FilePicker.*     # the desktop's own file dialog
 │   ├── ScreenScale.*    # screen pixels per bunny pixel
 │   ├── DesktopSettings.*# dark mode, reduced motion

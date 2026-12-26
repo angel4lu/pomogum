@@ -4,6 +4,7 @@ import Bunny.Controls
 // The settings are always shown whole; they never scroll.
 Column {
     id: panel
+    required property var desk
     required property var today
     required property var settings
     signal chooseFile()
@@ -70,6 +71,87 @@ Column {
         Hint {
             text: !panel.settings.logOn ? "Off: tasks and sessions aren’t saved."
                 : panel.today.logName ? "Saves your tasks and sessions." : "Any text or Markdown file works."
+        }
+    }
+
+    Section {
+        title: "Look"
+
+        Row {
+            spacing: Style.px(12)
+            Repeater {
+                model: [["system", "System"], ["light", "Light"], ["dark", "Dark"]]
+                Item {
+                    id: look
+                    required property var modelData
+                    width: words.x + words.width
+                    height: Style.px(32)
+                    PixelCheck {
+                        id: pick
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: look.modelData[1]
+                        Accessible.role: Accessible.RadioButton
+                        checked: panel.settings.look === look.modelData[0]
+                        onClicked: {
+                            panel.settings.look = look.modelData[0]
+                            checked = Qt.binding(() => panel.settings.look === look.modelData[0])
+                        }
+                    }
+                    PixelText {
+                        id: words
+                        anchors.left: pick.right
+                        anchors.leftMargin: Style.px(6)
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: look.modelData[1]
+                    }
+                    MouseArea { anchors.fill: words; cursorShape: Qt.PointingHandCursor; onClicked: pick.click() }
+                }
+            }
+        }
+        Item {
+            width: parent.width
+            height: Style.px(36)
+            PixelText { anchors.verticalCenter: parent.verticalCenter; text: "Size" }
+            Row {
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: Style.px(4)
+                // at the last size, the focus goes to the other button
+                function step(by: int, from: Item, other: Item) {
+                    const focused = from.activeFocus
+                    panel.desk.stepSize(by)
+                    if (focused && !from.enabled)
+                        other.forceActiveFocus()
+                }
+                PixelButton {
+                    id: smaller
+                    pixelIcon: "minus"
+                    text: "Smaller"
+                    enabled: panel.desk.canShrink
+                    onClicked: parent.step(-1, smaller, larger)
+                }
+                Rectangle {
+                    width: Style.px(44)
+                    height: Style.px(32)
+                    color: Style.fur
+                    border.width: Style.cell
+                    border.color: Style.ink
+                    PixelText {
+                        objectName: "size"
+                        anchors.centerIn: parent
+                        font.pixelSize: Style.px(18)
+                        text: panel.desk.percent + "%"
+                        Accessible.name: "Size: " + text
+                    }
+                }
+                PixelButton {
+                    id: larger
+                    pixelIcon: "plus"
+                    text: "Larger"
+                    enabled: panel.desk.canGrow
+                    onClicked: parent.step(1, larger, smaller)
+                }
+            }
         }
     }
 

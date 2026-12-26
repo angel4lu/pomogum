@@ -4,8 +4,10 @@
 
 #include <QQuickView>
 #include <QTimer>
+#include <memory>
 
 class DesktopSettings;
+class FullscreenWatch;
 class PomodoroTimer;
 class Settings;
 class Today;
@@ -16,22 +18,34 @@ class BunnyWindow : public QQuickView
     Q_OBJECT
     Q_PROPERTY(int cell READ cell NOTIFY cellChanged)                  // screen pixels per bunny pixel
     Q_PROPERTY(int freeCells READ freeCells NOTIFY cellChanged)        // free screen height, in bunny pixels
+    Q_PROPERTY(int percent READ percent NOTIFY cellChanged)            // in %, as shown: the wanted one may not fit
+    Q_PROPERTY(bool canGrow READ canGrow NOTIFY cellChanged)
+    Q_PROPERTY(bool canShrink READ canShrink NOTIFY cellChanged)
+    Q_PROPERTY(bool dark READ dark NOTIFY desktopChanged)
     Q_PROPERTY(bool reducedMotion READ reducedMotion NOTIFY desktopChanged)
     Q_PROPERTY(bool byKeyboard READ byKeyboard NOTIFY byKeyboardChanged)  // whether to show the focus
 public:
     BunnyWindow(Settings *settings, Today *today, PomodoroTimer *timer, DesktopSettings *desktop);
+    ~BunnyWindow() override;
 
     // Before the application starts: through XWayland, and without Qt's own scaling.
     static bool prepare();
 
     void showBunny();
+    void toggle();   // show or hide
+    void askQuit();  // shows the bunny with its question
 
     int cell() const { return m_cell; }
     int freeCells() const;
+    int percent() const { return m_size; }
+    bool canGrow() const { return nextSize(1) != m_size; }
+    bool canShrink() const { return nextSize(-1) != m_size; }
+    bool dark() const;
     bool reducedMotion() const;
     bool byKeyboard() const { return m_byKeyboard; }
 
     Q_INVOKABLE void makeRoom(int stretch);  // room for a tummy this much longer
+    Q_INVOKABLE void stepSize(int by);       // to the next size that fits: 1 larger, -1 smaller
     Q_INVOKABLE void startMove() { startSystemMove(); }
     Q_INVOKABLE void chooseFile() { m_picker.open(this, tr("Choose your log file")); }
     Q_INVOKABLE void quitApp();
@@ -51,6 +65,8 @@ private:
     QRect freeArea() const;
     void followScreen();
     void applySize();
+    int nextSize(int by) const;
+    void stepAside(bool fullscreen);
     void place(QPoint at);
     void markHeadroom();
     QPoint inside(QPoint at, int height) const;
@@ -59,7 +75,11 @@ private:
     Today *m_today;
     DesktopSettings *m_desktop;
     FilePicker m_picker;
+    std::unique_ptr<FullscreenWatch> m_watch;
+    double m_scale = 1;     // screen pixels per desktop pixel
     int m_cell = 4;
+    int m_size = 100;
+    int m_free = 0;         // the free screen height the size was chosen for
     int m_stretch = 0;
     bool m_byKeyboard = false;
     QPoint m_home;          // where the user put it; an open tummy near the bottom moves it up for a while
