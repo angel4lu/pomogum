@@ -229,6 +229,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **FR-046**: The settings MUST always be shown whole, without a scroll bar.
 - **FR-047**: The widget MUST offer every size from 60 to 150% (default 100) at which all bunny pixels are equally large, scaling everything together. Which ones these are depends on the screen, for example 63, 75, 88, 100 and 113%. A size MUST NOT be offered if the settings would not fit in the free screen height at that size.
 - **FR-048**: With the list open, the bunny MUST grow with its tasks up to 2.5 times its width or 95% of the free screen height, whichever is smaller. Beyond that, only the task list MUST scroll.
+- **FR-049**: The settings MUST offer a tick sound, off by default: one short "Pixel" tick per second, only while a focus session is running (not while paused, and not in breaks). (Added 2026-12-26.)
 
 ### Key Entities
 
