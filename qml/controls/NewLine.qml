@@ -10,21 +10,22 @@ Item {
 
     implicitHeight: Style.px(32)
 
-    // the tick box to come: a dotted square of 6 by 6 bunny pixels
+    // the tick box to come: a square of dots, four on each side, with one in every corner
     Item {
         id: box
         width: Style.cell * 6
         height: width
         anchors.verticalCenter: parent.verticalCenter
+        function at(i: int): int { return Math.round(i * Style.cell * 5 / 3) }
         Repeater {
-            model: 36
+            model: 16
             Rectangle {
                 required property int index
-                readonly property int column: index % 6
-                readonly property int row: Math.floor(index / 6)
-                visible: (column % 5 === 0 || row % 5 === 0) && (column + row) % 2 === 0
-                x: column * Style.cell
-                y: row * Style.cell
+                readonly property int column: index % 4
+                readonly property int row: Math.floor(index / 4)
+                visible: column % 3 === 0 || row % 3 === 0
+                x: box.at(column)
+                y: box.at(row)
                 width: Style.cell
                 height: Style.cell
                 color: Style.mute

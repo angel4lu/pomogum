@@ -63,5 +63,5 @@ Compared with [the final list](../../docs/design/23-final-list.html), which repl
 Also checked in the invisible GNOME session, with a copy of a real file from before the change: today's tasks and sessions are kept and only the `#### No phase` line goes away; an earlier day with phases stays byte for byte the same.
 
 Differences on purpose:
-- The dots of the empty tick box are whole bunny pixels (the page uses the browser's dots).
+- The dots of the empty tick box are square, like every other pixel (the browser draws them round). Same number, size and places, after fixing two missing corners the user noticed.
 - Words still in the new-task line when the list closes become a task.
