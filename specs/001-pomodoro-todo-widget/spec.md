@@ -145,7 +145,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **Log turned off during the day**: what was already saved stays in the file; the tasks stay in the widget until it is closed or the day ends. An open log question closes without logging.
 - **Log on but no file chosen yet**: works as if the log were off, and the settings ask for a file.
 - **The widget is moved to a smaller screen**: if its size no longer fits, it uses the largest size that does.
-- **Deleting a phase that contains tasks**: the user is asked to confirm; its tasks move to "No phase".
+- **Deleting a phase that contains tasks**: the user is asked to confirm; its tasks move to "No phase", or stay as a simple list if it was the only phase.
 - **Empty phase**: allowed; it shows "0/0" and is not marked done.
 - **Empty task text or empty day name**: empty task text is not saved; an empty day name goes back to "My day".
 - **Focus session reaches zero while the confirmation pop-up is open**: the pop-up closes and the session ends normally.
@@ -169,7 +169,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **FR-002**: The widget MUST show the day's date and an editable day name (default "My day"), aligned to the right, at the top of the list.
 - **FR-003**: "Today" MUST be determined by a configurable day start time (default 04:00): times before it belong to the previous date. At that time the widget MUST switch to the new day automatically.
 - **FR-004**: Users MUST be able to create, rename, reorder and delete phases within a day.
-- **FR-005**: A "No phase" group MUST always exist; it cannot be renamed or deleted.
+- **FR-005**: Tasks without a phase belong to a "No phase" group, which cannot be renamed or deleted. While the day has no phases, its tasks MUST be shown as a simple list with an "Add a task" button, without the "No phase" name. Once there are phases, "No phase" MUST be shown last, and only when it has tasks.
 - **FR-006**: Users MUST be able to add, edit, delete and reorder tasks, and move a task between phases.
 - **FR-007**: Users MUST be able to mark a task done or not done. Marking it done MUST record the completion time; marking it not done MUST clear it.
 - **FR-008**: Each phase MUST show its progress (done/total) and be shown as done when it has at least one task and all of them are done. Phases MUST be collapsible.
@@ -233,7 +233,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 ### Key Entities
 
 - **Day**: one logical day (based on the day start time). Has a date, a name, an ordered list of phases, and logged sessions. Saved as one section of the log file when the log is on.
-- **Phase**: a named, ordered group of tasks within a day. "No phase" is a special phase that always exists. Its progress and done state are derived from its tasks.
+- **Phase**: a named, ordered group of tasks within a day. "No phase" is a special phase for tasks without one; see FR-005 for when it is shown. Its progress and done state are derived from its tasks.
 - **Task**: a short text belonging to one phase, with a done state and, when done, a completion time.
 - **Session**: one focus or break run. Has a type, a name, a planned length, and an actual start and end. Becomes a **Log entry** (type, start, end, name, note) only if the user chooses to log it.
 - **Timer state**: the current phase, position in the 4-focus cycle, planned length, remaining time, paused/running state, session name, and any pending log question. Kept only so the timer survives locks, crashes and restarts; it is not user data.

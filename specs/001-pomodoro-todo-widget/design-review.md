@@ -18,3 +18,4 @@ Differences on purpose:
 - The space for the clock is empty until story 2.
 - After adding tasks, Escape puts the focus back on + (the page lost it).
 - If the log file disappears while the quit question is open, pressing Quit first shows the new warning; pressing it again quits.
+- Changed after the user tried it: without phases the tasks are a simple list with "Add a task"; "No phase" only appears next to phases, when it has tasks.

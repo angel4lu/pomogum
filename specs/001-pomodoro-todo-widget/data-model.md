@@ -14,7 +14,7 @@ Where data lives:
 |---|---|
 | date | The logical date: times before the day start belong to the previous date |
 | name | Default "My day"; empty goes back to the default |
-| phases | Ordered. "No phase" always exists, is always last, and can't be renamed or deleted |
+| phases | Ordered. "No phase" always exists, is always last, and can't be renamed or deleted. Shown only as in FR-005 |
 | sessions | Logged sessions, in order of start time |
 
 At the day start time the widget saves the old day, then shows an empty new one. Changes that could not be saved yet stay in memory under their own date until the file is back.

@@ -123,7 +123,7 @@ Column {
         wrapMode: Text.Wrap
         lineHeight: 1.1
         color: Style.mute
-        text: "Nothing planned yet. Press + to add your first task."
+        text: "Nothing planned yet."
     }
 
     Repeater {

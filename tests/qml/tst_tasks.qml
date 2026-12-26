@@ -83,7 +83,7 @@ Item {
         function test_addingTasks() {
             press("Show tasks")
             compare(focused(), "Hide tasks")
-            press("Add a task to No phase")
+            press("Add a task")
             compare(focused(), "New task")
             enter("Coffee")
             compare(focused(), "New task")
@@ -91,7 +91,42 @@ Item {
             compare(tasks(0), "Coffee, Water")
             keyClick(Qt.Key_Escape)
             wait(1)
-            compare(focused(), "Add a task to No phase")
+            compare(focused(), "Add a task")
+        }
+        function shown(label): bool {       // is there a visible control with this name?
+            const look = i => i.visible && (i.text === label || Array.from(i.children).some(look))
+            return look(item("content").item)
+        }
+        function test_noPhaseOnlyWhenNeeded() {
+            press("Show tasks")
+            day.addTask(0, "Coffee")
+            wait(1)
+            verify(shown("Coffee") && shown("Add a task") && !shown("No phase"))    // a simple list
+            press("Add a phase")
+            enter("Build")
+            verify(shown("Coffee") && shown("No phase") && !shown("Add a task"))
+            press("Coffee")
+            press("Move up")                    // into Build: nothing is left without a phase
+            compare(tasks(0), "Coffee")
+            compare(focused(), "Move down")      // it can't go further up
+            verify(!shown("No phase"))
+            press("Move down")                  // and out again
+            verify(shown("No phase"))
+            press("Move up")
+            press("Build")
+            press("Delete")
+            verify(shown("Delete “Build”? Its task stays in your list."))
+            press("Delete")
+            verify(shown("Coffee") && shown("Add a task") && !shown("No phase"))
+        }
+        function test_foldedTasksDontDisappear() {
+            fillDay()
+            press("Fold No phase")
+            verify(!shown("Coffee"))
+            press("Research")
+            press("Delete")
+            press("Delete")
+            verify(shown("Coffee"))
         }
         function test_ticking() {
             fillDay()

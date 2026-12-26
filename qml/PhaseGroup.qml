@@ -15,12 +15,16 @@ Section {
     readonly property bool editing: list.isEditing("phase", index)
     readonly property bool deleting: list.isEditing("delete", index)
     readonly property bool adding: list.isEditing("add", index)
+    // without any phases this is a simple list; next to phases, "No phase" only shows when it has tasks
+    readonly property bool plain: fixed && list.phaseCount === 1
 
-    Accessible.name: name
+    visible: !fixed || plain || total > 0 || adding
+
+    Accessible.name: plain ? "Tasks" : name
 
     function task(i: int): Item { return rows.itemAt(i) }
     function focusName() { title.forceActiveFocus() }
-    function focusPlus() { plus.forceActiveFocus() }
+    function focusPlus() { (plain ? addTask : plus).forceActiveFocus() }
     function focusKeep() { keep.forceActiveFocus() }
     function beginEditing() { rename.begin() }
     function beginAdding() { add.begin() }
@@ -37,7 +41,7 @@ Section {
 
     Item {
         id: head
-        visible: !group.editing && !group.deleting
+        visible: !group.editing && !group.deleting && !group.plain
         width: parent.width
         height: Math.max(title.implicitHeight, plus.height)
 
@@ -142,7 +146,10 @@ Section {
             width: parent.width
             wrapMode: Text.Wrap
             lineHeight: 1.15
-            text: `Delete “${group.name}”? Its ${group.total === 1 ? "task moves" : group.total + " tasks move"} to No phase.`
+            readonly property bool one: group.total === 1
+            text: `Delete “${group.name}”? Its ` + (group.list.phaseCount === 2
+                ? (one ? "task stays" : group.total + " tasks stay") + " in your list."
+                : (one ? "task moves" : group.total + " tasks move") + " to No phase.")
         }
         Row {
             spacing: Style.px(6)
@@ -156,7 +163,7 @@ Section {
         id: rows
         model: group.tasks
         TaskRow {
-            visible: group.open
+            visible: group.open || group.plain
             list: group.list
             phase: group.index
             siblings: group.total
@@ -178,5 +185,14 @@ Section {
             add.begin()
         }
         onDismissed: { text = ""; group.list.finish("add", group.index) }
+    }
+
+    Item { width: 1; height: Style.px(8); visible: addTask.visible && group.total > 0 }
+    PixelButton {
+        id: addTask
+        visible: group.plain && !group.adding
+        width: parent.width
+        text: "Add a task"
+        onClicked: group.list.startEdit({kind: "add", p: group.index})
     }
 }
