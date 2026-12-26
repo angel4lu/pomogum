@@ -29,7 +29,7 @@ FullscreenWatch::FullscreenWatch(QWindow *bunny) : m_bunny(bunny)
     QSurfaceFormat format;
     format.setAlphaBufferSize(8);
     m_panel.setFormat(format);
-    m_panel.setTitle("Pomodoro Bunny (fullscreen watch)");
+    m_panel.setTitle("Pomogum (fullscreen watch)");
     m_panel.setFlags(Qt::FramelessWindowHint | Qt::WindowTransparentForInput | Qt::WindowDoesNotAcceptFocus);
     m_panel.setTransientParent(bunny);  // so it is just above the bunny as long as nothing is fullscreen
     m_panel.resize(1, 1);

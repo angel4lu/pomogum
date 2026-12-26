@@ -84,6 +84,7 @@ public:
 signals:
     void changed();
     void ticked();
+    void started();  // not on Resume
     // The user wants this session in the log.
     void logged(const QDateTime &start, const QDateTime &end, const QString &typeName, const QString &name, const QString &note);
     // Time is up (not on Skip). `late`: it ended a while ago, for example while the computer slept.

@@ -32,7 +32,7 @@ TimerStore::TimerStore(PomodoroTimer *timer, const QString &file, QObject *paren
 
 QString TimerStore::defaultFile()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + "/pomodoro-bunny/timer.json";
+    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + "/pomogum/timer.json";
 }
 
 bool TimerStore::save()

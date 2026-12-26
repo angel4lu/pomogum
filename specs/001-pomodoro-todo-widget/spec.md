@@ -1,4 +1,6 @@
-# Feature Specification: Pomodoro & Daily To-Do Desktop Widget
+# Feature Specification: Pomogum, a Focus Timer & Daily To-Do Desktop Widget
+
+**App name**: Pomogum, chosen by the user on 2026-12-26. It names the gum and not the bunny, because later versions may add other creatures. **Logo**: A2 of [round 3](../../docs/design/30-logo-name-round-3.html), a gum bubble in the shape of a bunny's head with tomato leaves.
 
 **Feature Branch**: `001-pomodoro-todo-widget`
 
@@ -182,7 +184,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **FR-012**: The timer MUST support Start, Pause/Resume, Skip and Reset.
 - **FR-013**: A session's name MUST default to its type ("Focus", "Short break" or "Long break") and be editable. An empty name MUST go back to the default.
 - **FR-014**: The timer MUST NOT start the next phase automatically; it MUST show the next phase ready and wait for the user.
-- **FR-015**: When a session ends, the widget MUST show a desktop notification and play a sound.
+- **FR-015**: When a session ends, the widget MUST show a desktop notification and play its own sound (FR-050).
 - **FR-016**: Skip MUST, once confirmed where FR-041 requires it, end the current session and continue as if it had ended (log question if the log is on, then next phase). Reset MUST, once confirmed where FR-041 requires it, restart the current phase from its full length without a log prompt.
 - **FR-017**: The timer and any pending log prompt MUST survive screen locking, sleep, crashes, and restarts of the computer or the desktop session, without losing time accuracy.
 - **FR-018**: The timer MUST be independent of the task list: sessions are not attached to tasks.
@@ -224,12 +226,13 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **FR-033**: The widget MUST offer light and dark appearances, following the system setting by default, with a manual override.
 - **FR-034**: The widget MUST show a small bunny face in the system panel/tray, grey while a session is paused, with the remaining time in its menu and tooltip. (Changed 2026-12-26: the user chose the face over a number, which was too small to read.) Clicking it MUST show or hide the widget or, where the desktop always opens a menu on a click (such as Ubuntu's GNOME), open a menu whose first available entry does so; a double click MUST then do it directly.
 - **FR-035**: *Removed on 2026-12-26: no system-wide keyboard shortcuts in this version.*
-- **FR-036**: The settings MUST contain: Keep a log and its file; appearance (System, Light, Dark); size; default focus, short break and long break lengths; and day start time.
+- **FR-036**: The settings MUST contain: Keep a log and its file; appearance (System, Light, Dark); size; sounds and tick; default focus, short break and long break lengths; and day start time.
 - **FR-045**: The settings MUST look clearly different from the main view: a "Settings" title, the bunny's glasses (hidden while it has gum) and a back arrow, without the timer, Start, Skip, Reset, squares or the quit ×. The back arrow, the gear and Escape MUST return to the previous view. A running session MUST continue.
 - **FR-046**: The settings MUST always be shown whole, without a scroll bar.
 - **FR-047**: The widget MUST offer every size from 60 to 150% (default 100) at which all bunny pixels are equally large, scaling everything together. Which ones these are depends on the screen, for example 63, 75, 88, 100 and 113%. A size MUST NOT be offered if the settings would not fit in the free screen height at that size.
 - **FR-048**: With the list open, the bunny MUST grow with its tasks up to 2.5 times its width or 95% of the free screen height, whichever is smaller. Beyond that, only the task list MUST scroll.
 - **FR-049**: The settings MUST offer a tick sound, off by default: one short "Pixel" tick per second, only while a focus session is running (not while paused, and not in breaks). (Added 2026-12-26.)
+- **FR-050**: The widget MUST play one short pixel sound, chosen by the user on 2026-12-26 from [Logo, sounds and names](../../docs/design/31-logo-sounds-names.html), when: a focus session reaches its full length ("Pop and plop", together with the pop), a break reaches its full length ("Wake-up"), a session starts ("Blip"; not on Resume), and a task is ticked off ("Bloop"; not when unticked). Skip and Reset MUST be silent. The settings MUST offer to turn all sounds off, on by default; the widget is then completely silent, the tick included.
 
 ### Key Entities
 
@@ -237,7 +240,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **Task**: a short text with a done state and, when done, a completion time.
 - **Session**: one focus or break run. Has a type, a name, a planned length, and an actual start and end. Becomes a **Log entry** (type, start, end, name, note) only if the user chooses to log it.
 - **Timer state**: the current phase, position in the 4-focus cycle, planned length, remaining time, paused/running state, session name, and any pending log question. Kept only so the timer survives locks, crashes and restarts; it is not user data.
-- **Settings**: whether the log is on, the log file, day start time, default timer lengths, appearance, size, last window position, and whether the list was open.
+- **Settings**: whether the log is on, the log file, day start time, default timer lengths, appearance, size, sounds and tick on or off, last window position, and whether the list was open.
 
 #### Illustrative section of the log file
 

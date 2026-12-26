@@ -2,7 +2,7 @@
 
 #include <QObject>
 
-// Tells the desktop that a session has ended: one notification and one sound.
+// Tells the desktop that a session has ended: one notification. The sound is played by Sounds.
 class Notifier : public QObject
 {
     Q_OBJECT
@@ -24,5 +24,4 @@ private slots:
 private:
     QString m_appId;
     uint m_id = 0;
-    bool m_sound = false;  // the desktop plays the sound itself
 };

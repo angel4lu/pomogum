@@ -22,6 +22,36 @@ Column {
         color: Style.mute
     }
 
+    // a box with its words beside it
+    component Choice: Item {
+        id: choice
+        required property string label
+        required property bool on
+        property int role: Accessible.CheckBox
+        signal picked()
+        width: words.x + words.width
+        height: Style.px(32)
+        PixelCheck {
+            id: pick
+            anchors.verticalCenter: parent.verticalCenter
+            text: choice.label
+            Accessible.role: choice.role
+            checked: choice.on
+            onClicked: {
+                choice.picked()
+                checked = Qt.binding(() => choice.on)
+            }
+        }
+        PixelText {
+            id: words
+            anchors.left: pick.right
+            anchors.leftMargin: Style.px(6)
+            anchors.verticalCenter: parent.verticalCenter
+            text: choice.label
+        }
+        MouseArea { anchors.fill: words; cursorShape: Qt.PointingHandCursor; onClicked: pick.click() }
+    }
+
     Section {
         first: true
         title: "Log"
@@ -75,36 +105,19 @@ Column {
     }
 
     Section {
-        title: "Look"
+        title: "Look and sound"
+        endSpace: 14
 
         Row {
             spacing: Style.px(12)
             Repeater {
                 model: [["system", "System"], ["light", "Light"], ["dark", "Dark"]]
-                Item {
-                    id: look
+                Choice {
                     required property var modelData
-                    width: words.x + words.width
-                    height: Style.px(32)
-                    PixelCheck {
-                        id: pick
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: look.modelData[1]
-                        Accessible.role: Accessible.RadioButton
-                        checked: panel.settings.look === look.modelData[0]
-                        onClicked: {
-                            panel.settings.look = look.modelData[0]
-                            checked = Qt.binding(() => panel.settings.look === look.modelData[0])
-                        }
-                    }
-                    PixelText {
-                        id: words
-                        anchors.left: pick.right
-                        anchors.leftMargin: Style.px(6)
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: look.modelData[1]
-                    }
-                    MouseArea { anchors.fill: words; cursorShape: Qt.PointingHandCursor; onClicked: pick.click() }
+                    label: modelData[1]
+                    on: panel.settings.look === modelData[0]
+                    role: Accessible.RadioButton
+                    onPicked: panel.settings.look = modelData[0]
                 }
             }
         }
@@ -153,6 +166,21 @@ Column {
                 }
             }
         }
+        Row {
+            spacing: Style.px(28)
+            Choice {
+                label: "Sounds"
+                on: panel.settings.sounds
+                onPicked: panel.settings.sounds = !panel.settings.sounds
+            }
+            Choice {
+                label: "Tick"
+                on: panel.settings.tick
+                enabled: panel.settings.sounds
+                opacity: enabled ? 1 : .5
+                onPicked: panel.settings.tick = !panel.settings.tick
+            }
+        }
     }
 
     component Minutes: Item {
@@ -174,6 +202,7 @@ Column {
     }
     Section {
         title: "Default minutes"
+        endSpace: 14
         Minutes { type: "focus"; label: "Focus" }
         Minutes { type: "short"; label: "Short break" }
         Minutes { type: "long"; label: "Long break" }
@@ -181,6 +210,7 @@ Column {
 
     Section {
         title: "Day"
+        endSpace: 14
         Item {
             width: parent.width
             height: Style.px(36)

@@ -23,6 +23,8 @@ private slots:
         QCOMPARE(s.look(), QString("system"));
         QCOMPARE(s.size(), 100);
         QCOMPARE(s.listOpen(), false);
+        QCOMPARE(s.sounds(), true);
+        QCOMPARE(s.tick(), false);
         QVERIFY(!s.position());
     }
     void remembers()
@@ -34,6 +36,8 @@ private slots:
             s.setDayStartText("6:30");
             s.setMinutes("focus", 40);
             s.setPosition({-5, 70});
+            s.setSounds(false);
+            s.setTick(true);
         }
         const Settings s(file());
         QCOMPARE(s.logOn(), true);
@@ -41,6 +45,8 @@ private slots:
         QCOMPARE(s.dayStartText(), QString("06:30"));
         QCOMPARE(s.minutes("focus"), 40);
         QCOMPARE(*s.position(), QPoint(-5, 70));
+        QCOMPARE(s.sounds(), false);
+        QCOMPARE(s.tick(), true);
     }
     void keepsToTheLimits()
     {

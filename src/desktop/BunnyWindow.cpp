@@ -31,7 +31,7 @@ bool BunnyWindow::prepare()
 BunnyWindow::BunnyWindow(Settings *settings, Today *today, PomodoroTimer *timer, DesktopSettings *desktop)
     : m_settings(settings), m_today(today), m_desktop(desktop)
 {
-    setTitle("Pomodoro Bunny");
+    setTitle("Pomogum");
     setFlags(Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint | Qt::Tool);
     setProperty("_q_showWithoutActivating", true);
     setColor(Qt::transparent);

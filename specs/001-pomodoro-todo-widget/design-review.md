@@ -93,3 +93,13 @@ Not checked yet: the user's own desktop (quickstart checks 11 to 15), a real fil
 ### After the user tried it (2026-12-26)
 
 Fixed: the settings were sometimes cut off after a change of size (about 1 in 14 times in the test session; 24 quick changes in a row are right now), and a scroll bar flashed while the list opened. Shortcuts removed. More sizes: 63, 75, 88, 100 and 113% on a screen like the user's, all without a scroll bar.
+
+### Name, logo and sounds (2026-12-26)
+
+The app is called Pomogum, with logo A2. Sounds as chosen on [page 31](../../docs/design/31-logo-sounds-names.html): Pop 4, Break 2, Start 1, Task 2, and the Pixel tick.
+
+Different from the picture on page 31, on purpose: the line with "Sounds" and "Tick" is in the part "Look and sound" instead of under its own title "Sound", and the space above the dividers in the settings is 14 px instead of 18. With its own title, the settings would no longer fit at 113% on the user's screen. While Sounds is off, Tick is dimmed.
+
+Checked by recording the app in a private sound server: start, one tick per second of the clock, the pop when the time is up, start, and the end of the break. A running session with the tick on used about 0.1% of one processor core, measured for 25 seconds.
+
+Not checked yet: how it sounds on the user's speakers.

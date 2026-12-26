@@ -43,6 +43,7 @@ signals:
     void edited();   // by the user: to be saved
     void nameChanged();
     void counted();
+    void ticked();   // a task was ticked off
 
 private:
     bool has(int task) const { return task >= 0 && task < taskCount(); }

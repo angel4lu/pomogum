@@ -26,7 +26,7 @@ Settings::Settings(const QString &file, QObject *parent) : QObject(parent), m_fi
 
 QString Settings::defaultFile()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/pomodoro-bunny/settings.ini";
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/pomogum/settings.ini";
 }
 
 void Settings::write(const char *key, const QVariant &value)

@@ -83,6 +83,20 @@ Item {
             verify(content.contentHeight <= content.height, content.contentHeight + " in " + content.height)
             verify(110 + fakeDesk.room <= 232, "height: " + (110 + fakeDesk.room))
         }
+        function test_sounds() {
+            press("Settings")
+            press("Tick")
+            compare(bench.settings.tick, true)
+            press("Sounds")
+            compare(bench.settings.sounds, false)
+            compare(bench.settings.tick, true)   // remembered for when the sounds are back
+            keyClick(Qt.Key_Tab)
+            verify(focused() !== "Tick")         // nothing to choose while everything is silent
+            press("Sounds")
+            press("Tick")
+            compare(bench.settings.sounds, true)
+            compare(bench.settings.tick, false)
+        }
         function test_sizeKeepsTheFocus() {
             press("Settings")
             press("Larger")

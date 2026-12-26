@@ -5,8 +5,8 @@ Where data lives:
 | Data | Place | When |
 |---|---|---|
 | Tasks and logged sessions | The user's log file ([format](contracts/log-file.md)) | Only when the log is on |
-| Settings | `~/.config/pomodoro-bunny/settings.ini` | Always |
-| Timer state | `~/.local/state/pomodoro-bunny/timer.json` | Always; never contains tasks |
+| Settings | `~/.config/pomogum/settings.ini` | Always |
+| Timer state | `~/.local/state/pomogum/timer.json` | Always; never contains tasks |
 
 ## Day
 

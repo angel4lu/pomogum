@@ -37,7 +37,7 @@ All open questions were resolved in [research.md](research.md).
 | Principle | Result | How the plan meets it |
 |---|---|---|
 | I. Notes Are Never Lost | Pass | Only the bytes between a day's two marks change; whole-file atomic replacement; a section that can't be read is never overwritten; failures show a notice; quitting asks first. The timer state file holds no tasks (see the note below). |
-| II. Calm and Unobtrusive | Pass | The window opens without taking the keyboard; sessions never start on their own; the desktop's reduced-motion setting is read; one sound, at the end of a session. |
+| II. Calm and Unobtrusive | Pass | The window opens without taking the keyboard; sessions never start on their own; the desktop's reduced-motion setting is read; short, quiet sounds that can be turned off, and the tick is off by default. |
 | III. Simple MVP First | Pass | One program, one dependency (Qt), stories built in priority order. The panel timer uses Qt's own icon class instead of a hand-written one. |
 | IV. Design Before Build | Pass | Design approved (version 10) and linked from the spec; the desktop prototype passed. Each story ends with a comparison against the approved page. |
 | V. Readable and Keyboard-Friendly | Pass | Colours come from the approved design (contrast measured there); every control can be reached with the keyboard; the panel icon shows the time while the settings are open. |

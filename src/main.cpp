@@ -5,6 +5,7 @@
 #include "desktop/DesktopSettings.h"
 #include "desktop/Notifier.h"
 #include "desktop/PanelTimer.h"
+#include "desktop/Sounds.h"
 
 #include <QApplication>
 #include <QCommandLineParser>
@@ -20,14 +21,14 @@ Q_IMPORT_QML_PLUGIN(BunnyPlugin)
 Q_IMPORT_QML_PLUGIN(Bunny_ControlsPlugin)
 
 namespace {
-const QString Name = "io.github.pomodoro_bunny.PomodoroBunny";
+const QString Name = "io.github.pomogum.Pomogum";
 }
 
 // Lets a second start show the bunny that is already there.
 class OnlyOne : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.pomodoro_bunny.PomodoroBunny")
+    Q_CLASSINFO("D-Bus Interface", "io.github.pomogum.Pomogum")
 public slots:
     Q_SCRIPTABLE void Show() { emit asked(); }
 signals:
@@ -37,13 +38,13 @@ signals:
 int main(int argc, char *argv[])
 {
     if (!BunnyWindow::prepare()) {
-        std::fputs("Pomodoro Bunny needs XWayland, or an X11 desktop, to stay on top.\n", stderr);
+        std::fputs("Pomogum needs XWayland, or an X11 desktop, to stay on top.\n", stderr);
         return 1;
     }
     QLoggingCategory::setFilterRules("qt.qpa.services.warning=false");  // Qt tells the portal the app's name too late, which changes nothing here
     QApplication app(argc, argv);  // the panel icon needs more than a QGuiApplication
-    app.setApplicationName("pomodoro-bunny");
-    app.setApplicationDisplayName("Pomodoro Bunny");
+    app.setApplicationName("pomogum");
+    app.setApplicationDisplayName("Pomogum");
     app.setDesktopFileName(Name);
     app.setWindowIcon(QIcon::fromTheme(Name));
     app.setQuitOnLastWindowClosed(false);
@@ -80,6 +81,7 @@ int main(int argc, char *argv[])
     TimerStore store(&timer, testing ? folder.absoluteFilePath("timer.json") : TimerStore::defaultFile());
     DesktopSettings desktop;
     Notifier notifier(Name);
+    const Sounds sounds(&settings, &timer, today.day());
     BunnyWindow window(&settings, &today, &timer, &desktop);
     if (window.status() != QQuickView::Ready)
         return 1;

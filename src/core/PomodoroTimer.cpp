@@ -89,7 +89,8 @@ void PomodoroTimer::start()
 {
     if (m_now.state == "running" || m_now.state == "asking")
         return;
-    if (m_now.state == "ready") {
+    const bool fresh = m_now.state == "ready";
+    if (fresh) {
         m_now.minutes = minutes();
         m_now.startedAt = now();
         m_now.gum = false;
@@ -98,6 +99,8 @@ void PomodoroTimer::start()
     m_now.remaining = 0;
     m_now.state = "running";
     update();
+    if (fresh)
+        emit started();
 }
 
 void PomodoroTimer::pause()

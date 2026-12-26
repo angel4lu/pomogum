@@ -18,9 +18,9 @@
 ## Phase 1: Setup
 
 - [X] T001 Ask the user to install the Qt packages listed in `specs/001-pomodoro-todo-widget/quickstart.md`, then confirm with `qmake6 --version` that Qt is 6.8 or newer
-- [X] T002 Create `CMakeLists.txt` with the program `pomodoro-bunny`, the internal library `core` (Qt Core only), the QML module, and `ctest`; add a minimal `src/main.cpp` that starts and quits
+- [X] T002 Create `CMakeLists.txt` with the program `pomogum`, the internal library `core` (Qt Core only), the QML module, and `ctest`; add a minimal `src/main.cpp` that starts and quits
 - [X] T003 [P] Add VT323 and Silkscreen as TTF files with their OFL licence texts in `assets/fonts/`
-- [X] T004 [P] Add `assets/io.github.pomodoro_bunny.PomodoroBunny.desktop` and an app icon made from the approved bunny in `assets/icons/`, with install rules in `CMakeLists.txt`
+- [X] T004 [P] Add `assets/io.github.pomogum.Pomogum.desktop` and an app icon made from the approved bunny in `assets/icons/`, with install rules in `CMakeLists.txt`
 
 ---
 
@@ -35,7 +35,7 @@
 - [X] T009 Implement `src/desktop/ScreenScale.h` and `.cpp`: GNOME's `DisplayConfig`, then text resolution / 96, then 1 (research.md, 4)
 - [X] T010 Implement `src/core/Clock.h`: the current time, replaceable in tests
 - [X] T011 [P] Write `tests/core/tst_settings.cpp`: defaults and limits from data-model.md ("Settings"); values outside the limits become the default
-- [X] T012 Implement `src/core/Settings.h` and `.cpp`, saved in `~/.config/pomodoro-bunny/settings.ini`
+- [X] T012 Implement `src/core/Settings.h` and `.cpp`, saved in `~/.config/pomogum/settings.ini`
 - [X] T013 Implement `src/desktop/BunnyWindow.h` and `.cpp`: forces XWayland, no Qt scaling, no frame, on top, opens without taking the keyboard, outline mask from the drawing, dragging, and a remembered position that is moved back if it is off the screen
 - [X] T014 [P] Create the pixel controls in `qml/controls/`: `PixelButton.qml`, `PixelCheck.qml`, `PixelField.qml`, `PixelScrollBar.qml`, with the design page's borders, hover, disabled and visible keyboard focus, all measured in bunny pixels
 - [X] T015 Create `qml/Main.qml`: the bunny, a tummy that stretches to its content in whole bunny pixels (180–260 ms, or at once with reduced motion), and the gear, × and + / − buttons in their approved places; connect it in `src/main.cpp`
@@ -94,7 +94,7 @@
 ### Implementation
 
 - [X] T038 [US2] Implement `src/core/PomodoroTimer.h` and `.cpp`, calculating from `endsAt`
-- [X] T039 [US2] Implement `src/core/TimerStore.h` and `.cpp`, saved atomically in `~/.local/state/pomodoro-bunny/timer.json` at every change of state
+- [X] T039 [US2] Implement `src/core/TimerStore.h` and `.cpp`, saved atomically in `~/.local/state/pomogum/timer.json` at every change of state
 - [X] T040 [US2] Create `qml/TimerPanel.qml`: clock that can be clicked to change this session's minutes, session name (empty goes back to the type), four squares with tooltip, Start / Pause / Resume, and Skip and Reset on the feet
 - [X] T041 [US2] Add the confirmations for Pause and Skip in focus to `qml/TimerPanel.qml`: "Keep going" preselected, the timer keeps running, and the end of the session closes them
 - [X] T042 [US2] Connect the drawing to the timer in `qml/Main.qml`: bubble by share, thinner from 55%, wide eyes from 80%, shiver and shut eyes in the last 10 seconds, one burst, gum, tea and nap; redraw only when a pixel changes
@@ -164,10 +164,10 @@ Asked by the user after trying it (2026-12-26):
 - [X] T077 [US4] Offer every whole-pixel size from 60 to 150% in `src/desktop/ScreenScale.cpp`
 - [X] T078 [US4] Fix the settings being cut off after a change of size (`src/desktop/BunnyWindow.cpp`, `qml/Main.qml`), with the check `window_sizes`
 - [X] T079 [US4] Don't show the scroll bar while the tummy is still opening (`qml/Main.qml`)
-- [ ] T080 [US4] Tick sound "Pixel" (FR-049): one line "Tick sound" in `qml/SettingsPanel.qml`, played with Qt Multimedia from `src/desktop/`; the settings must still fit without a scroll bar
+- [X] T080 [US4] Tick sound "Pixel" (FR-049): a tick box in `qml/SettingsPanel.qml`, played with Qt Multimedia from `src/desktop/`; the settings must still fit without a scroll bar
 - [X] T081 [US4] Panel icon: only the bunny face, grey while paused, the time in the menu (`src/desktop/PanelTimer.cpp`), as the user chose
-- [ ] T082 [US4] Logo and name. Logo: chosen (A2 of `docs/design/30-logo-name-round-3.html`, the gum bunny with tomato leaves) and drawn into `assets/icons/`. Name: still open, the user picks from `docs/design/31-logo-sounds-names.html`; then update the spec, the app id, the file names and the texts
-- [ ] T083 [US4] Pixel sounds besides the tick (gum pops, break over, session starts, task ticked off): the user picks from `docs/design/31-logo-sounds-names.html`; then the spec first (new requirement, one "Sound" line in the settings), then build together with T080 in `src/desktop/`
+- [X] T082 [US4] Logo A2 of `docs/design/30-logo-name-round-3.html` in `assets/icons/`, and the name **Pomogum**: app id `io.github.pomogum.Pomogum`, program `pomogum`, folders, texts, README and spec
+- [X] T083 [US4] Pixel sounds (FR-050) in `src/desktop/Sounds.h` and `.cpp`, files in `assets/sounds/` made by `docs/design/31-sounds.py`; one line with "Sounds" and "Tick" in `qml/SettingsPanel.qml`; tests in `tests/desktop/tst_sounds.cpp`
 
 **Checkpoint**: everything in the spec is built.
 
@@ -178,7 +178,7 @@ Asked by the user after trying it (2026-12-26):
 - [ ] T066 [P] Measure contrast in light and dark on the built app (WCAG 2.1 AA) and check names for screen readers in `qml/`; record in `design-review.md`
 - [ ] T067 Install for the current user with `cmake --install build --prefix ~/.local` and check that the app starts from the app menu with the right icon
 - [ ] T068 [P] Update `README.md`: a picture, how to install, use and remove it, and that KDE is untested
-- [ ] T069 Run all of `specs/001-pomodoro-todo-widget/quickstart.md` once more on the installed app, including check 16 and the full 25-minute session
+- [ ] T069 Run all of `specs/001-pomodoro-todo-widget/quickstart.md` once more on the installed app, including check 17 and the full 25-minute session
 
 ---
 

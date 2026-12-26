@@ -28,15 +28,15 @@ top() { value 'global.display.sort_windows_by_stacking(global.get_window_actors(
 
 python3 "$BUNNY_HOME/behind.py" >"$BUNNY_HOME/behind.log" 2>&1 & BEHIND=$!
 for _ in $(seq 30); do value 'global.display.focus_window?.title' | grep -q Behind && break; sleep .2; done
-mkdir -p "$XDG_CONFIG_HOME/pomodoro-bunny"
-printf '[General]\nposition=@Point(600 300)\nsize=%s\n' "$([ "$2" ] && echo 100 || echo 150)" > "$XDG_CONFIG_HOME/pomodoro-bunny/settings.ini"
+mkdir -p "$XDG_CONFIG_HOME/pomogum"
+printf '[General]\nposition=@Point(600 300)\nsize=%s\n' "$([ "$2" ] && echo 100 || echo 150)" > "$XDG_CONFIG_HOME/pomogum/settings.ini"
 if [ "$2" = panel ]; then  # the icon needs Ubuntu's extension
     [ -d /usr/share/gnome-shell/extensions/ubuntu-appindicators@ubuntu.com ] || exit 77
     gsettings set org.gnome.shell enabled-extensions "['ubuntu-appindicators@ubuntu.com']"
 fi
 "$APP" & BUNNY=$!
-shell_eval 'global.bunny=()=>global.get_window_actors().map(a=>a.meta_window).find(w=>/^Pomodoro Bunny$/.test(w.title));global.mouse=imports.gi.Clutter.get_default_backend().get_default_seat().create_virtual_device(0);1' >/dev/null
-for _ in $(seq 30); do value 'global.bunny()?.title' | grep -q Bunny && break; sleep .2; done
+shell_eval 'global.bunny=()=>global.get_window_actors().map(a=>a.meta_window).find(w=>/^Pomogum$/.test(w.title));global.mouse=imports.gi.Clutter.get_default_backend().get_default_seat().create_virtual_device(0);1' >/dev/null
+for _ in $(seq 30); do value 'global.bunny()?.title' | grep -q Pomogum && break; sleep .2; done
 sleep .5
 
 beside() { # clicks beside the ears must reach the window behind, clicks on the bunny must not
@@ -44,7 +44,7 @@ beside() { # clicks beside the ears must reach the window behind, clicks on the 
     a=$(clicks); click 3 18; click 115 40; b=$(clicks); click 48 100; c=$(clicks)
     check "$1: clicks beside the bunny pass through" $((b - a)) 2
     check "$1: a click on the bunny does not" $((c - b)) 0
-    check "$1: on top" "$(top)" "Pomodoro Bunny"
+    check "$1: on top" "$(top)" "Pomogum"
 }
 if [ "$2" = panel ]; then
 shown() { value 'global.bunny()&&!global.bunny().minimized?"shown":"hidden"'; }
@@ -55,7 +55,7 @@ choose() { # an entry of the panel menu
     local id; id=$(menu GetLayout 0 1 '["label"]' | grep -oE "\([0-9]+, \{[^}]*'label': <'$1'" | grep -oE '[0-9]+' | head -1)
     menu Event "$id" clicked '<int32 0>' 0 >/dev/null; sleep .8
 }
-state() { sed -E 's/.*"state": ?"([a-z]*)".*/\1/' <(tr -d '\n' < "$XDG_STATE_HOME/pomodoro-bunny/timer.json"); }
+state() { sed -E 's/.*"state": ?"([a-z]*)".*/\1/' <(tr -d '\n' < "$XDG_STATE_HOME/pomogum/timer.json"); }
 sleep 1.5
 shell_eval 'global.get_window_actors().map(a=>a.meta_window).find(w=>w.title=="Behind").activate(global.get_current_time());1' >/dev/null; sleep .4
 ITEM=$(item); PLACE=$(rect)
@@ -72,9 +72,9 @@ activate; check "and shows it again, where it was" "$(shown) $(rect)" "shown $PL
 activate; choose Quit; check "Quit shows the bunny, to ask first" "$(shown) $(kill -0 $BUNNY && echo runs)" "shown runs"
 [ "$BUNNY_SHOT" ] && { point 3 -20; shell_eval 'Main.panel.statusArea[Object.keys(Main.panel.statusArea).find(k=>/appindicator/.test(k))].menu.open();1' >/dev/null; sleep 1.5; eval "$BUNNY_SHOT"; }
 kill $BUNNY; wait $BUNNY 2>/dev/null
-touch "$BUNNY_HOME/log.md"; printf 'logOn=true\nlogFile=%s\n' "$BUNNY_HOME/log.md" >> "$XDG_CONFIG_HOME/pomodoro-bunny/settings.ini"
+touch "$BUNNY_HOME/log.md"; printf 'logOn=true\nlogFile=%s\n' "$BUNNY_HOME/log.md" >> "$XDG_CONFIG_HOME/pomogum/settings.ini"
 NOW=$(date +%s%3N)
-printf '{"state":"asking","type":"focus","name":"","minutes":25,"endsAt":0,"remaining":0,"startedAt":%s,"endedAt":%s,"focusDone":1,"gum":true}' $((NOW - 1500000)) "$NOW" > "$XDG_STATE_HOME/pomodoro-bunny/timer.json"
+printf '{"state":"asking","type":"focus","name":"","minutes":25,"endsAt":0,"remaining":0,"startedAt":%s,"endedAt":%s,"focusDone":1,"gum":true}' $((NOW - 1500000)) "$NOW" > "$XDG_STATE_HOME/pomogum/timer.json"
 "$APP" & BUNNY=$!; sleep 2.5
 ITEM=$(item)
 check "with an open log question, the menu says so and can't start" "$(words)" "Log this session?|Hide bunny|Start|Quit"
@@ -124,19 +124,19 @@ for _ in 1 2 3 4 5 6; do shell_eval '(()=>{const [x,y]=global.get_pointer();glob
 button 0; sleep .8
 read -r X2 Y2 _ _ <<<"$(rect)"
 check "dragging moves it" "$([ $((X2 - X)) -ge 150 ] && [ $((Y2 - Y)) -ge 30 ] && echo yes)" yes
-grep -q '^position=' "$XDG_CONFIG_HOME/pomodoro-bunny/settings.ini"; check "the place is remembered" $? 0
+grep -q '^position=' "$XDG_CONFIG_HOME/pomogum/settings.ini"; check "the place is remembered" $? 0
 click 86 90; sleep .4
 read -r X3 Y3 _ H3 <<<"$(rect)"
 check "the tummy opens" "$([ "$H3" -gt "$H" ] && echo yes)" yes
 check "opening does not move it" "$X3 $Y3" "$X2 $Y2"
 beside open
-"$APP"; check "a second start only shows the first" "$(value 'global.get_window_actors().filter(a=>/^Pomodoro Bunny$/.test(a.meta_window.title)).length')" 1
+"$APP"; check "a second start only shows the first" "$(value 'global.get_window_actors().filter(a=>/^Pomogum$/.test(a.meta_window.title)).length')" 1
 kill $BUNNY; wait $BUNNY 2>/dev/null
 "$APP" & BUNNY=$!; sleep 1.5
 check "it opens where it was, as large as it was, with the list open" "$(rect)" "$X2 $Y2 $W $H3"
 full() { shell_eval "(()=>{const w=global.get_window_actors().map(a=>a.meta_window).find(w=>w.title=='Behind');w.activate(global.get_current_time());w.$1();return 1})()" >/dev/null; sleep .8; }
 full make_fullscreen; check "a fullscreen window covers it" "$(top)" Behind
-full unmake_fullscreen; check "afterwards it is on top again" "$(top)" "Pomodoro Bunny"
+full unmake_fullscreen; check "afterwards it is on top again" "$(top)" "Pomogum"
 set_scale 1; sleep 1.5
 check "150% fits when the desktop's scale changes" "$(rect | cut -d' ' -f3)" $((118 * 6))
 kill $BUNNY $BEHIND

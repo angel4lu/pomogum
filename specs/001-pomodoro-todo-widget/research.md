@@ -62,8 +62,9 @@
 
 ## 11. Notification and sound
 
-- **Decision**: One standard desktop notification with the sound name `complete`. If the desktop doesn't announce sound support, play the same system sound with `pw-play`.
-- **Rationale**: Checked here: GNOME announces sound support, and the sound file is installed. It also respects the user's sound settings.
+- **Decision**: One standard desktop notification without a sound, and the app's own short pixel sounds with Qt Multimedia's `QSoundEffect` (changed 2026-12-26; before, the desktop played its `complete` sound).
+- **Rationale**: The user chose sounds that go with the Pixel tick. `QSoundEffect` is made for short sounds: loaded once, played without delay.
+- **Alternatives**: `pw-play` starts a new program for every sound, too heavy for a tick every second.
 
 ## 12. Choosing the log file
 

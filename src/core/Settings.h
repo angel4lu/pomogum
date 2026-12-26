@@ -18,6 +18,8 @@ class Settings : public QObject
     Q_PROPERTY(int longMinutes READ longMinutes NOTIFY changed)
     Q_PROPERTY(QString look READ look WRITE setLook NOTIFY changed)
     Q_PROPERTY(int size READ size WRITE setSize NOTIFY changed)
+    Q_PROPERTY(bool sounds READ sounds WRITE setSounds NOTIFY changed)
+    Q_PROPERTY(bool tick READ tick WRITE setTick NOTIFY changed)
     Q_PROPERTY(bool listOpen READ listOpen WRITE setListOpen NOTIFY changed)
 public:
     explicit Settings(const QString &file = defaultFile(), QObject *parent = nullptr);
@@ -44,6 +46,11 @@ public:
     void setLook(const QString &look);
     int size() const;
     void setSize(int size);
+
+    bool sounds() const { return read("sounds", true).toBool(); }
+    void setSounds(bool on) { write("sounds", on); }
+    bool tick() const { return read("tick", false).toBool(); }  // only heard while `sounds` is on
+    void setTick(bool on) { write("tick", on); }
 
     std::optional<QPoint> position() const;
     void setPosition(QPoint position);

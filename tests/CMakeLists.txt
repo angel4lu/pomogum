@@ -10,6 +10,9 @@ bunny_test(tst_bunnyart art/tst_bunnyart.cpp ui)
 target_compile_definitions(tst_bunnyart PRIVATE REFERENCE="${CMAKE_CURRENT_SOURCE_DIR}/art/reference")
 bunny_test(tst_screenscale desktop/tst_screenscale.cpp desktop)
 bunny_test(tst_paneltimer desktop/tst_paneltimer.cpp desktop)
+bunny_test(tst_sounds desktop/tst_sounds.cpp desktop)
+# without a sound server, so the tests are never heard
+set_tests_properties(tst_sounds PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PULSE_SERVER=none;PIPEWIRE_REMOTE=none")
 bunny_test(tst_dayclock core/tst_dayclock.cpp core)
 bunny_test(tst_day core/tst_day.cpp core)
 bunny_test(tst_logformat core/tst_logformat.cpp core)
@@ -26,11 +29,11 @@ set_tests_properties(tst_qml PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" 
 
 # the real window in an invisible GNOME session; skipped where GNOME is not installed
 add_test(NAME window_check COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/gnome-session.sh 2
-    bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/window-check.sh $<TARGET_FILE:pomodoro-bunny>)
+    bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/window-check.sh $<TARGET_FILE:pomogum>)
 add_test(NAME window_top COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/gnome-session.sh 1.5
-    bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/window-check.sh $<TARGET_FILE:pomodoro-bunny> top)
+    bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/window-check.sh $<TARGET_FILE:pomogum> top)
 add_test(NAME window_panel COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/gnome-session.sh 1.5
-    bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/window-check.sh $<TARGET_FILE:pomodoro-bunny> panel)
+    bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/window-check.sh $<TARGET_FILE:pomogum> panel)
 add_test(NAME window_sizes COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/gnome-session.sh 2
-    bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/window-check.sh $<TARGET_FILE:pomodoro-bunny> sizes)
+    bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/window-check.sh $<TARGET_FILE:pomogum> sizes)
 set_tests_properties(window_check window_top window_panel window_sizes PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 70)

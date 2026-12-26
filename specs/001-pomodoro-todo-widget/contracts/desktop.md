@@ -1,6 +1,6 @@
 # Contract: what the app uses from the desktop
 
-App id: `io.github.pomodoro_bunny.PomodoroBunny` (also the name of the `.desktop` file). Only one copy runs: starting it again shows the bunny.
+App id: `io.github.pomogum.Pomogum` (also the name of the `.desktop` file). Only one copy runs: starting it again shows the bunny.
 
 | Feature | Interface | If it's missing |
 |---|---|---|
@@ -9,7 +9,8 @@ App id: `io.github.pomodoro_bunny.PomodoroBunny` (also the name of the `.desktop
 | Screen scale | `org.gnome.Mutter.DisplayConfig.GetCurrentState`, or the X11 text resolution | Scale 1 |
 | Dark mode, reduced motion | `org.freedesktop.portal.Settings`, `org.freedesktop.appearance` | Light, with motion |
 | Panel timer | `QSystemTrayIcon` (StatusNotifierItem) | No panel icon |
-| Notification | `org.freedesktop.Notifications`, hint `sound-name=complete` | The bunny still shows the end of the session |
+| Notification | `org.freedesktop.Notifications`, hint `suppress-sound`: the app plays its own | The bunny still shows the end of the session |
+| Sounds | Qt Multimedia (PipeWire or PulseAudio); "Pomogum" has its own volume in the desktop's sound settings | Silent |
 
 ## Panel icon
 

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(pomodoro-bunny VERSION 0.1 LANGUAGES CXX)
+project(pomogum VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -9,7 +9,7 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 add_compile_options(-Wall -Wextra)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets DBus Quick Test QuickTest)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets DBus Multimedia Quick Test QuickTest)
 qt_standard_project_setup(REQUIRES 6.8)
 include(GNUInstallDirs)
 
@@ -71,23 +71,26 @@ qt_add_library(desktop STATIC
     src/desktop/Notifier.h src/desktop/Notifier.cpp
     src/desktop/PanelTimer.h src/desktop/PanelTimer.cpp
     src/desktop/ScreenScale.h src/desktop/ScreenScale.cpp
+    src/desktop/Sounds.h src/desktop/Sounds.cpp
 )
+qt_add_resources(desktop sounds PREFIX /sounds BASE assets/sounds FILES
+    assets/sounds/break.wav assets/sounds/pop.wav assets/sounds/start.wav assets/sounds/task.wav assets/sounds/tick.wav)
 find_library(XCB xcb REQUIRED)
-target_link_libraries(desktop PUBLIC core ui Qt6::DBus Qt6::Widgets PRIVATE ${XCB})
+target_link_libraries(desktop PUBLIC core ui Qt6::DBus Qt6::Widgets PRIVATE Qt6::Multimedia ${XCB})
 
-add_executable(pomodoro-bunny src/main.cpp)
-target_link_libraries(pomodoro-bunny PRIVATE desktop uiplugin)
+add_executable(pomogum src/main.cpp)
+target_link_libraries(pomogum PRIVATE desktop uiplugin)
 
-install(TARGETS pomodoro-bunny)
+install(TARGETS pomogum)
 # With the whole path of the program: the desktop may not look in ~/.local/bin.
-set(DESKTOP_FILE io.github.pomodoro_bunny.PomodoroBunny.desktop)
+set(DESKTOP_FILE io.github.pomogum.Pomogum.desktop)
 install(CODE "
     file(READ \"${CMAKE_CURRENT_SOURCE_DIR}/assets/${DESKTOP_FILE}\" entry)
     string(REPLACE \"Exec=\" \"Exec=\${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}/\" entry \"\${entry}\")
     file(WRITE \"${CMAKE_CURRENT_BINARY_DIR}/${DESKTOP_FILE}\" \"\${entry}\")")
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${DESKTOP_FILE} DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 foreach(size 128x128 256x256 512x512)
-    install(FILES assets/icons/${size}/io.github.pomodoro_bunny.PomodoroBunny.png
+    install(FILES assets/icons/${size}/io.github.pomogum.Pomogum.png
             DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/${size}/apps)
 endforeach()
 

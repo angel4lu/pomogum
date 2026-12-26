@@ -72,6 +72,8 @@ bool Day::setDone(int task, bool done)
     emit dataChanged(index(task), index(task));
     emit counted();
     emit edited();
+    if (done)
+        emit ticked();
     return true;
 }
 

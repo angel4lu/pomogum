@@ -1,4 +1,4 @@
-# Pomodoro Desktop Widget
+# <img src="assets/icons/128x128/io.github.pomogum.Pomogum.png" width="48" alt=""> Pomogum
 
 A small always-on-top desktop widget that combines a **daily to-do list** with a **focus/break timer**, held by a retro pixel bunny that blows bubblegum while you focus. It can also keep a log in any text file you choose.
 
@@ -12,6 +12,7 @@ A small always-on-top desktop widget that combines a **daily to-do list** with a
 - **Keep a log (optional, off by default)**: connect any text or Markdown file, also one in Obsidian. It saves today's tasks and asks after each session whether to log it. When it's off, nothing is saved
 - **Day starts at 04:00** (configurable), so late nights stay on the same day
 - **Always on top** and see-through around the bunny, several sizes, light/dark, panel/tray timer
+- **Pixel sounds** for start, pop, end of a break and finished tasks, and an optional tick each second
 
 ## What the log looks like
 
@@ -36,14 +37,18 @@ You can write anything you like outside those two marks. Don't edit between them
 
 ```bash
 cmake -B build -G Ninja && cmake --build build
-./build/pomodoro-bunny
+./build/pomogum
 ```
 
-The packages to install first are in the [quickstart](specs/001-pomodoro-todo-widget/quickstart.md). To see a whole session in 25 seconds: `./build/pomodoro-bunny --test-profile /tmp/bunny --minutes-as-seconds`. To add the app to your apps menu: `cmake --install build --prefix ~/.local`
+The packages to install first are in the [quickstart](specs/001-pomodoro-todo-widget/quickstart.md). To see a whole session in 25 seconds: `./build/pomogum --test-profile /tmp/bunny --minutes-as-seconds`. To add the app to your apps menu: `cmake --install build --prefix ~/.local`
 
 ## Target platforms
 
 Linux desktops first (GNOME and KDE Plasma, on Wayland). Windows and macOS are possible later. Built with Qt 6, QML and C++.
+
+## About the name
+
+Pomogum works with focus sessions and breaks, like the Pomodoro Technique®. It is an independent project, not connected to or endorsed by the owner of that trademark.
 
 ## Documentation
 

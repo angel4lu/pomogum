@@ -3,7 +3,7 @@
 ## Prepare (once)
 
 ```bash
-sudo apt install qt6-base-dev qt6-declarative-dev libxcb1-dev \
+sudo apt install qt6-base-dev qt6-declarative-dev qt6-multimedia-dev libxcb1-dev \
   qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtquick-controls \
   qml6-module-qtquick-templates qml6-module-qttest
 ```
@@ -16,12 +16,12 @@ CMake, Ninja and g++ are already installed on this computer.
 cmake -B build -G Ninja
 cmake --build build
 ctest --test-dir build --output-on-failure
-./build/pomodoro-bunny
+./build/pomogum
 ```
 
 Install for the current user: `cmake --install build --prefix ~/.local`
 
-For trying things quickly, `./build/pomodoro-bunny --test-profile /tmp/bunny --minutes-as-seconds` uses separate settings and makes a 25-minute session last 25 seconds. Never use it with your real log file.
+For trying things quickly, `./build/pomogum --test-profile /tmp/bunny --minutes-as-seconds` uses separate settings and makes a 25-minute session last 25 seconds. Never use it with your real log file.
 
 ## Checks
 
@@ -34,9 +34,9 @@ Use a copy of a file with your own notes in it as the log file.
 4. Rename the file while the app runs: "Can't find your log file" appears. Add a task and rename it back: the task is saved.
 
 ### Story 2: timer
-5. Start a focus session: the bubble grows, thins from about half, and the eyes widen near the end. It pops with one notification and one sound. The break is ready but not started.
+5. Start a focus session: the bubble grows, thins from about half, and the eyes widen near the end. It pops with one notification and one sound (pop and plop). The break is ready but not started.
 6. Pause: it pauses at once. Skip and Reset ask first, with "Keep going" preselected, and the time keeps running.
-7. Kill the app during a session (`pkill -9 pomodoro-bunny`) and open it: the remaining time is right. Repeat with the computer asleep.
+7. Kill the app during a session (`pkill -9 pomogum`) and open it: the remaining time is right. Repeat with the computer asleep.
 8. Click the clock, set 40, start, then reset: the next focus session is back at the default.
 
 ### Story 3: log question
@@ -48,7 +48,8 @@ Use a copy of a file with your own notes in it as the log file.
 12. Open the settings at every offered size, with the log on and off: never a scroll bar.
 13. Switch the system between light and dark; the bunny follows when set to System.
 14. The panel icon is a bunny face; its menu shows the time, and shows and hides the bunny.
-15. Leave a session running for 25 minutes: less than 1% processor (`pidstat -p $(pgrep pomodoro-bunny) 60 25`), and it ends within 1 second of a clock.
+15. Listen: a blip on Start, a bloop when a task is ticked, three notes after a break. Turn on Tick: one tick per second, only in a running focus session. Turn off Sounds: silence.
+16. Leave a session running for 25 minutes: less than 1% processor (`pidstat -p $(pgrep pomogum) 60 25`), and it ends within 1 second of a clock.
 
 ### Look
-16. Compare every view with [the approved design](../../docs/design/20-final-look-quit-button.html) and [the final list](../../docs/design/25-softer-bold.html) (option 3), side by side, in light and dark.
+17. Compare every view with [the approved design](../../docs/design/20-final-look-quit-button.html) and [the final list](../../docs/design/25-softer-bold.html) (option 3), side by side, in light and dark.
