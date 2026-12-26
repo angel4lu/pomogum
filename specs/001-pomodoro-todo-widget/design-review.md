@@ -89,3 +89,7 @@ Also checked in the invisible GNOME session: "System" follows the desktop at onc
 Found and fixed: the bunny covered fullscreen apps. The earlier note that it stays behind them was wrong. It now steps aside and comes back afterwards.
 
 Not checked yet: the user's own desktop (quickstart checks 11 to 15), a real film in fullscreen, two screens, and KDE.
+
+### After the user tried it (2026-12-26)
+
+Fixed: the settings were sometimes cut off after a change of size (about 1 in 14 times in the test session; 24 quick changes in a row are right now), and a scroll bar flashed while the list opened. Shortcuts removed. More sizes: 63, 75, 88, 100 and 113% on a screen like the user's, all without a scroll bar.

@@ -2,7 +2,7 @@
 
 A small always-on-top desktop widget that combines a **daily to-do list** with a **focus/break timer**, held by a retro pixel bunny that blows bubblegum while you focus. It can also keep a log in any text file you choose.
 
-> **Status:** all four parts work: today's tasks, the timer, the log file, and dark mode, sizes, the panel timer and shortcuts. The final checks come next.
+> **Status:** all four parts work: today's tasks, the timer, the log file, and dark mode, sizes and the panel timer. The final checks come next.
 
 ## Features (planned)
 
@@ -11,7 +11,7 @@ A small always-on-top desktop widget that combines a **daily to-do list** with a
 - **Bubblegum bunny**: its bubble grows as you focus and pops when time is up
 - **Keep a log (optional, off by default)**: connect any text or Markdown file, also one in Obsidian. It saves today's tasks and asks after each session whether to log it. When it's off, nothing is saved
 - **Day starts at 04:00** (configurable), so late nights stay on the same day
-- **Always on top** and see-through around the bunny, four sizes, light/dark, panel/tray timer, global shortcuts
+- **Always on top** and see-through around the bunny, several sizes, light/dark, panel/tray timer
 
 ## What the log looks like
 
@@ -39,7 +39,7 @@ cmake -B build -G Ninja && cmake --build build
 ./build/pomodoro-bunny
 ```
 
-The packages to install first are in the [quickstart](specs/001-pomodoro-todo-widget/quickstart.md). To see a whole session in 25 seconds: `./build/pomodoro-bunny --test-profile /tmp/bunny --minutes-as-seconds`. To add the app to your apps menu, which the shortcuts (Ctrl+Alt+B and Ctrl+Alt+P) need: `cmake --install build --prefix ~/.local`
+The packages to install first are in the [quickstart](specs/001-pomodoro-todo-widget/quickstart.md). To see a whole session in 25 seconds: `./build/pomodoro-bunny --test-profile /tmp/bunny --minutes-as-seconds`. To add the app to your apps menu: `cmake --install build --prefix ~/.local`
 
 ## Target platforms
 

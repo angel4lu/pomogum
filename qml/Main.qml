@@ -92,6 +92,8 @@ Item {
     // The new content is measured first, that's why this waits for Qt.callLater.
     property bool moving: false
     function refit() {
+        if (rescaled.running)
+            return
         fit(moving || grow.running)
         moving = false
     }
@@ -121,7 +123,9 @@ Item {
         onFinished: main.settled()
     }
     onRoomChanged: Qt.callLater(refit)
-    onUChanged: Qt.callLater(refit)
+    // After a change of size, the content needs a moment before it can be measured. The tummy keeps its height until then.
+    onUChanged: stretch > 0 ? rescaled.restart() : Qt.callLater(refit)
+    Timer { id: rescaled; interval: 60; onTriggered: main.refit() }
 
     Connections {
         target: main.desk
@@ -384,7 +388,8 @@ Item {
     }
     PixelScrollBar {
         objectName: "scrollBar"
-        visible: main.view === "list" && content.last > 0
+        // not while the tummy is still growing to its full height
+        visible: main.view === "list" && content.contentHeight > main.room * main.u && content.last > 0
         x: content.x + content.width + Style.px(6)
         y: content.y
         height: content.height

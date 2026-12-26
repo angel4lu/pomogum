@@ -98,17 +98,16 @@ double of(const QScreen *screen)
     return std::clamp(scale, 1., 8.);
 }
 
-int bunnyPixel(int size, double scale) { return std::max(1, int(std::floor(4 * size / 100. * scale + .5))); }
+int bunnyPixel(int size, double scale) { return std::max(1, int(std::floor(size * scale / 25 + .5))); }
 
-bool fits(int size, double scale, int freeHeight) { return SettingsHeight * bunnyPixel(size, scale) <= freeHeight; }
+int percent(int bunnyPixel, double scale) { return int(std::floor(bunnyPixel * 25 / scale + .5)); }
 
-int largestFitting(int size, double scale, int freeHeight)
+int smallest(double scale) { return std::max(1, int(std::ceil(60 * scale / 25 - .01))); }
+
+int largestFitting(int wanted, double scale, int freeHeight)
 {
-    int best = Sizes.first();
-    for (const int s : Sizes)
-        if (s <= size && fits(s, scale, freeHeight))
-            best = s;
-    return best;
+    const int largest = int(std::floor(150 * scale / 25 + .01));
+    return std::max(smallest(scale), std::min({wanted, largest, freeHeight / SettingsHeight}));
 }
 
 }

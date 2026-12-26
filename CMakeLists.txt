@@ -71,7 +71,6 @@ qt_add_library(desktop STATIC
     src/desktop/Notifier.h src/desktop/Notifier.cpp
     src/desktop/PanelTimer.h src/desktop/PanelTimer.cpp
     src/desktop/ScreenScale.h src/desktop/ScreenScale.cpp
-    src/desktop/Shortcuts.h src/desktop/Shortcuts.cpp
 )
 find_library(XCB xcb REQUIRED)
 target_link_libraries(desktop PUBLIC core ui Qt6::DBus Qt6::Widgets PRIVATE ${XCB})
@@ -80,7 +79,7 @@ add_executable(pomodoro-bunny src/main.cpp)
 target_link_libraries(pomodoro-bunny PRIVATE desktop uiplugin)
 
 install(TARGETS pomodoro-bunny)
-# With the whole path of the program: the desktop may not look in ~/.local/bin, and then there are no shortcuts.
+# With the whole path of the program: the desktop may not look in ~/.local/bin.
 set(DESKTOP_FILE io.github.pomodoro_bunny.PomodoroBunny.desktop)
 install(CODE "
     file(READ \"${CMAKE_CURRENT_SOURCE_DIR}/assets/${DESKTOP_FILE}\" entry)

@@ -32,7 +32,7 @@ A window prototype (since replaced by the app) passed on the user's desktop the 
 - Q: Does skipping the log question ask for confirmation? → A: Yes: "Skip without logging?", with Go back preselected.
 - Q: Does the widget open at login? → A: No; there is no such option.
 - Q: How does the bunny look during breaks? → A: No gum: it drinks tea in a short break and naps in a long break.
-- Q: Can the widget's size be changed? → A: Yes, 75, 100, 125 or 150% in the settings. Everything scales together.
+- Q: Can the widget's size be changed? → A: Yes, in the settings. Everything scales together. (2026-12-26: more sizes than the first four, see FR-047.)
 - Q: Can the settings scroll? → A: No, never. Only a long task list scrolls. A size at which the settings would not fit on the screen is not offered.
 - Q: How is the app closed? → A: With a × at the top right of the main view. It always asks "Quit the app?" first, with Stay preselected and a red Quit button. The settings close with a back arrow, so × only ever means quit.
 - Q: What does a click on the panel timer do? → A: It shows or hides the bunny. On Ubuntu's GNOME a single click always opens a menu, so there it is the first available menu entry, and a double click does it directly.
@@ -103,7 +103,7 @@ When "Keep a log" is on and a focus or break session ends (or is skipped), the w
 1. **Given** the log is on, **When** a session ends or is skipped, **Then** the log question shows the session name (editable), an empty note field, and Log it and Skip it.
 2. **Given** the log question is open, **When** the user presses Log it (or Enter), **Then** an entry with type, actual start, actual end, name and note is added to the section of the day the session started.
 3. **Given** the log question is open, **When** the user presses Skip it (or Escape), **Then** "Skip without logging?" appears with Go back preselected. Confirming writes nothing and makes the next session ready; Go back (or Escape) returns to the question with the typed text kept.
-4. **Given** the log question is open, **When** the user tries to start the next session (including with the keyboard shortcut), **Then** it does not start until the question is answered.
+4. **Given** the log question is open, **When** the user tries to start the next session (also from the panel menu), **Then** it does not start until the question is answered.
 5. **Given** a session was paused for 10 minutes, **When** it is logged, **Then** the start and end times show the full real time span.
 6. **Given** the log prompt is open, **When** the screen is locked, or the widget is closed and opened again, **Then** the question is still there afterwards with the same session details.
 7. **Given** the log is off, **When** a session ends or is skipped, **Then** nothing is asked and the next session is ready to start.
@@ -112,11 +112,11 @@ When "Keep a log" is on and a focus or break session ends (or is skipped), the w
 
 ### User Story 4 - Keep the widget present but unobtrusive (Priority: P4)
 
-The widget floats above other windows. The bunny is see-through around its outline, with no box. The user can close the list (bunny, timer and controls only) or open it: the bunny's tummy stretches to hold the tasks. A gear opens the settings. The widget remembers where it was placed, follows the system light/dark appearance (or a manual override), shows the remaining time in the system panel/tray, and responds to keyboard shortcuts from anywhere.
+The widget floats above other windows. The bunny is see-through around its outline, with no box. The user can close the list (bunny, timer and controls only) or open it: the bunny's tummy stretches to hold the tasks. A gear opens the settings. The widget remembers where it was placed, follows the system light/dark appearance (or a manual override), and shows the remaining time in the system panel/tray.
 
 **Why this priority**: These behaviours make the widget pleasant all day, but Stories 1–3 deliver value without them.
 
-**Independent Test**: Place the widget, open and close the list, change the size and the system theme, restart, and check that position, list, size and theme are correct and that the shortcuts work while another app has focus.
+**Independent Test**: Place the widget, open and close the list, change the size and the system theme, restart, and check that position, list, size and theme are correct and that the panel menu works while another app has focus.
 
 **Acceptance Scenarios**:
 
@@ -126,7 +126,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 4. **Given** the user moved the widget, changed its size and opened the list, **When** the widget is closed and opened again, **Then** it reopens in the same position and size with the list open.
 5. **Given** theme mode "follow system", **When** the system switches between light and dark, **Then** the widget follows.
 6. **Given** a session is running, **When** the user looks at the system panel/tray, **Then** the remaining time is shown, and clicking it shows or hides the widget, directly or through the first available entry of its menu.
-7. **Given** another application is focused, **When** the user presses the show/hide or start/pause shortcut, **Then** the widget responds.
+7. *Removed on 2026-12-26 (system-wide shortcuts).*
 8. **Given** the user opens the settings, in any log state and at any offered size, **When** they look at them, **Then** every setting is visible at once without a scroll bar.
 9. **Given** a session is running and the settings are open, **When** the user closes them (with the back arrow, the gear or Escape), **Then** the previous view returns and the session has kept running.
 10. **Given** more tasks than fit, **When** the list is open, **Then** the bunny stops growing at its limit and only the task list scrolls.
@@ -149,7 +149,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **Words are still in the new-task line when the list is closed or replaced**: they become a task, so they are not lost.
 - **Empty task text or empty day name**: empty task text is not saved; an empty day name goes back to "My day".
 - **Focus session reaches zero while the confirmation pop-up is open**: the pop-up closes and the session ends normally.
-- **Pause shortcut used while the widget is hidden**: the session pauses at once and the widget stays hidden; the panel/tray shows that it is paused.
+- **Pause chosen in the panel menu while the widget is hidden**: the session pauses at once and the widget stays hidden; the panel/tray shows that it is paused.
 - **Session ends while the quit question is open**: the quit question closes and the session ends normally.
 - **Quitting while the log question is open**: the log question, with what was typed, is there again the next time the app opens.
 - **Quitting during a session**: the session stops and is not logged; the next time, the same type of session is ready from its full length. This differs from a crash, restart or logout, after which the session continues (FR-017).
@@ -223,11 +223,11 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **FR-032**: The widget MUST be movable by dragging, up until its head touches the top panel, and MUST remember its position, size and whether the list was open between restarts.
 - **FR-033**: The widget MUST offer light and dark appearances, following the system setting by default, with a manual override.
 - **FR-034**: The widget MUST show the remaining time in the system panel/tray. Clicking it MUST show or hide the widget or, where the desktop always opens a menu on a click (such as Ubuntu's GNOME), open a menu whose first available entry does so; a double click MUST then do it directly.
-- **FR-035**: The widget MUST provide system-wide keyboard shortcuts for show/hide and start/pause.
+- **FR-035**: *Removed on 2026-12-26: no system-wide keyboard shortcuts in this version.*
 - **FR-036**: The settings MUST contain: Keep a log and its file; appearance (System, Light, Dark); size; default focus, short break and long break lengths; and day start time.
 - **FR-045**: The settings MUST look clearly different from the main view: a "Settings" title, the bunny's glasses (hidden while it has gum) and a back arrow, without the timer, Start, Skip, Reset, squares or the quit ×. The back arrow, the gear and Escape MUST return to the previous view. A running session MUST continue.
 - **FR-046**: The settings MUST always be shown whole, without a scroll bar.
-- **FR-047**: The widget MUST offer the sizes 75, 100 (default), 125 and 150%, scaling everything together. A size MUST NOT be offered if the settings would not fit in the free screen height at that size.
+- **FR-047**: The widget MUST offer every size from 60 to 150% (default 100) at which all bunny pixels are equally large, scaling everything together. Which ones these are depends on the screen, for example 63, 75, 88, 100 and 113%. A size MUST NOT be offered if the settings would not fit in the free screen height at that size.
 - **FR-048**: With the list open, the bunny MUST grow with its tasks up to 2.5 times its width or 95% of the free screen height, whichever is smaller. Beyond that, only the task list MUST scroll.
 
 ### Key Entities

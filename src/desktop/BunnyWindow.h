@@ -37,9 +37,9 @@ public:
 
     int cell() const { return m_cell; }
     int freeCells() const;
-    int percent() const { return m_size; }
-    bool canGrow() const { return nextSize(1) != m_size; }
-    bool canShrink() const { return nextSize(-1) != m_size; }
+    int percent() const;
+    bool canGrow() const;
+    bool canShrink() const;
     bool dark() const;
     bool reducedMotion() const;
     bool byKeyboard() const { return m_byKeyboard; }
@@ -65,9 +65,9 @@ private:
     QRect freeArea() const;
     void followScreen();
     void applySize();
-    int nextSize(int by) const;
     void stepAside(bool fullscreen);
     void place(QPoint at);
+    void check();
     void markHeadroom();
     QPoint inside(QPoint at, int height) const;
 
@@ -78,11 +78,12 @@ private:
     std::unique_ptr<FullscreenWatch> m_watch;
     double m_scale = 1;     // screen pixels per desktop pixel
     int m_cell = 4;
-    int m_size = 100;
     int m_free = 0;         // the free screen height the size was chosen for
     int m_stretch = 0;
     bool m_byKeyboard = false;
     QPoint m_home;          // where the user put it; an open tummy near the bottom moves it up for a while
     QPoint m_placed;        // where this class put it last
-    QTimer m_moved;
+    QList<QPoint> m_late;    // earlier places that may still be reported
+    QSize m_room;           // the size this class asked for last
+    QTimer m_moved, m_check;
 };

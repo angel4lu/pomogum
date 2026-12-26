@@ -19,7 +19,7 @@ ctest --test-dir build --output-on-failure
 ./build/pomodoro-bunny
 ```
 
-Install for the current user (needed for shortcuts): `cmake --install build --prefix ~/.local`
+Install for the current user: `cmake --install build --prefix ~/.local`
 
 For trying things quickly, `./build/pomodoro-bunny --test-profile /tmp/bunny --minutes-as-seconds` uses separate settings and makes a 25-minute session last 25 seconds. Never use it with your real log file.
 
@@ -41,13 +41,13 @@ Use a copy of a file with your own notes in it as the log file.
 
 ### Story 3: log question
 9. Log one session with a note and skip the next one. Only the first is in the file.
-10. With the question open, try to start with the shortcut: it doesn't start. Quit and open again: the question and typed text are back.
+10. With the question open, try to start from the panel menu: it doesn't start. Quit and open again: the question and typed text are back.
 
 ### Story 4: presence
 11. Repeat the five prototype checks: on top, see-through with clicks passing, dragging, fullscreen video, same position.
 12. Open the settings at every offered size, with the log on and off: never a scroll bar.
 13. Switch the system between light and dark; the bunny follows when set to System.
-14. The panel icon shows the time; its menu shows and hides the bunny; both shortcuts work from another app. The shortcuts need the installed app (`cmake --install build --prefix ~/.local`); the first time, the desktop asks which keys to use.
+14. The panel icon shows the time; its menu shows and hides the bunny.
 15. Leave a session running for 25 minutes: less than 1% processor (`pidstat -p $(pgrep pomodoro-bunny) 60 25`), and it ends within 1 second of a clock.
 
 ### Look

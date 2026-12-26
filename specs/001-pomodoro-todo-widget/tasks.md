@@ -158,6 +158,14 @@ Phases are removed from this version, so parts of T020, T022, T027–T029 no lon
 - [X] T064 [US4] Extend `tests/desktop/window-check.sh`: fullscreen windows stay above, position and size after a restart
 - [ ] T065 [US4] Run quickstart checks 11–15 with the user, compare dark mode and all sizes with the design page, and add the results to `design-review.md`
 
+Asked by the user after trying it (2026-12-26):
+
+- [X] T076 [US4] Remove the system-wide shortcuts of T058 and T059 (`src/desktop/Shortcuts.*`, `src/main.cpp`)
+- [X] T077 [US4] Offer every whole-pixel size from 60 to 150% in `src/desktop/ScreenScale.cpp`
+- [X] T078 [US4] Fix the settings being cut off after a change of size (`src/desktop/BunnyWindow.cpp`, `qml/Main.qml`), with the check `window_sizes`
+- [X] T079 [US4] Don't show the scroll bar while the tummy is still opening (`qml/Main.qml`)
+- [ ] T080 [US4] Ticking sound, panel icon, logo and name: the user picks from `docs/design/27-sound-icon-logo-name.html`; then add them to the spec and build them
+
 **Checkpoint**: everything in the spec is built.
 
 ---

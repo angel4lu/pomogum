@@ -88,7 +88,6 @@ src/
 │   ├── FilePicker.*     # the desktop's own file dialog
 │   ├── ScreenScale.*    # screen pixels per bunny pixel
 │   ├── DesktopSettings.*# dark mode, reduced motion
-│   ├── Shortcuts.*
 │   ├── PanelTimer.*
 │   └── Notifier.*
 └── art/
@@ -119,7 +118,7 @@ Each step ends with something that works, its tests, and a comparison with the a
 2. **Story 1, tasks**: the list, day change, the settings view with "Keep a log", the log file, and the quit question. *Already usable.*
 3. **Story 2, timer**: sessions, bubble and pop, breaks, confirmations, notification and sound, timer state on disk, default minutes.
 4. **Story 3, log question**: asking, saving sessions, skipping with confirmation.
-5. **Story 4, presence**: panel timer, shortcuts, dark mode, size control, remembering everything.
+5. **Story 4, presence**: panel timer, dark mode, size control, remembering everything.
 6. **Finish**: all checks in [quickstart.md](quickstart.md), installing for the current user, README.
 
 ## Risks
@@ -129,7 +128,6 @@ Each step ends with something that works, its tests, and a comparison with the a
 | Bubble animation uses too much processor | The bunny is redrawn only when a pixel changes, in a tiny image that Qt enlarges. Measured in step 3. |
 | Another program saves the log file at the same moment | The file is read again just before replacing it. A gap of a few milliseconds remains; no file format can close it completely. |
 | KDE Plasma can't be tested on this computer | Only standard features are used there. It counts as untested until someone runs the quickstart on KDE. |
-| The shortcut permission is refused | The widget works fully without shortcuts, and asks again only if the user removes and grants it in the system settings. |
 
 ## Complexity Tracking
 

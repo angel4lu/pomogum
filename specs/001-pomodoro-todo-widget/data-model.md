@@ -94,7 +94,7 @@ With reduced motion: no shiver, no burst, no stretching animation, and the bubbl
 | focusMinutes / shortMinutes / longMinutes | 25 / 5 / 15 | 5–60 / 1–15 / 5–60 |
 | dayStart | 04:00 | 00:00–23:59 |
 | look | system | system, light, dark |
-| size | 100 | 75, 100, 125, 150, if the settings fit the screen |
+| size | 100 | 60 to 150, only whole-pixel sizes at which the settings fit the screen |
 | position, listOpen | top right, false | Moved back onto the screen if it's outside |
 
 Values outside these limits are replaced by the default when read.

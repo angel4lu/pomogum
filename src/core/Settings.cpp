@@ -18,7 +18,7 @@ Limits limits(const QString &type)
 }
 
 const QStringList Looks{"system", "light", "dark"};
-const QList<int> Sizes{75, 100, 125, 150};
+constexpr int Smallest = 60, Largest = 150;  // %
 
 }
 
@@ -82,12 +82,12 @@ void Settings::setLook(const QString &look)
 int Settings::size() const
 {
     const int size = read("size", 100).toInt();
-    return Sizes.contains(size) ? size : 100;
+    return size >= Smallest && size <= Largest ? size : 100;
 }
 
 void Settings::setSize(int size)
 {
-    if (Sizes.contains(size))
+    if (size >= Smallest && size <= Largest)
         write("size", size);
 }
 

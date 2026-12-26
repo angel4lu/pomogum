@@ -1,5 +1,5 @@
 #!/bin/bash
-# Checks the real window inside gnome-session.sh:  gnome-session.sh 1.5 bash window-check.sh PROGRAM [top|panel]
+# Checks the real window inside gnome-session.sh:  gnome-session.sh 1.5 bash window-check.sh PROGRAM [top|panel|sizes]
 APP=$1
 cat > "$BUNNY_HOME/behind.py" <<'P'
 # a full-screen window that writes a line for each click it gets
@@ -30,11 +30,9 @@ python3 "$BUNNY_HOME/behind.py" >"$BUNNY_HOME/behind.log" 2>&1 & BEHIND=$!
 for _ in $(seq 30); do value 'global.display.focus_window?.title' | grep -q Behind && break; sleep .2; done
 mkdir -p "$XDG_CONFIG_HOME/pomodoro-bunny"
 printf '[General]\nposition=@Point(600 300)\nsize=%s\n' "$([ "$2" ] && echo 100 || echo 150)" > "$XDG_CONFIG_HOME/pomodoro-bunny/settings.ini"
-if [ "$2" = panel ]; then  # the shortcuts need the app to be installed, and the icon needs Ubuntu's extension
+if [ "$2" = panel ]; then  # the icon needs Ubuntu's extension
     [ -d /usr/share/gnome-shell/extensions/ubuntu-appindicators@ubuntu.com ] || exit 77
     gsettings set org.gnome.shell enabled-extensions "['ubuntu-appindicators@ubuntu.com']"
-    mkdir -p "$XDG_DATA_HOME/applications"
-    sed "s|^Exec=.*|Exec=$APP|" "$(dirname "$0")/../../assets/io.github.pomodoro_bunny.PomodoroBunny.desktop" > "$XDG_DATA_HOME/applications/io.github.pomodoro_bunny.PomodoroBunny.desktop"
 fi
 "$APP" & BUNNY=$!
 shell_eval 'global.bunny=()=>global.get_window_actors().map(a=>a.meta_window).find(w=>/^Pomodoro Bunny$/.test(w.title));global.mouse=imports.gi.Clutter.get_default_backend().get_default_seat().create_virtual_device(0);1' >/dev/null
@@ -50,8 +48,6 @@ beside() { # clicks beside the ears must reach the window behind, clicks on the 
 }
 if [ "$2" = panel ]; then
 shown() { value 'global.bunny()&&!global.bunny().minimized?"shown":"hidden"'; }
-shell_eval 'global.keys=imports.gi.Clutter.get_default_backend().get_default_seat().create_virtual_device(1);global.press=(...k)=>{const t=()=>global.get_current_time()*1000;k.forEach(c=>global.keys.notify_key(t(),c,1));k.reverse().forEach(c=>global.keys.notify_key(t(),c,0))};1' >/dev/null
-keys() { shell_eval "global.press($1)" >/dev/null; sleep .8; }
 item() { gdbus call --session --dest org.kde.StatusNotifierWatcher --object-path /StatusNotifierWatcher --method org.freedesktop.DBus.Properties.Get org.kde.StatusNotifierWatcher RegisteredStatusNotifierItems | grep -oE ':[0-9.]+' | head -1; }
 menu() { gdbus call --session --dest "$ITEM" --object-path /MenuBar --method com.canonical.dbusmenu."$@"; }
 words() { menu GetLayout 0 1 '["label"]' | grep -oE "'label': <'[^']*'" | sed "s/.*<'//; s/'//" | paste -sd'|'; }
@@ -61,32 +57,43 @@ choose() { # an entry of the panel menu
 }
 state() { sed -E 's/.*"state": ?"([a-z]*)".*/\1/' <(tr -d '\n' < "$XDG_STATE_HOME/pomodoro-bunny/timer.json"); }
 sleep 1.5
-for _ in $(seq 20); do value 'global.display.focus_window?.title' | grep -q Shortcut && break; sleep .3; done
-[ "$BUNNY_SHOT" ] && eval "$BUNNY_SHOT"
-# the button Add, in the desktop's window about the shortcuts
-shell_eval '(()=>{const r=global.display.focus_window.get_frame_rect();global.mouse.notify_absolute_motion(global.get_current_time()*1000,r.x+r.width-34,r.y+21)})()' >/dev/null; sleep .3
-button 1; sleep .05; button 0; sleep 1
 shell_eval 'global.get_window_actors().map(a=>a.meta_window).find(w=>w.title=="Behind").activate(global.get_current_time());1' >/dev/null; sleep .4
 ITEM=$(item); PLACE=$(rect)
 check "the menu" "$(words)" "Focus, 25:00|Hide bunny|Start|Quit"
-keys 29,56,48; check "Ctrl+Alt+B in another app hides the bunny" "$(shown)" hidden
-keys 29,56,25; check "Ctrl+Alt+P starts, also while it is hidden" "$(state) $(shown)" "running hidden"
+choose "Hide bunny"; check "the menu hides the bunny" "$(shown)" hidden
+choose Start; check "the menu starts, also while it is hidden" "$(state) $(shown)" "running hidden"
 check "the menu follows" "$(words | cut -d'|' -f2-)" "Show bunny|Pause|Quit"
-choose "Pause"; check "the menu pauses at once" "$(state)" paused
+choose Pause; check "the menu pauses at once" "$(state)" paused
 choose "Show bunny"; check "the menu shows it again, where it was" "$(shown) $(rect)" "shown $PLACE"
-gdbus call --session --dest "$ITEM" --object-path /StatusNotifierItem --method org.kde.StatusNotifierItem.Activate 0 0 >/dev/null; sleep .8
-check "a double click hides it" "$(shown)" hidden
-keys 29,56,48; check "Ctrl+Alt+B shows it, where it was" "$(shown) $(rect)" "shown $PLACE"
-keys 29,56,48; choose Quit; check "Quit shows the bunny, to ask first" "$(shown) $(kill -0 $BUNNY && echo runs)" "shown runs"
+activate() { gdbus call --session --dest "$ITEM" --object-path /StatusNotifierItem --method org.kde.StatusNotifierItem.Activate 0 0 >/dev/null; sleep .8; }
+activate; check "a double click hides it" "$(shown)" hidden
+activate; check "and shows it again, where it was" "$(shown) $(rect)" "shown $PLACE"
+activate; choose Quit; check "Quit shows the bunny, to ask first" "$(shown) $(kill -0 $BUNNY && echo runs)" "shown runs"
 [ "$BUNNY_SHOT" ] && { point 3 -20; shell_eval 'Main.panel.statusArea[Object.keys(Main.panel.statusArea).find(k=>/appindicator/.test(k))].menu.open();1' >/dev/null; sleep 1.5; eval "$BUNNY_SHOT"; }
 kill $BUNNY; wait $BUNNY 2>/dev/null
 touch "$BUNNY_HOME/log.md"; printf 'logOn=true\nlogFile=%s\n' "$BUNNY_HOME/log.md" >> "$XDG_CONFIG_HOME/pomodoro-bunny/settings.ini"
 NOW=$(date +%s%3N)
 printf '{"state":"asking","type":"focus","name":"","minutes":25,"endsAt":0,"remaining":0,"startedAt":%s,"endedAt":%s,"focusDone":1,"gum":true}' $((NOW - 1500000)) "$NOW" > "$XDG_STATE_HOME/pomodoro-bunny/timer.json"
 "$APP" & BUNNY=$!; sleep 2.5
-check "the desktop does not ask about the shortcuts again" "$(value 'global.get_window_actors().some(a=>/Shortcut/.test(a.meta_window.title))')" false
-keys 29,56,48; check "the shortcuts work after a restart" "$(shown)" hidden
-keys 29,56,25; check "with an open log question, Ctrl+Alt+P shows the bunny and starts nothing" "$(shown) $(state)" "shown asking"
+ITEM=$(item)
+check "with an open log question, the menu says so and can't start" "$(words)" "Log this session?|Hide bunny|Start|Quit"
+activate; choose Start; check "nothing starts" "$(state)" asking
+kill $BUNNY $BEHIND
+exit $FAILED
+fi
+if [ "$2" = sizes ]; then  # changing the size quickly in the settings: never cut off, never moved
+click 26 90
+SMALL=''; LARGE=''
+for _ in $(seq 12); do
+    click 86 142; sleep .15; LARGE+="$(rect)"$'\n'
+    click 64 142; sleep .15; SMALL+="$(rect)"$'\n'
+done
+check "always the same place and height at the larger size" "$(sort -u <<<"$LARGE" | grep -c .)" 1
+check "always the same place and height at the smaller size" "$(sort -u <<<"$SMALL" | grep -c .)" 1
+read -r X1 Y1 W1 H1 <<<"$LARGE"; read -r X2 Y2 W2 H2 <<<"$SMALL"
+echo "      larger: $X1 $Y1 $W1 $H1, smaller: $X2 $Y2 $W2 $H2"
+OFF=$(((H1 * 118 + W1 / 2) / W1 - (H2 * 118 + W2 / 2) / W2))
+check "the two sizes differ, with the same proportions" "$([ "$W1" -gt "$W2" ] && [ "${OFF#-}" -le 1 ] && echo yes)" yes
 kill $BUNNY $BEHIND
 exit $FAILED
 fi
@@ -108,7 +115,7 @@ fi
 check "does not take the keyboard" "$(value 'global.display.focus_window?.title')" Behind
 read -r X Y W H <<<"$(rect)"
 echo "      place and size: $X $Y $W $H"
-check "150% would not fit, so it opens at 125%" "$W" $((118 * 8 * 10 / 16))
+check "150% would not fit, so it opens at the largest size that does" "$W" $((118 * 9 / 2))
 beside closed
 shell_eval '(()=>{global.bunny().get_buffer_rect();return 1})()' >/dev/null
 point 48 100; button 1

@@ -299,6 +299,18 @@ Item {
             verify(bench.read().includes("- [ ] While gone"))
             verify(focused() !== "Try again")
         }
+        function test_noScrollBarWhileOpening() {
+            fakeDesk.reducedMotion = false
+            press("Show tasks")
+            let steps = 0
+            while (main.stretch < main.wanted() && steps++ < 200) {
+                verify(!item("scrollBar").visible, "at " + main.stretch)
+                wait(5)
+            }
+            verify(steps > 3)
+            verify(!item("scrollBar").visible)
+            fakeDesk.reducedMotion = true
+        }
         function test_longListScrolls() {
             for (let i = 0; i < 40; i++)
                 day.addTask("Task " + i)

@@ -25,7 +25,7 @@
 - **Decision**: Turn off Qt's own scaling and work in real screen pixels. One bunny pixel is `max(1, round(4 × size × scale))` screen pixels, and every measure, including text, is a multiple of it.
 - **Scale**: On GNOME, the screen's width in XWayland pixels divided by its logical width (`org.gnome.Mutter.DisplayConfig`). Elsewhere, the X11 text resolution divided by 96. If neither is known, 1.
 - **Rationale**: XWayland reports 200% on a 167% screen, so the prototype was 20% too big. Whole pixels keep the art crisp. On this screen the sizes become 5, 7, 8 and 10 pixels; 100% is then 5% bigger than the design, instead of 20%.
-- **Consequence**: 125% fits this screen (1960 of 2096 free pixels); 150% does not and won't be offered.
+- **Consequence**: only sizes that give whole pixels are offered: 63, 75, 88, 100 and 113% on this screen, where XWayland draws at twice the size.
 
 ## 5. Drawing the bunny
 
@@ -53,10 +53,7 @@
 
 ## 9. System-wide shortcuts
 
-- **Decision**: The desktop portal's GlobalShortcuts, after registering the app's name with the portal. Suggested keys: `Ctrl+Alt+B` (show/hide) and `Ctrl+Alt+P` (start/pause).
-- **Rationale**: The only way that works on Wayland for both desktops. Checked here: the portal and its registry are present. The desktop shows a window where the user confirms or changes the keys, and remembers them.
-- **Requires**: an installed `.desktop` file with the same name as the app.
-- **Alternatives**: X11 key grabs (don't work while a Wayland window has the keyboard). Editing GNOME's custom shortcuts (GNOME only, and changes the user's settings).
+- **Removed on 2026-12-26**: built and working through the desktop portal, but the user doesn't want them in this version. The panel menu starts, pauses, shows and hides.
 
 ## 10. Dark mode and reduced motion
 

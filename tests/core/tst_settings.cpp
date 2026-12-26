@@ -62,7 +62,7 @@ private slots:
             raw.setValue("shortMinutes", "soon");
             raw.setValue("dayStart", "never");
             raw.setValue("look", "plaid");
-            raw.setValue("size", 80);
+            raw.setValue("size", 20);
             raw.setValue("position", "middle");
         }
         const Settings s(file());

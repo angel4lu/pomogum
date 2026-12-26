@@ -77,11 +77,11 @@ Item {
                 bench.hide()
             fakeDesk.cell = row.cell
             press("Settings")
-            wait(20)
+            wait(120)                           // a change of size is measured a little later
             const content = findChild(main, "content")
             verify(content.height > 0)
             verify(content.contentHeight <= content.height, content.contentHeight + " in " + content.height)
-            verify(124 + fakeDesk.room <= 245, "height: " + (124 + fakeDesk.room))
+            verify(110 + fakeDesk.room <= 232, "height: " + (110 + fakeDesk.room))
         }
         function test_sizeKeepsTheFocus() {
             press("Settings")

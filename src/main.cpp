@@ -5,7 +5,6 @@
 #include "desktop/DesktopSettings.h"
 #include "desktop/Notifier.h"
 #include "desktop/PanelTimer.h"
-#include "desktop/Shortcuts.h"
 
 #include <QApplication>
 #include <QCommandLineParser>
@@ -41,7 +40,7 @@ int main(int argc, char *argv[])
         std::fputs("Pomodoro Bunny needs XWayland, or an X11 desktop, to stay on top.\n", stderr);
         return 1;
     }
-    QLoggingCategory::setFilterRules("qt.qpa.services.warning=false");  // Qt registers the app too, but later than this app does
+    QLoggingCategory::setFilterRules("qt.qpa.services.warning=false");  // Qt tells the portal the app's name too late, which changes nothing here
     QApplication app(argc, argv);  // the panel icon needs more than a QGuiApplication
     app.setApplicationName("pomodoro-bunny");
     app.setApplicationDisplayName("Pomodoro Bunny");
@@ -71,7 +70,6 @@ int main(int argc, char *argv[])
         return 0;
     }
 
-    const bool registered = Shortcuts::registerApp(Name);
     Settings settings(testing ? folder.absoluteFilePath("settings.ini") : Settings::defaultFile());
     Today today(&settings);
     PomodoroTimer timer(&settings, systemTime, options.isSet(quick) ? 1000 : 60'000);
@@ -97,7 +95,7 @@ int main(int argc, char *argv[])
     });
     window.showBunny();
 
-    // from the panel or with a shortcut; an open log question has to be answered first
+    // from the panel; an open log question has to be answered first
     const auto startOrPause = [&] {
         if (timer.state() == "asking")
             window.showBunny();
@@ -110,12 +108,6 @@ int main(int argc, char *argv[])
     QObject::connect(&panel, &PanelTimer::toggleAsked, &window, &BunnyWindow::toggle);
     QObject::connect(&panel, &PanelTimer::startPauseAsked, &timer, startOrPause);
     QObject::connect(&panel, &PanelTimer::quitAsked, &window, &BunnyWindow::askQuit);
-    Shortcuts shortcuts(&window);
-    QObject::connect(&shortcuts, &Shortcuts::refused, &settings, [&] { settings.setShortcutsRefused(true); });
-    QObject::connect(&shortcuts, &Shortcuts::toggleAsked, &window, &BunnyWindow::toggle);
-    QObject::connect(&shortcuts, &Shortcuts::startPauseAsked, &timer, startOrPause);
-    if (registered && !settings.shortcutsRefused())
-        shortcuts.start();
     return app.exec();
 }
 

@@ -45,10 +45,6 @@ public:
     int size() const;
     void setSize(int size);
 
-    // The desktop asks once which shortcuts to use. After a Cancel, it isn't asked again.
-    bool shortcutsRefused() const { return read("shortcutsRefused", false).toBool(); }
-    void setShortcutsRefused(bool refused) { write("shortcutsRefused", refused); }
-
     std::optional<QPoint> position() const;
     void setPosition(QPoint position);
     bool listOpen() const { return read("listOpen", false).toBool(); }

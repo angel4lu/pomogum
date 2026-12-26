@@ -40,6 +40,9 @@ BunnyWindow::BunnyWindow(Settings *settings, Today *today, PomodoroTimer *timer,
     m_moved.setSingleShot(true);
     m_moved.setInterval(400);
     connect(&m_moved, &QTimer::timeout, this, [this] { m_settings->setPosition(m_home); });
+    m_check.setSingleShot(true);
+    m_check.setInterval(250);
+    connect(&m_check, &QTimer::timeout, this, &BunnyWindow::check);
     connect(&m_picker, &FilePicker::chosen, this, &BunnyWindow::fileChosen);
     connect(settings, &Settings::changed, this, &BunnyWindow::applySize);
     connect(settings, &Settings::changed, this, &BunnyWindow::desktopChanged);  // the look
@@ -107,14 +110,13 @@ void BunnyWindow::followScreen()
 void BunnyWindow::applySize()
 {
     const double scale = ScreenScale::of(screen());
-    const int free = freeArea().height(), size = ScreenScale::largestFitting(m_settings->size(), scale, free);
-    const int cell = ScreenScale::bunnyPixel(size, scale);
-    if (cell == m_cell && size == m_size && free == m_free && scale == m_scale)
+    const int free = freeArea().height();
+    const int cell = ScreenScale::largestFitting(ScreenScale::bunnyPixel(m_settings->size(), scale), scale, free);
+    if (cell == m_cell && free == m_free && scale == m_scale)
         return;
     m_scale = scale;
     const bool resized = cell != m_cell;
     m_cell = cell;
-    m_size = size;
     m_free = free;
     if (resized && isVisible()) {  // a larger bunny at the edge moves back onto the screen
         m_home = inside(m_home, BunnyArt::Shut * m_cell);
@@ -143,16 +145,17 @@ void BunnyWindow::markHeadroom()
     free(atom);
 }
 
-int BunnyWindow::nextSize(int by) const
-{
-    const int i = int(ScreenScale::Sizes.indexOf(m_size)) + by;
-    if (i < 0 || i >= ScreenScale::Sizes.size())
-        return m_size;
-    const int next = ScreenScale::Sizes[i];
-    return by < 0 || ScreenScale::fits(next, m_scale, m_free) ? next : m_size;
-}
+int BunnyWindow::percent() const { return ScreenScale::percent(m_cell, m_scale); }
 
-void BunnyWindow::stepSize(int by) { m_settings->setSize(nextSize(by)); }
+bool BunnyWindow::canGrow() const { return ScreenScale::largestFitting(m_cell + 1, m_scale, m_free) > m_cell; }
+
+bool BunnyWindow::canShrink() const { return m_cell > ScreenScale::smallest(m_scale); }
+
+void BunnyWindow::stepSize(int by)
+{
+    if (by < 0 ? canShrink() : canGrow())
+        m_settings->setSize(ScreenScale::percent(m_cell + by, m_scale));
+}
 
 QPoint BunnyWindow::inside(QPoint at, int height) const
 {
@@ -167,9 +170,24 @@ QPoint BunnyWindow::inside(QPoint at, int height) const
 
 void BunnyWindow::place(QPoint at)
 {
+    if (at == m_placed && at == position())
+        return;
+    if (m_check.isActive())
+        m_late << m_placed;
     m_placed = at;
-    if (at != position())
-        setPosition(at);
+    setPosition(at);
+    m_check.start();
+}
+
+// The window system answers late. When two requests follow each other quickly, Qt may still see the old answer and
+// drop the second one, so this looks again after a moment.
+void BunnyWindow::check()
+{
+    m_late.clear();
+    if (size() != m_room)
+        resize(m_room);
+    if (position() != m_placed)
+        setPosition(m_placed);
 }
 
 void BunnyWindow::makeRoom(int stretch)
@@ -183,7 +201,9 @@ void BunnyWindow::makeRoom(int stretch)
         at.setY(std::min(m_home.y(), inside(m_home, size.height()).y()));
     if (longer)
         place(at);
+    m_room = size;
     resize(size);
+    m_check.start();
     if (!longer)
         place(at);
 }
@@ -191,7 +211,7 @@ void BunnyWindow::makeRoom(int stretch)
 void BunnyWindow::moveEvent(QMoveEvent *event)
 {
     QQuickView::moveEvent(event);
-    if (!isVisible() || position() == m_placed)
+    if (!isVisible() || position() == m_placed || m_late.contains(position()))
         return;
     m_placed = m_home = position();
     m_moved.start();
@@ -219,8 +239,7 @@ void BunnyWindow::showBunny()
 {
     show();
     raise();
-    if (m_placed != position())
-        setPosition(m_placed);  // the desktop may have put it elsewhere
+    m_check.start();  // the desktop may put it elsewhere
 }
 
 void BunnyWindow::toggle()
