@@ -60,163 +60,118 @@ Item {
         function enter(words) { type(words); keyClick(Qt.Key_Return); wait(1) }
         function replace(words) { keyClick(Qt.Key_A, Qt.ControlModifier); enter(words) }
         function item(name) { return findChild(main, name) }
-        function tasks(phase) {
-            const list = day.data(day.index(phase, 0), 261), out = []
-            for (let i = 0; i < list.rowCount(); i++)
-                out.push(list.data(list.index(i, 0), 256))
-            return out.join(", ")
-        }
-        function phases() {
+        function tasks() {
             const out = []
             for (let i = 0; i < day.rowCount(); i++)
                 out.push(day.data(day.index(i, 0), 256))
             return out.join(", ")
         }
-        function fillDay() {        // Research: Read, Write | No phase: Coffee
-            day.addPhase("Research")
-            day.addTask(0, "Read")
-            day.addTask(0, "Write")
-            day.addTask(1, "Coffee")
+        function fillDay() {
+            for (const t of ["Read", "Write", "Coffee"])
+                day.addTask(t)
             press("Show tasks")
         }
 
         function test_addingTasks() {
             press("Show tasks")
             compare(focused(), "Hide tasks")
-            press("Add a task")
-            compare(focused(), "New task")
+            verify(!item("count").visible)
+            go("New task")
             enter("Coffee")
             compare(focused(), "New task")
             enter("Water")
-            compare(tasks(0), "Coffee, Water")
+            keyClick(Qt.Key_Return)              // nothing typed: nothing added
+            compare(tasks(), "Coffee, Water")
+            compare(item("count").text, "0/2")
+            type("oops")
             keyClick(Qt.Key_Escape)
-            wait(1)
-            compare(focused(), "Add a task")
+            compare(item("newLine").text, "")
+            compare(tasks(), "Coffee, Water")
         }
-        function shown(label): bool {       // is there a visible control with this name?
-            const look = i => i.visible && (i.text === label || Array.from(i.children).some(look))
-            return look(item("content").item)
-        }
-        function test_noPhaseOnlyWhenNeeded() {
+        function test_addingWithTheMouse() {
             press("Show tasks")
-            day.addTask(0, "Coffee")
-            wait(1)
-            verify(shown("Coffee") && shown("Add a task") && !shown("No phase"))    // a simple list
-            press("Add a phase")
-            enter("Build")
-            verify(shown("Coffee") && shown("No phase") && !shown("Add a task"))
-            press("Coffee")
-            press("Move up")                    // into Build: nothing is left without a phase
-            compare(tasks(0), "Coffee")
-            compare(focused(), "Move down")      // it can't go further up
-            verify(!shown("No phase"))
-            press("Move down")                  // and out again
-            verify(shown("No phase"))
-            press("Move up")
-            press("Build")
-            press("Delete")
-            verify(shown("Delete “Build”? Its task stays in your list."))
-            press("Delete")
-            verify(shown("Coffee") && shown("Add a task") && !shown("No phase"))
+            const field = item("newLine")
+            mouseClick(field, 100, 10)
+            compare(focused(), "New task")
+            item("gear").forceActiveFocus()
+            mouseClick(field, -20, 16)           // the dotted box
+            compare(focused(), "New task")
+            enter("Tea")
+            compare(tasks(), "Tea")
         }
-        function test_foldedTasksDontDisappear() {
+        function test_halfTypedTaskIsKept() {
             fillDay()
-            press("Fold No phase")
-            verify(!shown("Coffee"))
-            press("Research")
-            press("Delete")
-            press("Delete")
-            verify(shown("Coffee"))
+            go("New task")
+            type("Call mum")
+            press("Write")                       // editing another task leaves it there
+            compare(item("newLine").text, "Call mum")
+            compare(tasks(), "Read, Write, Coffee")
+            press("Hide tasks")
+            compare(tasks(), "Read, Write, Coffee, Call mum")
+            press("Show tasks")
+            compare(item("newLine").text, "")
+            type("x")
+            go("New task")
+            type("Tea")
+            fakeDesk.quitAsked()
+            wait(1)
+            compare(tasks(), "Read, Write, Coffee, Call mum, Tea")
         }
         function test_ticking() {
             fillDay()
             go("Done: Read")
             keyClick(Qt.Key_Space)
-            compare(day.data(day.index(0, 0), 259), 1)
+            compare(item("count").text, "1/3")
+            verify(!item("count").all)
             compare(focused(), "Done: Read")
             keyClick(Qt.Key_Space)
-            compare(day.data(day.index(0, 0), 259), 0)
+            compare(item("count").text, "0/3")
+            for (const t of ["Read", "Write", "Coffee"]) {
+                go("Done: " + t)
+                keyClick(Qt.Key_Space)
+            }
+            verify(item("count").all)
         }
         function test_editingATask() {
             fillDay()
             press("Read")
             compare(focused(), "Task")
             replace("Read slowly")
-            compare(tasks(0), "Read slowly, Write")
+            compare(tasks(), "Read slowly, Write, Coffee")
             compare(focused(), "Read slowly")
             keyClick(Qt.Key_Return)
             wait(1)
             type("x")
             keyClick(Qt.Key_Escape)
             wait(1)
-            compare(tasks(0), "Read slowly, Write")
+            compare(tasks(), "Read slowly, Write, Coffee")
             compare(focused(), "Read slowly")
             keyClick(Qt.Key_Return)      // the thrown away text is not back
             wait(1)
             keyClick(Qt.Key_Return)
             wait(1)
-            compare(tasks(0), "Read slowly, Write")
+            compare(tasks(), "Read slowly, Write, Coffee")
         }
         function test_movingATask() {
             fillDay()
             press("Read")
             press("Move down")
-            compare(tasks(0), "Write, Read")
+            compare(tasks(), "Write, Read, Coffee")
             compare(focused(), "Move down")
             keyClick(Qt.Key_Return)
             wait(1)
-            compare(tasks(0), "Write")
-            compare(tasks(1), "Read, Coffee")
+            compare(tasks(), "Write, Coffee, Read")
+            compare(focused(), "Move up")      // it can't go further down
             keyClick(Qt.Key_Return)
             wait(1)
-            compare(tasks(1), "Coffee, Read")
-            compare(focused(), "Move up")      // it can't go further down
+            compare(tasks(), "Write, Read, Coffee")
         }
         function test_deletingATask() {
             fillDay()
             press("Read")
             press("Delete")
-            compare(tasks(0), "Write")
+            compare(tasks(), "Write, Coffee")
             compare(focused(), "My day")
-        }
-        function test_phases() {
-            fillDay()
-            press("Add a phase")
-            compare(focused(), "New phase")
-            enter("Build")
-            compare(phases(), "Research, Build, No phase")
-            compare(focused(), "Add a phase")
-            press("Research")
-            compare(focused(), "Phase")
-            replace("Reading")
-            compare(phases(), "Reading, Build, No phase")
-            compare(focused(), "Reading")
-            keyClick(Qt.Key_Return)
-            wait(1)
-            press("Move phase down")
-            compare(phases(), "Build, Reading, No phase")
-            compare(focused(), "Move phase up")
-            press("Delete")
-            compare(focused(), "Keep it")
-            keyClick(Qt.Key_Return)
-            wait(1)
-            compare(phases(), "Build, Reading, No phase")
-            compare(focused(), "Phase")
-            press("Delete")
-            compare(focused(), "Keep it")
-            press("Delete")
-            compare(phases(), "Build, No phase")
-            compare(tasks(1), "Coffee, Read, Write")
-            compare(focused(), "My day")
-        }
-        function test_folding() {
-            fillDay()
-            press("Fold Research")
-            compare(focused(), "Unfold Research")
-            press("Add a task to Research")     // unfolds it
-            enter("More")
-            compare(tasks(0), "Read, Write, More")
-            compare(day.data(day.index(0, 0), 258), true)
         }
         function test_dayName() {
             press("Show tasks")
@@ -232,7 +187,7 @@ Item {
             type("Read it all")
             fakeDesk.quitAsked()
             wait(1)
-            compare(tasks(0), "Read it all, Write")
+            compare(tasks(), "Read it all, Write, Coffee")
         }
         function test_quitQuestion() {
             press("Quit")
@@ -264,9 +219,9 @@ Item {
         }
         function test_quitTexts() {
             compare(quitText(), "Nothing will be lost.")
-            day.addTask(0, "One")
+            day.addTask("One")
             compare(quitText(), "Your log is off, so today’s task will be lost.")
-            day.addTask(0, "Two")
+            day.addTask("Two")
             compare(quitText(), "Your log is off, so today’s 2 tasks will be lost.")
             bench.today.keepLog(true)
             compare(quitText(), "Your log is off, so today’s 2 tasks will be lost.")   // no file yet
@@ -275,18 +230,18 @@ Item {
             verify(bench.read().startsWith("my notes\n"))
             verify(bench.read().includes("- [ ] Two"))
             bench.hide()
-            day.addTask(0, "Three")
+            day.addTask("Three")
             compare(quitText(), "Your log file is missing, so today’s changes will be lost.")
         }
         function test_fileLostWhileQuitting() {
-            day.addTask(0, "One")
+            day.addTask("One")
             bench.today.keepLog(true)
             bench.today.chooseLog(bench.file)
             fakeDesk.quitAsked()
             wait(1)
             compare(item("content").item.lines.join(" "), "Your tasks are saved.")
             bench.hide()
-            day.addTask(0, "Two")
+            day.addTask("Two")
             press("Quit")
             compare(fakeDesk.quits, 0)       // first shows that something would be lost
             compare(item("content").item.lines.join(" "), "Your log file is missing, so today’s changes will be lost.")
@@ -325,7 +280,7 @@ Item {
             bench.today.keepLog(true)
             bench.today.chooseLog(bench.file)
             bench.hide()
-            day.addTask(0, "While gone")
+            day.addTask("While gone")
             tryCompare(bench.today, "logState", "missing", 3000)
             wait(1)
             compare(main.panel, "list")
@@ -341,7 +296,7 @@ Item {
         }
         function test_longListScrolls() {
             for (let i = 0; i < 40; i++)
-                day.addTask(0, "Task " + i)
+                day.addTask("Task " + i)
             press("Show tasks")
             const list = item("content")
             compare(main.stretch, 158)
@@ -350,10 +305,15 @@ Item {
             wait(1)
             const at = root.Window.activeFocusItem.mapToItem(list, 0, 0).y
             verify(at >= 0 && at < list.height, "the focus stays in sight")
+            go("New task")
+            for (const t of ["a", "b", "c"])
+                enter(t)
+            const line = item("newLine"), bottom = line.mapToItem(list, 0, line.height).y
+            verify(bottom <= list.height, "and so does the line being typed in")
         }
         function test_mouse() {
             for (let i = 0; i < 40; i++)
-                day.addTask(0, "Task " + i)
+                day.addTask("Task " + i)
             press("Show tasks")
             const list = item("content"), bar = item("scrollBar")
             mouseWheel(list, 100, 100, 0, -120)

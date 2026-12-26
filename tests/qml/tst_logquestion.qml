@@ -151,7 +151,7 @@ Item {
             }
         }
         function test_typedTaskIsKept() {
-            bench.today.day.addTask(0, "Read")
+            bench.today.day.addTask("Read")
             press("Show tasks")
             press("Read")
             type("Read it all")

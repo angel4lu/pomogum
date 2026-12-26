@@ -12,18 +12,15 @@ DayData example()
 {
     return {.date = Date,
             .name = "Thesis chapter 2",
-            .phases = {{"Research", {{"Read the three key papers", "10:42"}, {"Summarise findings", {}}}}, {"Empty", {}}, {NoPhase, {{"Buy coffee", {}}}}},
+            .tasks = {{"Read the three key papers", "10:42"}, {"Summarise findings", {}}, {"Buy coffee", {}}},
             .sessions = {{"09:00", "09:25", "Focus", "Key papers", "finished paper 1"}, {"23:50", "00:15", "Short break", "Short break", {}}}};
 }
 
 const QByteArray Text = "<!-- bunny 2026-12-25 -->\n"
                         "## Fri 25 Dec 2026: Thesis chapter 2\n\n"
-                        "### Tasks\n\n"
-                        "#### Research\n"
+                        "### Tasks\n"
                         "- [x] Read the three key papers ✅ 10:42\n"
-                        "- [ ] Summarise findings\n\n"
-                        "#### Empty\n\n"
-                        "#### No phase\n"
+                        "- [ ] Summarise findings\n"
                         "- [ ] Buy coffee\n\n"
                         "### Sessions\n"
                         "- 09:00-09:25 · Focus · Key papers · finished paper 1\n"
@@ -44,6 +41,35 @@ private slots:
         const DayData empty{.date = Date};
         QCOMPARE(read(write(empty), Date), std::optional(empty));
     }
+    // sections from when tasks had phases
+    static QByteArray withPhases()
+    {
+        return QByteArray(Text).replace("### Tasks\n", "### Tasks\n\n#### Research\n")
+            .replace("- [ ] Buy", "\n#### Empty\n\n#### No phase\n- [ ] Buy");
+    }
+    void readsPhasesAsOneList()
+    {
+        QVERIFY(withPhases().contains("#### No phase"));
+        QCOMPARE(read(withPhases(), Date), std::optional(example()));
+        QCOMPARE(*replaced("a\n" + withPhases() + "\nb", example()), "a\n" + Text + "\nb");
+    }
+    void addingASessionChangesNothingElse()
+    {
+        const QList<SessionData> more{{"01:00", "01:25", "Focus", "Late · one", "x"}};
+        const QByteArray line = "- 01:00-01:25 · Focus · Late - one · x\n", end = "<!-- /bunny 2026-12-25 -->";
+        const QByteArray file = "mine\n" + withPhases() + "\n\nmore";
+        QCOMPARE(*withSessions(file, Date, more), QByteArray(file).replace(end, line + end));
+        const QByteArray windows = QByteArray(file).replace("\n", "\r\n");
+        QCOMPARE(*withSessions(windows, Date, more), QByteArray(*withSessions(file, Date, more)).replace("\n", "\r\n"));
+        DayData none = example();
+        none.sessions.clear();
+        DayData with = none;
+        with.sessions = more;
+        with.sessions[0].name = "Late - one";
+        QCOMPARE(*withSessions(write(none), Date, more), write(with));                       // its first session
+        QCOMPARE(*withSessions("", Date, more), write({.date = Date, .sessions = more}) + "\n");  // no section yet
+        QVERIFY(!withSessions(QByteArray(file).replace("### Tasks", "Tasks"), Date, more));
+    }
     void strangeTextsReadBack_data()
     {
         QTest::addColumn<QString>("text");
@@ -55,9 +81,9 @@ private slots:
     {
         QFETCH(QString, text);
         const QString safe = clean(text);
-        DayData day{.date = Date, .name = text, .phases = {{"P " + text, {{text, {}}, {text, "10:42"}}}, {NoPhase, {{text, {}}}}},
+        DayData day{.date = Date, .name = text, .tasks = {{text, {}}, {text, "10:42"}},
                     .sessions = {{"09:00", "09:25", "Focus", text, text}}};
-        const DayData wanted{.date = Date, .name = safe, .phases = {{clean("P " + text), {{safe, {}}, {safe, "10:42"}}}, {NoPhase, {{safe, {}}}}},
+        const DayData wanted{.date = Date, .name = safe, .tasks = {{safe, {}}, {safe, "10:42"}},
                              .sessions = {{"09:00", "09:25", "Focus", safe, safe}}};
         QCOMPARE(read(write(day), Date), std::optional(wanted));
         QCOMPARE(find(write(day), Date).kind, Place::Found);
@@ -74,7 +100,7 @@ private slots:
         QTest::newRow("a line of its own") << changed("- [ ] Buy coffee", "remember this!");
         QTest::newRow("tick without time") << changed(" ✅ 10:42", "");
         QTest::newRow("unknown session type") << changed("Focus", "Nap");
-        QTest::newRow("another day inside") << changed("#### Empty", "<!-- bunny 2026-12-24 -->");
+        QTest::newRow("another day inside") << changed("- [ ] Summarise findings", "<!-- bunny 2026-12-24 -->");
         QTest::newRow("not text") << changed("coffee", "\xff\xfe");
     }
     void notUnderstood()
@@ -99,7 +125,7 @@ private slots:
         QFETCH(QByteArray, before);
         QFETCH(QByteArray, after);
         DayData day = example();
-        day.phases[0].tasks[1].doneAt = "11:00";
+        day.tasks[1].doneAt = "11:00";
         const auto now = replaced(before + Text + after, day);
         QVERIFY(now);
         QVERIFY(now->startsWith(before));
@@ -121,14 +147,10 @@ private slots:
     void merging()
     {
         const DayData file = example();
-        DayData widget{.date = Date, .phases = {{"Research", {{"Summarise findings", "12:00"}, {"New one", {}}}}, {"Extra", {{"e", {}}}}, {NoPhase, {{"Buy coffee", {}}, {"Buy coffee", {}}}}}};
+        DayData widget{.date = Date, .tasks = {{"Summarise findings", "12:00"}, {"New one", {}}, {"Buy coffee", {}}, {"Buy coffee", {}}}};
         const DayData both = merged(file, widget);
         QCOMPARE(both.name, file.name);
-        QCOMPARE(both.phases.size(), 4);
-        QCOMPARE(both.phases[0].tasks, (QList<TaskData>{{"Read the three key papers", "10:42"}, {"Summarise findings", "12:00"}, {"New one", {}}}));
-        QCOMPARE(both.phases[2].name, QString("Extra"));
-        QCOMPARE(both.phases[3].name, NoPhase);
-        QCOMPARE(both.phases[3].tasks.size(), 2);
+        QCOMPARE(both.tasks, (QList<TaskData>{{"Read the three key papers", "10:42"}, {"Summarise findings", "12:00"}, {"Buy coffee", {}}, {"New one", {}}, {"Buy coffee", {}}}));
         QCOMPARE(both.sessions, file.sessions);
         QCOMPARE(merged(file, file), file);
         widget.name = "Mine";

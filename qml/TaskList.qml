@@ -5,74 +5,46 @@ import Bunny.Controls
 Column {
     id: page
     required property var day
-    property var edit: null            // {kind: "day" | "newPhase" | "phase" | "delete" | "add" | "task", p, t}
+    property var edit: null            // {kind: "day" | "task", t}
     property Component notice: null
-    readonly property int phaseCount: phases.count
 
     Accessible.role: Accessible.Pane
     Accessible.name: "Today’s tasks"
 
-    function isEditing(kind: string, p: int, t = -1): bool {
-        return !!edit && edit.kind === kind && (edit.p ?? -1) === p && (edit.t ?? -1) === t
-    }
-    function phaseAt(p: int): Item { return phases.itemAt(p) }
     function focusDay() { Qt.callLater(() => dayName.forceActiveFocus()) }
 
     // words typed in another line are kept, not lost
-    function keepTyped() {
-        if (!edit)
-            return
-        if (edit.kind === "task")
-            phaseAt(edit.p)?.task(edit.t)?.keepTyped()
-        else if (edit.kind === "phase")
-            phaseAt(edit.p)?.keepTyped()
-        else if (edit.kind === "day")
+    function keepEdit() {
+        if (edit?.kind === "task")
+            rows.itemAt(edit.t)?.keepTyped()
+        else if (edit?.kind === "day")
             day.name = dayEdit.text
     }
+    // before something else takes the place of the list
+    function keepTyped() {
+        keepEdit()
+        if (day.addTask(newTask.text))
+            newTask.text = ""
+    }
     function startEdit(what: var) {
-        keepTyped()
+        keepEdit()
         edit = what
-        Qt.callLater(() => {
-            const item = what.kind === "day" ? dayEdit : what.kind === "newPhase" ? newPhase
-                       : what.kind === "task" ? phaseAt(what.p).task(what.t) : phaseAt(what.p)
-            if (what.kind === "add")
-                item.beginAdding()
-            else if (what.kind === "delete")
-                item.focusKeep()
-            else if (what.kind === "day" || what.kind === "newPhase")
-                item.begin()
-            else
-                item.beginEditing()
-        })
+        Qt.callLater(() => what.kind === "day" ? dayEdit.begin() : rows.itemAt(what.t).beginEditing())
     }
-    // back to reading, with the focus on what was edited
-    function finish(kind: string, p: int, t = -1) {
+    function closeTask(t: int) {
         edit = null
-        Qt.callLater(() => {
-            if (kind === "task")
-                phaseAt(p)?.task(t)?.focusWords()
-            else if (kind === "add")
-                phaseAt(p)?.focusPlus()
-            else
-                phaseAt(p)?.focusName()
-        })
+        Qt.callLater(() => rows.itemAt(t)?.focusWords())
     }
-    function moveTask(row: Item, by: int) {
-        row.keepTyped()
-        const to = day.moveTask(row.phase, row.index, by)
-        edit = {kind: "task", p: to.x, t: to.y}
-        Qt.callLater(() => phaseAt(to.x).task(to.y).focusMove(by))
+    function moveTask(t: int, by: int) {
+        rows.itemAt(t).keepTyped()
+        if (!day.moveTask(t, by))
+            return
+        edit = {kind: "task", t: t + by}
+        Qt.callLater(() => rows.itemAt(t + by).focusMove(by))
     }
-    function movePhase(group: Item, by: int) {
-        group.keepTyped()
-        const to = group.index + by
-        if (day.movePhase(group.index, by))
-            edit = {kind: "phase", p: to}
-        Qt.callLater(() => phaseAt(to).focusMove(by))
-    }
-    function removePhase(p: int) {
+    function removeTask(t: int) {
         edit = null
-        day.removePhase(p)
+        day.removeTask(t)
         focusDay()
     }
 
@@ -92,10 +64,30 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             text: page.day.dateText
         }
+        Rectangle {
+            id: count
+            objectName: "count"
+            anchors.left: date.right
+            anchors.leftMargin: Style.px(10)
+            anchors.verticalCenter: parent.verticalCenter
+            width: number.implicitWidth + Style.px(8)
+            height: number.implicitHeight
+            visible: page.day.taskCount > 0
+            readonly property bool all: page.day.doneCount === page.day.taskCount
+            readonly property alias text: number.text
+            color: all ? Style.pink : "transparent"
+            PixelText {
+                id: number
+                anchors.centerIn: parent
+                text: page.day.doneCount + "/" + page.day.taskCount
+                color: count.all ? Style.pinkInk : Style.ink
+                Accessible.name: page.day.doneCount + " of " + page.day.taskCount + " done"
+            }
+        }
         TextButton {
             id: dayName
             objectName: "dayName"
-            anchors.left: date.right
+            anchors.left: count.visible ? count.right : date.right
             anchors.leftMargin: Style.px(20)
             anchors.right: parent.right
             align: Text.AlignRight
@@ -111,44 +103,25 @@ Column {
         bottomPadding: Style.px(6)
         text: page.day.name
         label: "Name for today"
-        onAccepted: { page.keepTyped(); page.edit = null; page.focusDay() }
+        onAccepted: { page.keepEdit(); page.edit = null; page.focusDay() }
         onDismissed: { text = Qt.binding(() => page.day.name); page.edit = null; page.focusDay() }
         onVisibleChanged: if (visible) text = page.day.name
     }
 
-    PixelText {
-        visible: page.day.taskCount === 0
-        width: parent.width
-        topPadding: Style.px(4)
-        wrapMode: Text.Wrap
-        lineHeight: 1.1
-        color: Style.mute
-        text: "Nothing planned yet."
-    }
-
-    Repeater {
-        id: phases
-        model: page.day
-        PhaseGroup { list: page }
-    }
-
     Section {
-        PixelButton {
-            id: addPhase
-            objectName: "addPhase"
-            visible: page.edit?.kind !== "newPhase"
-            width: parent.width
-            text: "Add a phase"
-            onClicked: page.startEdit({kind: "newPhase"})
+        Repeater {
+            id: rows
+            model: page.day
+            TaskRow { list: page }
         }
-        EditLine {
-            id: newPhase
-            visible: page.edit?.kind === "newPhase"
-            label: "New phase"
-            okText: "Add"
-            function close() { text = ""; page.edit = null; Qt.callLater(() => addPhase.forceActiveFocus()) }
-            onAccepted: text => { page.day.addPhase(text); close() }
-            onDismissed: close()
+        NewLine {
+            id: newTask
+            width: parent.width
+            label: "New task"
+            onAccepted: text => {
+                if (page.day.addTask(text))
+                    newTask.text = ""
+            }
         }
     }
     Item { width: 1; height: Style.px(20) }

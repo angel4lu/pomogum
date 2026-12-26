@@ -1,0 +1,78 @@
+import QtQuick
+import QtQuick.Templates as T
+
+// An empty line that is always ready: click it, type, Enter.
+Item {
+    id: line
+    property alias text: field.text
+    property string label: ""
+    signal accepted(string text)
+
+    implicitHeight: Style.px(32)
+
+    // the tick box to come: a dotted square of 6 by 6 bunny pixels
+    Item {
+        id: box
+        width: Style.cell * 6
+        height: width
+        anchors.verticalCenter: parent.verticalCenter
+        Repeater {
+            model: 36
+            Rectangle {
+                required property int index
+                readonly property int column: index % 6
+                readonly property int row: Math.floor(index / 6)
+                visible: (column % 5 === 0 || row % 5 === 0) && (column + row) % 2 === 0
+                x: column * Style.cell
+                y: row * Style.cell
+                width: Style.cell
+                height: Style.cell
+                color: Style.mute
+            }
+        }
+        TapHandler { onTapped: field.forceActiveFocus() }
+        HoverHandler { cursorShape: Qt.IBeamCursor }
+    }
+    T.TextField {
+        id: field
+        objectName: "newLine"
+        anchors.left: box.right
+        anchors.leftMargin: Style.px(10)
+        anchors.right: parent.right
+        height: parent.height
+        color: Style.ink
+        placeholderText: line.label
+        placeholderTextColor: "transparent"     // drawn below, in the same pixels as the other texts
+        selectionColor: Style.pink
+        selectedTextColor: Style.pinkInk
+        font.family: Style.family
+        font.pixelSize: Style.text
+        renderType: Text.NativeRendering
+        verticalAlignment: TextInput.AlignVCenter
+        selectByMouse: true
+        maximumLength: 300
+        Accessible.name: line.label
+        onAccepted: line.accepted(text)
+        Keys.onEscapePressed: event => {
+            event.accepted = text !== ""
+            clear()
+        }
+        HoverHandler { cursorShape: Qt.IBeamCursor }
+
+        PixelText {
+            anchors.fill: parent
+            verticalAlignment: Text.AlignVCenter
+            visible: !field.text
+            text: line.label
+            color: Style.mute
+            Accessible.ignored: true
+        }
+        Rectangle {
+            anchors.bottom: parent.bottom
+            width: parent.width
+            height: Style.cell
+            color: Style.ring
+            visible: field.activeFocus
+        }
+    }
+}

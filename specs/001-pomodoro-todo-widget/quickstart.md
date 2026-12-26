@@ -28,9 +28,9 @@ For trying things quickly, `./build/pomodoro-bunny --test-profile /tmp/bunny --m
 Use a copy of a file with your own notes in it as the log file.
 
 ### Story 1: tasks
-1. With the log off, add two phases and some tasks, tick one, then press ×. It warns that the tasks will be lost. Press Stay.
+1. With the log off, add some tasks, tick one, then press ×. It warns that the tasks will be lost. Press Stay.
 2. Turn on "Keep a log" and choose the file. The tasks appear in it, and your notes are unchanged (`diff` with the original shows only the new section).
-3. Quit and open again: same phases, tasks, order and times.
+3. Quit and open again: same tasks, order and times.
 4. Rename the file while the app runs: "Can't find your log file" appears. Add a task and rename it back: the task is saved.
 
 ### Story 2: timer
@@ -51,4 +51,4 @@ Use a copy of a file with your own notes in it as the log file.
 15. Leave a session running for 25 minutes: less than 1% processor (`pidstat -p $(pgrep pomodoro-bunny) 60 25`), and it ends within 1 second of a clock.
 
 ### Look
-16. Compare every view with [the approved design](../../docs/design/20-final-look-quit-button.html), side by side, in light and dark.
+16. Compare every view with [the approved design](../../docs/design/20-final-look-quit-button.html) and [the final list](../../docs/design/23-final-list.html), side by side, in light and dark.

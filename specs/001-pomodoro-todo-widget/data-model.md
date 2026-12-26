@@ -14,20 +14,10 @@ Where data lives:
 |---|---|
 | date | The logical date: times before the day start belong to the previous date |
 | name | Default "My day"; empty goes back to the default |
-| phases | Ordered. "No phase" always exists, is always last, and can't be renamed or deleted. Shown only as in FR-005 |
+| tasks | Ordered. Shown with one count, `done / total`, complete when total > 0 and all are done |
 | sessions | Logged sessions, in order of start time |
 
 At the day start time the widget saves the old day, then shows an empty new one. Changes that could not be saved yet stay in memory under their own date until the file is back.
-
-## Phase
-
-| Field | Rules |
-|---|---|
-| name | Not empty, one line. A name already used today, or "No phase", is refused |
-| open | Folded or not; kept in memory only |
-| tasks | Ordered |
-
-Calculated: `done / total`; done when total > 0 and all tasks are done. Deleting a phase with tasks asks first and moves them to "No phase".
 
 ## Task
 
@@ -118,4 +108,4 @@ Values outside these limits are replaced by the default when read.
 | Missing | File gone, locked or not writable | "Can't find your log file"; retried every 2 seconds and with "Try again" |
 | Unreadable | Today's section can't be understood | The same notice with a different text; nothing is written until it is fixed or another file is chosen |
 
-Connecting a file that already has today's section merges the two: the file's phases and tasks come first; phases are matched by name; a task that is in both (same phase and text) appears once, and is done if either was; the widget's day name wins unless it is the default.
+Connecting a file that already has today's section merges the two: the file's tasks come first; a task that is in both (same text) appears once, and is done if either was; the widget's day name wins unless it is the default.

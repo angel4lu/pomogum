@@ -23,6 +23,8 @@ std::optional<DayData> read(const QByteArray &section, QDate date);  // nothing 
 
 // The file with this day's section put in; nothing if the old section can't be understood.
 std::optional<QByteArray> replaced(const QByteArray &file, const DayData &day);
+// The file with these sessions at the end of a day; the rest of that day stays exactly as it is.
+std::optional<QByteArray> withSessions(const QByteArray &file, QDate date, const QList<SessionData> &sessions);
 
 // Both days in one, without repeating tasks that are in both. The first one leads.
 QList<SessionData> ordered(QList<SessionData> sessions, QTime dayStart);  // by start time, in a day that starts then

@@ -10,7 +10,7 @@
 
 ## Approved Design
 
-The look and behaviour were approved on 2026-12-25: [Final look, version 10](../../docs/design/20-final-look-quit-button.html). Run `python3 docs/design/try-it.py` from the project folder to try it with a real test file. Earlier rounds are in `docs/design/` for reference only. Where the page and this spec differ, this spec wins.
+The look and behaviour were approved on 2026-12-25: [Final look, version 10](../../docs/design/20-final-look-quit-button.html). Run `python3 docs/design/try-it.py` from the project folder to try it with a real test file. Earlier rounds are in `docs/design/` for reference only. Changed on 2026-12-26: phases were removed from this version. The list is now as in [Final list](../../docs/design/23-final-list.html); everything else is still as in version 10. Where the page and this spec differ, this spec wins.
 
 A window prototype (since replaced by the app) passed on the user's desktop the same day: always on top, see-through, clicks passing around the bunny, dragging, fullscreen and position.
 
@@ -39,21 +39,21 @@ A window prototype (since replaced by the app) passed on the user's desktop the 
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Plan and track today's tasks in phases (Priority: P1)
+### User Story 1 - Plan and track today's tasks (Priority: P1)
 
-The user opens the widget and sees today's date and an optional name for the day. They organise the day's work into phases (for example "Research", "Build", "Review"), add tasks to each phase (or to "No phase"), and tick tasks off as they finish them. If they turned on "Keep a log", every change is also saved to the text file they connected, where they can read it like any other note.
+The user opens the widget and sees today's date and an optional name for the day. They add tasks to one simple list, and tick them off as they finish them. If they turned on "Keep a log", every change is also saved to the text file they connected, where they can read it like any other note.
 
 **Why this priority**: This is the core value: a daily to-do list that is always in view. On its own it is already a useful product, even without the timer.
 
-**Independent Test**: Create two phases with a few tasks, complete some, and check their state in the widget. Then connect a file that already has other text in it, restart the widget, and check that the widget shows the same state, that the file contains the date, day name, phases, tasks and completion times, and that its other text is unchanged.
+**Independent Test**: Add a few tasks, complete some, and check their state in the widget. Then connect a file that already has other text in it, restart the widget, and check that the widget shows the same state, that the file contains the date, day name, tasks and completion times, and that its other text is unchanged.
 
 **Acceptance Scenarios**:
 
 1. **Given** the log is on and the file has nothing for today, **When** the user adds the first task, **Then** a section for today containing that task is added to the file, and the rest of the file is unchanged.
 2. **Given** today has tasks, **When** the user marks a task done, **Then** the task shows as done with its completion time, in the widget and, if the log is on, in the file.
 3. **Given** a done task, **When** the user marks it not done, **Then** its completion time is removed.
-4. **Given** a phase with tasks, **When** all of its tasks are done, **Then** the phase is shown as done and its progress reads e.g. "3/3".
-5. **Given** the log is on and today has phases and tasks, **When** the user closes and reopens the widget, **Then** the same phases, tasks, order and completion states are shown.
+4. **Given** a list of 3 tasks, **When** all of them are done, **Then** the count beside the date reads "3/3" and is shown as complete.
+5. **Given** the log is on and today has tasks, **When** the user closes and reopens the widget, **Then** the same tasks, order and completion states are shown.
 6. **Given** the user types a day name, **When** they confirm it, **Then** it appears at the right of the date in the widget and, if the log is on, in the file.
 7. **Given** the log is off and today has at least one task, **When** the user presses ×, **Then** the quit question warns that the tasks will be lost, and the app closes only if they press Quit.
 8. **Given** the log is off and today has tasks, **When** the user connects a file, **Then** those tasks are saved in it, and anything the file already holds for today is kept too.
@@ -145,8 +145,8 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **Log turned off during the day**: what was already saved stays in the file; the tasks stay in the widget until it is closed or the day ends. An open log question closes without logging.
 - **Log on but no file chosen yet**: works as if the log were off, and the settings ask for a file.
 - **The widget is moved to a smaller screen**: if its size no longer fits, it uses the largest size that does.
-- **Deleting a phase that contains tasks**: the user is asked to confirm; its tasks move to "No phase", or stay as a simple list if it was the only phase.
-- **Empty phase**: allowed; it shows "0/0" and is not marked done.
+- **Today's section was written by an earlier version, with phases**: all its tasks are kept in one list, in the same order; the phase names go away with the next change. Sections of earlier days keep their phases.
+- **Words are still in the new-task line when the list is closed or replaced**: they become a task, so they are not lost.
 - **Empty task text or empty day name**: empty task text is not saved; an empty day name goes back to "My day".
 - **Focus session reaches zero while the confirmation pop-up is open**: the pop-up closes and the session ends normally.
 - **Pause shortcut used while the widget is hidden**: the widget appears with the confirmation pop-up; the session is not paused until the user confirms.
@@ -168,11 +168,11 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **FR-001**: The widget MUST show only today's list. No other day can be viewed or planned in the widget.
 - **FR-002**: The widget MUST show the day's date and an editable day name (default "My day"), aligned to the right, at the top of the list.
 - **FR-003**: "Today" MUST be determined by a configurable day start time (default 04:00): times before it belong to the previous date. At that time the widget MUST switch to the new day automatically.
-- **FR-004**: Users MUST be able to create, rename, reorder and delete phases within a day.
-- **FR-005**: Tasks without a phase belong to a "No phase" group, which cannot be renamed or deleted. While the day has no phases, its tasks MUST be shown as a simple list with an "Add a task" button, without the "No phase" name. Once there are phases, "No phase" MUST be shown last, and only when it has tasks.
-- **FR-006**: Users MUST be able to add, edit, delete and reorder tasks, and move a task between phases.
+- **FR-004**: Today's tasks MUST be one simple list. (Phases were removed from this version on 2026-12-26.)
+- **FR-005**: The list MUST end with an empty line that is always ready to type a new task in; Enter MUST add the task and leave the line ready for the next one.
+- **FR-006**: Users MUST be able to add, edit, delete and reorder tasks.
 - **FR-007**: Users MUST be able to mark a task done or not done. Marking it done MUST record the completion time; marking it not done MUST clear it.
-- **FR-008**: Each phase MUST show its progress (done/total) and be shown as done when it has at least one task and all of them are done. Phases MUST be collapsible.
+- **FR-008**: While there are tasks, the list MUST show one count (done/total) beside the date, and show it as complete when all tasks are done.
 - **FR-010**: Unfinished tasks MUST NOT be carried over to the next day; each new day starts with an empty list. Logged sessions MUST NOT be listed with the tasks.
 - **FR-009**: The main view MUST have a × that quits the app. It MUST always ask "Quit the app?" first, with Stay preselected (Escape = Stay) and Quit in red, the only use of red. The question MUST say if a session will stop, and if tasks or changes will be lost because the log is off or its file can't be reached. The timer MUST keep running until Quit is pressed. Quitting from the panel/tray MUST ask the same question.
 
@@ -210,7 +210,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 
 - **FR-023**: "Keep a log" MUST be optional and off by default. When it is off, tasks and sessions MUST NOT be saved anywhere. When it is on, today's tasks and logged sessions MUST be saved in the connected file and nowhere else.
 - **FR-024**: The user MUST connect an existing text or Markdown file, anywhere on the computer. The widget MUST NOT create, rename or move it.
-- **FR-025**: The file MUST contain one section per day with content, between a start mark and an end mark that carry the date. A section MUST contain the date, the day name, the phases in order with their tasks, each task's done state and completion time, and the logged sessions in chronological order. It MUST be readable in any text editor, and in Obsidian without plugins.
+- **FR-025**: The file MUST contain one section per day with content, between a start mark and an end mark that carry the date. A section MUST contain the date, the day name, the tasks in order, each task's done state and completion time, and the logged sessions in chronological order. It MUST be readable in any text editor, and in Obsidian without plugins.
 - **FR-026**: Every change MUST be saved automatically, within 1 second, while the log is on.
 - **FR-027**: The widget MUST read today's section at startup, when a file is connected and when the day changes. Connecting a file that already has a section for today MUST keep both its content and the widget's current tasks.
 - **FR-028**: The widget MUST only change the section between a day's two marks. Everything else in the file MUST stay exactly as it was, including edits made while the widget runs. Editing inside the marks is not supported, and the widget MUST NOT overwrite a section it cannot understand (see Edge Cases).
@@ -232,9 +232,8 @@ The widget floats above other windows. The bunny is see-through around its outli
 
 ### Key Entities
 
-- **Day**: one logical day (based on the day start time). Has a date, a name, an ordered list of phases, and logged sessions. Saved as one section of the log file when the log is on.
-- **Phase**: a named, ordered group of tasks within a day. "No phase" is a special phase for tasks without one; see FR-005 for when it is shown. Its progress and done state are derived from its tasks.
-- **Task**: a short text belonging to one phase, with a done state and, when done, a completion time.
+- **Day**: one logical day (based on the day start time). Has a date, a name, an ordered list of tasks, and logged sessions. Saved as one section of the log file when the log is on.
+- **Task**: a short text with a done state and, when done, a completion time.
 - **Session**: one focus or break run. Has a type, a name, a planned length, and an actual start and end. Becomes a **Log entry** (type, start, end, name, note) only if the user chooses to log it.
 - **Timer state**: the current phase, position in the 4-focus cycle, planned length, remaining time, paused/running state, session name, and any pending log question. Kept only so the timer survives locks, crashes and restarts; it is not user data.
 - **Settings**: whether the log is on, the log file, day start time, default timer lengths, appearance, size, last window position, and whether the list was open.
@@ -248,12 +247,8 @@ Shows the content required by FR-025; the exact formatting is decided during pla
 ## Fri 25 Dec 2026: Thesis chapter 2
 
 ### Tasks
-
-#### Research
 - [x] Read the three key papers ✅ 10:42
 - [ ] Summarise findings
-
-#### No phase
 - [ ] Buy coffee
 
 ### Sessions
@@ -266,7 +261,7 @@ Shows the content required by FR-025; the exact formatting is decided during pla
 
 ### Measurable Outcomes
 
-- **SC-001**: A user can add a task to a phase in under 5 seconds from the moment the widget is visible.
+- **SC-001**: A user can add a task in under 5 seconds from the moment the widget is visible.
 - **SC-002**: Logging a finished session takes at most 2 user actions (optionally typing a note, then confirming).
 - **SC-003**: With the log on, 100% of task changes and logged sessions appear in the file within 1 second and survive closing the widget, and 100% of the text outside the widget's sections is unchanged.
 - **SC-004**: After a screen lock, sleep or restart of the widget, the remaining timer time differs from the real elapsed time by no more than 1 second in 100% of tests.
@@ -282,7 +277,6 @@ Shows the content required by FR-025; the exact formatting is decided during pla
 - **Target desktops.** Primarily Linux desktops (GNOME and KDE Plasma on Wayland); other operating systems are welcome but not required for this version. The technology choice is made at planning time.
 - **Obsidian is optional.** The log is a normal text file; Obsidian is one way to read it.
 - **Smallest screen**: 768 pixels high, with at least 735 free for windows. At 75% the widget is then at its smallest.
-- **Deleting a phase moves its tasks to "No phase"** after confirmation.
 - **Deliberate deviations from the Pomodoro Technique**: the original technique does not allow pausing and does not count interrupted sessions. This widget allows pausing, and a skipped focus session can still be logged and counts towards the long break. The confirmation pop-up (FR-041) is there to discourage interruptions.
 - **The long-break interval is fixed** at every 4 focus sessions; only the three lengths are configurable.
-- **Out of scope for this version**: planning tomorrow or any other day, calendar or history browsing, carry-over of tasks, filters, tags, priorities, task estimates, per-task pomodoro counters, links between sessions and tasks, interruption tracking, end-of-day summaries, adjustable opacity, other characters, character reactions beyond those in FR-037 to FR-043 (such as cheering when a task is done), opening at login, a view of logged sessions in the widget, editing the widget's sections outside the widget.
+- **Out of scope for this version**: phases or other groups of tasks, planning tomorrow or any other day, calendar or history browsing, carry-over of tasks, filters, tags, priorities, task estimates, per-task pomodoro counters, links between sessions and tasks, interruption tracking, end-of-day summaries, adjustable opacity, other characters, character reactions beyond those in FR-037 to FR-043 (such as cheering when a task is done), opening at login, a view of logged sessions in the widget, editing the widget's sections outside the widget.

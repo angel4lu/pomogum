@@ -128,6 +128,17 @@
 
 ---
 
+## Change: one simple list (2026-12-26, asked by the user)
+
+Phases are removed from this version, so parts of T020, T022, T027–T029 no longer apply. The list is compared with `docs/design/23-final-list.html`.
+
+- [X] T070 [US1] Remove phases from `src/core/DayData.h`, `Day.*` and `LogFormat.*`, and their tests; old sections with `#### ` lines are still read
+- [X] T071 [US1] Add a late session to an earlier day without rewriting the rest of its section, in `src/core/LogFormat.cpp` and `LogFile.cpp`
+- [X] T072 [US1] Replace `qml/PhaseGroup.qml` with one list in `qml/TaskList.qml`: an always ready line for a new task, and one count beside the date
+- [X] T073 [US1] Rewrite `tests/qml/tst_tasks.qml`, compare with the design page and update `design-review.md`
+
+---
+
 ## Phase 6: User Story 4 - Keep the widget present but unobtrusive (P4)
 
 **Goal**: panel timer, shortcuts, dark mode and sizes.

@@ -343,7 +343,13 @@ Item {
         clip: true
 
         readonly property real last: Math.max(0, contentHeight - height)
-        onLastChanged: if (contentY > last) contentY = last
+        onLastChanged: {
+            if (contentY > last)
+                contentY = last
+            const item = main.Window.activeFocusItem
+            if (item && main.shown === "list")
+                Qt.callLater(() => content.reveal(item))      // the line being typed in stays in sight
+        }
 
         function reveal(item: Item) {
             for (let p = item; p; p = p.parent)

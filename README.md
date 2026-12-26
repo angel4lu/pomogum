@@ -1,12 +1,12 @@
 # Pomodoro Desktop Widget
 
-A small always-on-top desktop widget that combines a **daily to-do list organised in phases** with a **focus/break timer**, held by a retro pixel bunny that blows bubblegum while you focus. It can also keep a log in any text file you choose.
+A small always-on-top desktop widget that combines a **daily to-do list** with a **focus/break timer**, held by a retro pixel bunny that blows bubblegum while you focus. It can also keep a log in any text file you choose.
 
 > **Status:** parts 1 to 3 of 4 work: today's tasks, the timer, and the log file for tasks and sessions. Dark mode, sizes and the panel timer come next.
 
 ## Features (planned)
 
-- **Today's tasks**, grouped into phases, with completion times
+- **Today's tasks** in one simple list, with completion times and a count
 - **Focus/break timer** (25 / 5 / 15 min by default; click the clock to change one session): start, pause, skip, reset; never starts on its own
 - **Bubblegum bunny**: its bubble grows as you focus and pops when time is up
 - **Keep a log (optional, off by default)**: connect any text or Markdown file, also one in Obsidian. It saves today's tasks and asks after each session whether to log it. When it's off, nothing is saved
@@ -22,8 +22,6 @@ The widget adds one section per day and changes nothing else in the file:
 ## Fri 25 Dec 2026: Thesis chapter 2
 
 ### Tasks
-
-#### Research
 - [x] Read the three key papers ✅ 10:42
 - [ ] Summarise findings
 

@@ -38,7 +38,7 @@ qt_add_qml_module(controls
     RESOURCE_PREFIX /qt/qml
     OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/Bunny/Controls
     QML_FILES
-        qml/controls/FocusRing.qml qml/controls/PixelButton.qml qml/controls/PixelCheck.qml
+        qml/controls/FocusRing.qml qml/controls/NewLine.qml qml/controls/PixelButton.qml qml/controls/PixelCheck.qml
         qml/controls/PixelField.qml qml/controls/PixelIcon.qml qml/controls/PixelScrollBar.qml
         qml/controls/PixelText.qml qml/controls/Section.qml qml/controls/Stepper.qml qml/controls/Style.qml qml/controls/TextButton.qml
     RESOURCES assets/fonts/VT323-Regular.ttf assets/fonts/Silkscreen-Regular.ttf
@@ -53,7 +53,7 @@ qt_add_qml_module(ui
     OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/Bunny
     DEPENDENCIES TARGET controls
     QML_FILES
-        qml/EditLine.qml qml/LogQuestion.qml qml/Main.qml qml/Notice.qml qml/PhaseGroup.qml qml/QuitQuestion.qml
+        qml/EditLine.qml qml/LogQuestion.qml qml/Main.qml qml/Notice.qml qml/QuitQuestion.qml
         qml/SettingsPanel.qml qml/SkipQuestion.qml qml/TaskList.qml qml/TaskRow.qml qml/TimerPanel.qml
     SOURCES
         src/art/BunnyArt.h src/art/BunnyArt.cpp

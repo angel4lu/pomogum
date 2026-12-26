@@ -8,11 +8,7 @@ Item {
     required property string text
     required property string doneAt
     required property var list          // the TaskList it is in
-    required property int phase
-    readonly property bool editing: list.isEditing("task", phase, index)
-    required property int siblings      // tasks in this phase
-    required property bool lastPhase
-    readonly property bool lastOfAll: lastPhase && index === siblings - 1
+    readonly property bool editing: list.edit?.kind === "task" && list.edit.t === index
 
     width: parent ? parent.width : 0
     height: editing ? editor.height : view.height
@@ -23,11 +19,11 @@ Item {
         const first = by < 0 ? up : down, other = by < 0 ? down : up;
         (first.enabled ? first : other).forceActiveFocus()
     }
-    function keepTyped() { if (edit.text.trim()) list.day.setTask(phase, index, edit.text) }
+    function keepTyped() { if (edit.text.trim()) list.day.setTask(index, edit.text) }
     function close(save: bool) {
         if (save)
             keepTyped()
-        list.finish("task", phase, index)
+        list.closeTask(index)
     }
 
     Item {
@@ -42,7 +38,7 @@ Item {
             text: "Done: " + row.text
             checked: row.doneAt !== ""
             onToggled: {
-                row.list.day.setDone(row.phase, row.index, checked)
+                row.list.day.setDone(row.index, checked)
                 checked = Qt.binding(() => row.doneAt !== "")
             }
         }
@@ -55,7 +51,7 @@ Item {
             text: row.text
             struck: row.doneAt !== ""
             Accessible.description: "Edit task"
-            onClicked: row.list.startEdit({kind: "task", p: row.phase, t: row.index})
+            onClicked: row.list.startEdit({kind: "task", t: row.index})
         }
         PixelText {
             id: time
@@ -89,24 +85,19 @@ Item {
                 id: up
                 pixelIcon: "up"
                 text: "Move up"
-                enabled: row.phase > 0 || row.index > 0
-                onClicked: row.list.moveTask(row, -1)
+                enabled: row.index > 0
+                onClicked: row.list.moveTask(row.index, -1)
             }
             PixelButton {
                 id: down
                 pixelIcon: "down"
                 text: "Move down"
-                enabled: !row.lastOfAll
-                onClicked: row.list.moveTask(row, 1)
+                enabled: row.index < row.list.day.taskCount - 1
+                onClicked: row.list.moveTask(row.index, 1)
             }
             PixelButton {
                 text: "Delete"
-                onClicked: {
-                    const list = row.list
-                    list.edit = null
-                    list.day.removeTask(row.phase, row.index)
-                    list.focusDay()
-                }
+                onClicked: row.list.removeTask(row.index)
             }
         }
     }

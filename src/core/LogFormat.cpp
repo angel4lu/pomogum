@@ -13,6 +13,20 @@ QByteArray endMark(QDate d) { return "<!-- /bunny " + d.toString(Qt::ISODate).to
 
 const QString Dot = QStringLiteral(" · ");
 
+QString sessionLine(const SessionData &s)
+{
+    QStringList parts{s.start + "-" + s.end, s.type, clean(s.name)};
+    if (const QString note = clean(s.note); !note.isEmpty())
+        parts << note;
+    return "- " + parts.join(Dot);
+}
+
+QByteArray lineEndOf(const QByteArray &file)
+{
+    const qsizetype firstBreak = file.indexOf('\n');
+    return firstBreak > 0 && file[firstBreak - 1] == '\r' ? "\r\n" : "\n";
+}
+
 }
 
 QString clean(QString text)
@@ -62,21 +76,12 @@ QByteArray write(const DayData &day, const QByteArray &lineEnd)
     const QString name = clean(day.name);
     out << "## " + QLocale::c().toString(day.date, "ddd d MMM yyyy") + ": " + (name.isEmpty() ? DefaultDayName : name)
         << "" << "### Tasks";
-    for (const PhaseData &phase : day.phases) {
-        if (phase.name == NoPhase && phase.tasks.isEmpty())
-            continue;
-        out << "" << "#### " + clean(phase.name);
-        for (const TaskData &task : phase.tasks)
-            out << (task.doneAt.isEmpty() ? "- [ ] " + clean(task.text) : "- [x] " + clean(task.text) + " ✅ " + task.doneAt);
-    }
+    for (const TaskData &task : day.tasks)
+        out << (task.doneAt.isEmpty() ? "- [ ] " + clean(task.text) : "- [x] " + clean(task.text) + " ✅ " + task.doneAt);
     if (!day.sessions.isEmpty()) {
         out << "" << "### Sessions";
-        for (const SessionData &s : day.sessions) {
-            QStringList parts{s.start + "-" + s.end, s.type, clean(s.name)};
-            if (const QString note = clean(s.note); !note.isEmpty())
-                parts << note;
-            out << "- " + parts.join(Dot);
-        }
+        for (const SessionData &s : day.sessions)
+            out << sessionLine(s);
     }
     QByteArray text = startMark(day.date) + '\n' + out.join('\n').toUtf8() + '\n' + endMark(day.date);
     return lineEnd == "\n" ? text : text.replace("\n", lineEnd);
@@ -95,10 +100,10 @@ std::optional<DayData> read(const QByteArray &section, QDate date)
     if (lines.size() < 4 || lines.takeFirst().toUtf8() != startMark(date) || lines.takeLast().toUtf8() != endMark(date))
         return std::nullopt;
 
-    static const QRegularExpression title("^## [^:]+: (.+)$"), phase("^#### (.+)$"), open("^- \\[ \\] (.+)$"),
+    static const QRegularExpression title("^## [^:]+: (.+)$"), open("^- \\[ \\] (.+)$"),
         done("^- \\[x\\] (.+) ✅ (\\d\\d:\\d\\d)$"),
         session("^- (\\d\\d:\\d\\d)-(\\d\\d:\\d\\d) · (Focus|Short break|Long break) · (.+?)(?: · (.+))?$");
-    DayData day{.date = date, .phases = {}};
+    DayData day{.date = date};
     QRegularExpressionMatch m = title.match(lines.takeFirst());
     if (!m.hasMatch() || lines.isEmpty() || lines.takeFirst() != "### Tasks")
         return std::nullopt;
@@ -107,37 +112,23 @@ std::optional<DayData> read(const QByteArray &section, QDate date)
     for (const QString &line : std::as_const(lines)) {
         if (!sessions && line == "### Sessions")
             sessions = true;
-        else if (!sessions && (m = phase.match(line)).hasMatch())
-            day.phases << PhaseData{m.captured(1), {}};
-        else if (!sessions && !day.phases.isEmpty() && (m = done.match(line)).hasMatch())
-            day.phases.last().tasks << TaskData{m.captured(1), m.captured(2)};
-        else if (!sessions && !day.phases.isEmpty() && (m = open.match(line)).hasMatch())
-            day.phases.last().tasks << TaskData{m.captured(1), {}};
+        else if (!sessions && line.startsWith("#### "))
+            continue;  // the name of a phase, from an earlier version
+        else if (!sessions && (m = done.match(line)).hasMatch())
+            day.tasks << TaskData{m.captured(1), m.captured(2)};
+        else if (!sessions && (m = open.match(line)).hasMatch())
+            day.tasks << TaskData{m.captured(1), {}};
         else if (sessions && (m = session.match(line)).hasMatch())
             day.sessions << SessionData{m.captured(1), m.captured(2), m.captured(3), m.captured(4), m.captured(5)};
         else
             return std::nullopt;
     }
-    // "No phase" always exists and is always last; the same name twice becomes one phase
-    QList<PhaseData> phases;
-    PhaseData none{NoPhase, {}};
-    for (const PhaseData &p : std::as_const(day.phases)) {
-        const auto same = std::find_if(phases.begin(), phases.end(), [&](const PhaseData &q) { return q.name == p.name; });
-        if (p.name == NoPhase)
-            none.tasks << p.tasks;
-        else if (same != phases.end())
-            same->tasks << p.tasks;
-        else
-            phases << p;
-    }
-    day.phases = phases << none;
     return day;
 }
 
 std::optional<QByteArray> replaced(const QByteArray &file, const DayData &day)
 {
-    const qsizetype firstBreak = file.indexOf('\n');
-    const QByteArray lineEnd = firstBreak > 0 && file[firstBreak - 1] == '\r' ? "\r\n" : "\n";
+    const QByteArray lineEnd = lineEndOf(file);
     const Place place = find(file, day.date);
     if (place.kind == Place::Broken)
         return std::nullopt;
@@ -152,6 +143,24 @@ std::optional<QByteArray> replaced(const QByteArray &file, const DayData &day)
     if (!before.isEmpty() && !before.endsWith(lineEnd + lineEnd))
         before += lineEnd;
     return before + write(day, lineEnd) + lineEnd;
+}
+
+std::optional<QByteArray> withSessions(const QByteArray &file, QDate date, const QList<SessionData> &sessions)
+{
+    const Place place = find(file, date);
+    if (place.kind == Place::None)
+        return replaced(file, {.date = date, .sessions = sessions});
+    const auto day = place.kind == Place::Found ? read(file.sliced(place.start, place.length), date) : std::nullopt;
+    if (!day)
+        return std::nullopt;
+    const QByteArray lineEnd = lineEndOf(file);
+    QByteArray lines = !file.sliced(place.start, place.length).contains("\n### Sessions") ? lineEnd + "### Sessions" + lineEnd : QByteArray();
+    for (const SessionData &s : sessions)
+        lines += sessionLine(s).toUtf8() + lineEnd;
+    const QByteArray last = endMark(date);
+    // the end mark may be indented: go to the start of its line
+    const qsizetype at = file.lastIndexOf('\n', place.start + place.length - last.size()) + 1;
+    return file.first(at) + lines + file.sliced(at);
 }
 
 QList<SessionData> ordered(QList<SessionData> sessions, QTime dayStart)
@@ -169,26 +178,19 @@ DayData merged(const DayData &file, const DayData &widget)
     DayData out = file;
     if (widget.name != DefaultDayName)
         out.name = widget.name;
-    for (const PhaseData &p : widget.phases) {
-        auto into = std::find_if(out.phases.begin(), out.phases.end(), [&](const PhaseData &q) { return q.name == p.name; });
-        if (into == out.phases.end()) {
-            out.phases.insert(out.phases.size() - 1, p);
-            continue;
+    QList<int> used;
+    for (const TaskData &task : widget.tasks) {
+        int same = -1;
+        for (int i = 0; i < out.tasks.size() && same < 0; ++i)
+            if (!used.contains(i) && out.tasks[i].text == task.text)
+                same = i;
+        if (same < 0) {
+            same = int(out.tasks.size());
+            out.tasks << task;
+        } else if (out.tasks[same].doneAt.isEmpty()) {
+            out.tasks[same].doneAt = task.doneAt;
         }
-        QList<int> used;
-        for (const TaskData &task : p.tasks) {
-            int same = -1;
-            for (int i = 0; i < into->tasks.size() && same < 0; ++i)
-                if (!used.contains(i) && into->tasks[i].text == task.text)
-                    same = i;
-            if (same < 0) {
-                same = int(into->tasks.size());
-                into->tasks << task;
-            } else if (into->tasks[same].doneAt.isEmpty()) {
-                into->tasks[same].doneAt = task.doneAt;
-            }
-            used << same;
-        }
+        used << same;
     }
     for (const SessionData &s : widget.sessions)
         if (!out.sessions.contains(s))

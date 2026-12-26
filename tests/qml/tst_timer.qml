@@ -184,7 +184,7 @@ Item {
             press("Quit")
             const words = () => item("content").item.lines.join(" ")
             compare(words(), "This session will stop and won’t be logged.")
-            bench.today.day.addTask(0, "One")
+            bench.today.day.addTask("One")
             compare(words(), "This session will stop and won’t be logged. Your log is off, so today’s task will be lost.")
             bench.pass(60)
             compare(timer.left, 24 * 60)

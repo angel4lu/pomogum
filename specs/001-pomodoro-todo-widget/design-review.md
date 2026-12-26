@@ -49,3 +49,19 @@ Differences on purpose:
 Also checked in the invisible GNOME session: the question and the typed note come back after quitting with × and after `kill -9`, and one logged session appears once in the file, with the existing notes unchanged.
 
 Not checked yet: starting with the shortcut while the question is open (quickstart check 10). The shortcuts come with story 4; the timer itself already refuses to start.
+
+## Change: one simple list (2026-12-26, light)
+
+Compared with [the final list](../../docs/design/23-final-list.html), which replaces the list of version 10.
+
+| View | Result |
+|---|---|
+| The list with the count, all done, empty day | Same |
+| Editing a task | Same |
+| Typing a new task | Same |
+
+Also checked in the invisible GNOME session, with a copy of a real file from before the change: today's tasks and sessions are kept and only the `#### No phase` line goes away; an earlier day with phases stays byte for byte the same.
+
+Differences on purpose:
+- The dots of the empty tick box are whole bunny pixels (the page uses the browser's dots).
+- Words still in the new-task line when the list closes become a task.

@@ -139,13 +139,7 @@ bool LogFile::flush()
             now = *next;
         }
         for (auto it = m_late.cbegin(); it != m_late.cend(); ++it) {
-            DayData day{.date = it.key()};
-            const LogFormat::Place place = LogFormat::find(now, it.key());
-            if (place.kind == LogFormat::Place::Found)
-                if (const auto old = LogFormat::read(now.sliced(place.start, place.length), it.key()))
-                    day = *old;
-            day.sessions << it.value();
-            const auto next = LogFormat::replaced(now, day);  // refuses a section it can't understand
+            const auto next = LogFormat::withSessions(now, it.key(), it.value());  // refuses a section it can't understand
             if (!next) {
                 setState(Unreadable);
                 return false;

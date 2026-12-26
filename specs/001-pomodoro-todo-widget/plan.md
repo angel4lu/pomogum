@@ -6,7 +6,7 @@
 
 ## Summary
 
-A see-through, always-on-top desktop window in the shape of a pixel bunny, with a focus/break timer, today's tasks in phases, and an optional log in a text file the user picks. It is one Qt 6 program: a small C++ core without any UI (timer, day, log file), a few classes that talk to the desktop, and a QML interface that follows the approved design. On Wayland desktops it runs through XWayland, because that is what lets it stay on top and remember its place. This was proven on the user's desktop with `prototype/window_test.py`.
+A see-through, always-on-top desktop window in the shape of a pixel bunny, with a focus/break timer, today's tasks, and an optional log in a text file the user picks. It is one Qt 6 program: a small C++ core without any UI (timer, day, log file), a few classes that talk to the desktop, and a QML interface that follows the approved design. On Wayland desktops it runs through XWayland, because that is what lets it stay on top and remember its place. This was proven on the user's desktop with `prototype/window_test.py`.
 
 ## Technical Context
 
@@ -73,7 +73,7 @@ src/
 ├── main.cpp
 ├── core/                # no UI; fully tested
 │   ├── Clock.h          # the current time, replaceable in tests
-│   ├── Day.*            # phases and tasks, for QML lists
+│   ├── Day.*            # the tasks, for a QML list
 │   ├── DayData.h        # one day as plain data
 │   ├── DayClock.*       # which date is "today"
 │   ├── PomodoroTimer.*  # sessions, cycle, states
@@ -96,7 +96,7 @@ src/
 qml/
 ├── Main.qml             # the bunny and what is in its tummy
 ├── TimerPanel.qml
-├── TaskList.qml, PhaseGroup.qml, TaskRow.qml, EditLine.qml
+├── TaskList.qml, TaskRow.qml, EditLine.qml
 ├── LogQuestion.qml, SkipQuestion.qml, QuitQuestion.qml, Notice.qml
 ├── SettingsPanel.qml
 └── controls/            # PixelButton, PixelCheck, PixelField, Stepper, PixelScrollBar, Section, colours and sizes
