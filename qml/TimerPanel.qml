@@ -166,6 +166,7 @@ Item {
             text: ({skip: "Skip this session?", reset: "Reset this session?", quit: "Quit the app?", end: "Time’s up!",
                     log: "Log this session?", sure: "Skip without logging?"})[panel.ask] ?? panel.timer.name
             Accessible.role: panel.ask ? Accessible.AlertMessage : Accessible.StaticText
+            Accessible.name: text
         }
 
         PixelText {

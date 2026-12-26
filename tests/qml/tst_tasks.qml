@@ -137,6 +137,17 @@ Item {
             }
             verify(item("count").all)
         }
+        function test_tickingWithAScreenReader() {
+            fillDay()
+            go("Done: Read")
+            const box = root.Window.activeFocusItem
+            box.Accessible.toggleAction()
+            compare(item("count").text, "1/3")
+            compare(box.checked, true)
+            box.Accessible.pressAction()
+            compare(item("count").text, "0/3")
+            compare(box.checked, false)
+        }
         function test_editingATask() {
             fillDay()
             press("Read")

@@ -33,7 +33,7 @@ T.Button {
         y: button.down ? Style.px(2) : 0
         FocusRing {
             shown: button.activeFocus && Style.showFocus
-            ring: button.danger ? "#ffffff" : Style.ring
+            ring: button.danger ? "#ffffff" : button.go ? Style.ringOnPink : Style.ring
             anchors.margins: button.danger ? Style.px(5) : 0
         }
     }

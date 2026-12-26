@@ -13,6 +13,7 @@ QtObject {
     readonly property color tint: dark ? "#d9b3c0" : "#fadde6"
     readonly property color ink: dark ? "#3a3450" : "#40395c"
     readonly property color ring: dark ? "#a81e52" : "#d6336c"
+    readonly property color ringOnPink: "#a81e52"
     readonly property color red: dark ? "#b02a48" : "#c92a4b"
     readonly property color mute: mix(ink, fur, dark ? .86 : .74)
     readonly property color pink: "#ff9dbb"

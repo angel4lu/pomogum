@@ -94,6 +94,8 @@ foreach(size 128x128 256x256 512x512)
     install(FILES assets/icons/${size}/io.github.pomogum.Pomogum.png
             DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/${size}/apps)
 endforeach()
+# An older icon-theme.cache would hide the new icon: a newer folder makes the desktop ignore it.
+install(CODE "file(TOUCH \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_DATADIR}/icons/hicolor\")")
 
 enable_testing()
 add_subdirectory(tests)

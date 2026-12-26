@@ -37,8 +37,8 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: "Done: " + row.text
             checked: row.doneAt !== ""
-            onToggled: {
-                row.list.day.setDone(row.index, checked)
+            onClicked: {
+                row.list.day.setDone(row.index, row.doneAt === "")
                 checked = Qt.binding(() => row.doneAt !== "")
             }
         }

@@ -103,3 +103,47 @@ Different from the picture on page 31, on purpose: the line with "Sounds" and "T
 Checked by recording the app in a private sound server: start, one tick per second of the clock, the pop when the time is up, start, and the end of the break. A running session with the tick on used about 0.1% of one processor core, measured for 25 seconds.
 
 After the user tried it: the logo replaced the bunny face in the panel, and the choices in "Look and sound" now stand in shared columns that fill the width. In a normal session the tick was recorded at one per second.
+
+### Settings in one layout (2026-12-26, asked by the user)
+
+The user found "Look and sound" disordered. Every line now has its name on the left and its control on the right, all ending at the same edge: the theme is one joined choice, Sounds and Tick have their own lines, and the day's start moved from its own part to "Default times". The settings still fit at 113% on the user's screen, with the log on.
+
+The panel icon is the logo with its ears closer to the gum, so it is about 20% larger in the same square.
+
+## Finish (2026-12-26)
+
+### Contrast (WCAG 2.1 AA: 4.5 for text, 3 for controls)
+
+| | Light | Dark |
+|---|---|---|
+| Text | 10.7 | 6.7 |
+| Quiet text | 5.0 | 5.0 |
+| Text on pink | 5.5 | 5.5 |
+| Text on the red Quit | 5.4 | 6.4 |
+| Text on a hovered button | 8.5 | 6.3 |
+| Borders | 10.7 | 6.7 |
+| Keyboard focus | 4.6 | 4.0 |
+| Keyboard focus on pink | 3.6 (was 2.4) | 3.6 |
+
+Pink on the dark grey differs only in colour (1.1), so ticked boxes got a small tick, and the chosen theme has softly bold words.
+
+### Screen readers
+
+Read from the running app through the desktop's accessibility service: every visible control in the main view, list, settings, log question and quit question has a name and the right role. Fixed: a screen reader could tick a task without it being saved, because only the look of the box changed.
+
+### Installing
+
+Installed for the current user; the app starts from the app menu. Fixed: an old icon cache in `~/.local/share/icons` hid the logo, so the menu showed a general icon. Removing it with `build/install_manifest.txt` leaves no files behind.
+
+### Quickstart, on the installed app in the invisible GNOME session
+
+| Checks | Result |
+|---|---|
+| 1 to 5, 7, 9, 10 | Pass, by using the real app |
+| 6, 8, 12 | Pass, by the automated tests |
+| 11, 13, 14 | Pass, by the window tests and pictures |
+| 15 | Pass, recorded without speakers; the user listened to them |
+| 16 | LONG |
+| 17 | Compared; the differences on purpose are listed above |
+
+Not checked: real sleep of the computer, a real film in fullscreen, two screens, and KDE.

@@ -27,6 +27,8 @@ Row {
             hoverEnabled: true
             z: activeFocus ? 1 : 0
             Accessible.name: choice.label ? choice.label + ": " + text : text
+            Accessible.onToggleAction: click()
+            Accessible.onPressAction: click()
             Keys.onReturnPressed: click()
             Keys.onEnterPressed: click()
             onClicked: {
@@ -39,7 +41,7 @@ Row {
                 color: option.checked ? Style.pink : option.hovered ? Style.tint : Style.fur
                 border.width: Style.cell
                 border.color: Style.ink
-                FocusRing { shown: option.activeFocus && Style.showFocus }
+                FocusRing { shown: option.activeFocus && Style.showFocus; ring: option.checked ? Style.ringOnPink : Style.ring }
             }
             contentItem: PixelText {
                 text: option.text

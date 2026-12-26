@@ -7,6 +7,7 @@ T.ScrollBar {
     implicitWidth: Style.px(8)
     minimumSize: .1
     focusPolicy: Qt.NoFocus
+    Accessible.name: "Scroll the tasks"
     background: Rectangle { color: Style.tint }
     contentItem: Rectangle { color: Style.ink; implicitWidth: Style.px(8) }
 }
