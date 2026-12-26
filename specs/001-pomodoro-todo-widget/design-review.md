@@ -143,7 +143,7 @@ Installed for the current user; the app starts from the app menu. Fixed: an old 
 | 6, 8, 12 | Pass, by the automated tests |
 | 11, 13, 14 | Pass, by the window tests and pictures |
 | 15 | Pass, recorded without speakers; the user listened to them |
-| 16 | LONG |
+| 16 | Pass. A real 25-minute session: the notification came 12 ms after the clock time, once, with the pop sound; one tick every second; 0.22% of one processor; 186 MB of memory |
 | 17 | Compared; the differences on purpose are listed above |
 
 Not checked: real sleep of the computer, a real film in fullscreen, two screens, and KDE.

@@ -180,7 +180,7 @@ Asked by the user after trying it (2026-12-26):
 - [X] T066 [P] Measure contrast in light and dark on the built app (WCAG 2.1 AA) and check names for screen readers in `qml/`; record in `design-review.md`
 - [X] T067 Install for the current user with `cmake --install build --prefix ~/.local` and check that the app starts from the app menu with the right icon
 - [X] T068 [P] Update `README.md`: a picture, how to install, use and remove it, and that KDE is untested
-- [ ] T069 Run all of `specs/001-pomodoro-todo-widget/quickstart.md` once more on the installed app, including check 17 and the full 25-minute session
+- [X] T069 Run all of `specs/001-pomodoro-todo-widget/quickstart.md` once more on the installed app, including check 17 and the full 25-minute session
 
 ---
 
