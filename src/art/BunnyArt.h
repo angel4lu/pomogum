@@ -26,6 +26,7 @@ struct View {
     bool lastSeconds = false;
     int shiver = 0;        // -1, 0 or 1
     double burst = 1;      // 0 to 1 while the gum flies out, 1 when it has settled
+    bool wholeGum = false;  // leave out flying gum that the edge of the picture would cut
     bool glasses = false;
     int stretch = 0;       // extra height of the tummy
 

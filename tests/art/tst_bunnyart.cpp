@@ -8,6 +8,20 @@ class TestBunnyArt : public QObject
 {
     Q_OBJECT
 private slots:
+    void flyingGumIsNeverCut()
+    {
+        for (int step = 0; step < 12; ++step) {
+            const BunnyArt::View view{.mood = BunnyArt::Mood::Popped, .burst = step / 12., .wholeGum = true};
+            const QImage picture = BunnyArt::draw(BunnyArt::Light, view);
+            // a cut piece would show its pink filling at the very edge, without an outline
+            const QRgb pink = qRgb(0xff, 0x9d, 0xbb);
+            for (int x = 0; x < picture.width(); ++x)
+                QVERIFY2(picture.pixel(x, 0) != pink, qPrintable(QString("step %1, x %2").arg(step).arg(x)));
+            for (int y = 0; y < picture.height(); ++y)
+                QVERIFY(picture.pixel(0, y) != pink && picture.pixel(picture.width() - 1, y) != pink);
+        }
+    }
+
     void matchesTheApprovedDesign_data()
     {
         QTest::addColumn<View>("view");

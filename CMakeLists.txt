@@ -21,7 +21,9 @@ qt_add_library(core STATIC
     src/core/DayData.h
     src/core/LogFile.h src/core/LogFile.cpp
     src/core/LogFormat.h src/core/LogFormat.cpp
+    src/core/PomodoroTimer.h src/core/PomodoroTimer.cpp
     src/core/Settings.h src/core/Settings.cpp
+    src/core/TimerStore.h src/core/TimerStore.cpp
     src/core/Today.h src/core/Today.cpp
 )
 target_include_directories(core PUBLIC src)
@@ -38,7 +40,7 @@ qt_add_qml_module(controls
     QML_FILES
         qml/controls/FocusRing.qml qml/controls/PixelButton.qml qml/controls/PixelCheck.qml
         qml/controls/PixelField.qml qml/controls/PixelIcon.qml qml/controls/PixelScrollBar.qml
-        qml/controls/PixelText.qml qml/controls/Section.qml qml/controls/Style.qml qml/controls/TextButton.qml
+        qml/controls/PixelText.qml qml/controls/Section.qml qml/controls/Stepper.qml qml/controls/Style.qml qml/controls/TextButton.qml
     RESOURCES assets/fonts/VT323-Regular.ttf assets/fonts/Silkscreen-Regular.ttf
 )
 target_link_libraries(controls PUBLIC Qt6::Quick)
@@ -52,7 +54,7 @@ qt_add_qml_module(ui
     DEPENDENCIES TARGET controls
     QML_FILES
         qml/EditLine.qml qml/Main.qml qml/Notice.qml qml/PhaseGroup.qml qml/QuitQuestion.qml
-        qml/SettingsPanel.qml qml/TaskList.qml qml/TaskRow.qml
+        qml/SettingsPanel.qml qml/TaskList.qml qml/TaskRow.qml qml/TimerPanel.qml
     SOURCES
         src/art/BunnyArt.h src/art/BunnyArt.cpp
         src/art/BunnyItem.h src/art/BunnyItem.cpp
@@ -63,7 +65,9 @@ target_link_libraries(ui PUBLIC Qt6::Quick controls controlsplugin)
 # everything that talks to the desktop
 qt_add_library(desktop STATIC
     src/desktop/BunnyWindow.h src/desktop/BunnyWindow.cpp
+    src/desktop/DesktopSettings.h src/desktop/DesktopSettings.cpp
     src/desktop/FilePicker.h src/desktop/FilePicker.cpp
+    src/desktop/Notifier.h src/desktop/Notifier.cpp
     src/desktop/ScreenScale.h src/desktop/ScreenScale.cpp
 )
 target_link_libraries(desktop PUBLIC core ui Qt6::DBus)

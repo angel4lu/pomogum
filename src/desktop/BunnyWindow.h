@@ -5,6 +5,8 @@
 #include <QQuickView>
 #include <QTimer>
 
+class DesktopSettings;
+class PomodoroTimer;
 class Settings;
 class Today;
 
@@ -14,9 +16,10 @@ class BunnyWindow : public QQuickView
     Q_OBJECT
     Q_PROPERTY(int cell READ cell NOTIFY cellChanged)                  // screen pixels per bunny pixel
     Q_PROPERTY(int freeCells READ freeCells NOTIFY cellChanged)        // free screen height, in bunny pixels
+    Q_PROPERTY(bool reducedMotion READ reducedMotion NOTIFY desktopChanged)
     Q_PROPERTY(bool byKeyboard READ byKeyboard NOTIFY byKeyboardChanged)  // whether to show the focus
 public:
-    BunnyWindow(Settings *settings, Today *today);
+    BunnyWindow(Settings *settings, Today *today, PomodoroTimer *timer, DesktopSettings *desktop);
 
     // Before the application starts: through XWayland, and without Qt's own scaling.
     static bool prepare();
@@ -25,6 +28,7 @@ public:
 
     int cell() const { return m_cell; }
     int freeCells() const;
+    bool reducedMotion() const;
     bool byKeyboard() const { return m_byKeyboard; }
 
     Q_INVOKABLE void makeRoom(int stretch);  // room for a tummy this much longer
@@ -34,6 +38,7 @@ public:
 
 signals:
     void cellChanged();
+    void desktopChanged();
     void byKeyboardChanged();
     void fileChosen(const QString &file);
     void quitAsked();  // closed by the desktop, for example with Alt+F4
@@ -51,6 +56,7 @@ private:
 
     Settings *m_settings;
     Today *m_today;
+    DesktopSettings *m_desktop;
     FilePicker m_picker;
     int m_cell = 4;
     int m_stretch = 0;

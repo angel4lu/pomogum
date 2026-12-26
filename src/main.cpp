@@ -1,9 +1,14 @@
 #include "core/Settings.h"
+#include "core/TimerStore.h"
 #include "core/Today.h"
 #include "desktop/BunnyWindow.h"
+#include "desktop/DesktopSettings.h"
+#include "desktop/Notifier.h"
 
+#include <QCommandLineParser>
 #include <QDBusConnection>
 #include <QDBusMessage>
+#include <QDir>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlExtensionPlugin>
@@ -40,21 +45,47 @@ int main(int argc, char *argv[])
     app.setWindowIcon(QIcon::fromTheme(Name));
     app.setQuitOnLastWindowClosed(false);
 
+    const QCommandLineOption profile("test-profile", "Keep settings and timer in this folder, beside the normal ones.", "folder");
+    const QCommandLineOption quick("minutes-as-seconds", "Every minute lasts one second. Needs --test-profile.");
+    QCommandLineParser options;
+    options.addHelpOption();
+    options.addOptions({profile, quick});
+    options.process(app);
+    const bool testing = options.isSet(profile);
+    if (options.isSet(quick) && !testing) {
+        std::fputs("--minutes-as-seconds needs --test-profile, so your real settings stay as they are.\n", stderr);
+        return 1;
+    }
+    const QDir folder(options.value(profile));
+
     OnlyOne only;
+    const QString busName = testing ? Name + ".Test" : Name;
     QDBusConnection bus = QDBusConnection::sessionBus();
     bus.registerObject("/", &only, QDBusConnection::ExportScriptableSlots);
-    if (bus.isConnected() && !bus.registerService(Name)) {
-        bus.call(QDBusMessage::createMethodCall(Name, "/", Name, "Show"), QDBus::Block, 2000);
+    if (bus.isConnected() && !bus.registerService(busName)) {
+        bus.call(QDBusMessage::createMethodCall(busName, "/", Name, "Show"), QDBus::Block, 2000);
         return 0;
     }
 
-    Settings settings;
+    Settings settings(testing ? folder.absoluteFilePath("settings.ini") : Settings::defaultFile());
     Today today(&settings);
-    BunnyWindow window(&settings, &today);
+    PomodoroTimer timer(&settings, systemTime, options.isSet(quick) ? 1000 : 60'000);
+    TimerStore store(&timer, testing ? folder.absoluteFilePath("timer.json") : TimerStore::defaultFile());
+    DesktopSettings desktop;
+    Notifier notifier(Name);
+    BunnyWindow window(&settings, &today, &timer, &desktop);
     if (window.status() != QQuickView::Ready)
         return 1;
+
     QObject::connect(&only, &OnlyOne::asked, &window, &BunnyWindow::showBunny);
-    QObject::connect(&app, &QCoreApplication::aboutToQuit, &today, [&] { today.saveNow(); });
+    QObject::connect(&notifier, &Notifier::clicked, &window, &BunnyWindow::showBunny);
+    QObject::connect(&timer, &PomodoroTimer::ended, &notifier, [&](const QString &type, const QString &name) {
+        notifier.sessionEnded(type, name, timer.type());
+    });
+    QObject::connect(&app, &QCoreApplication::aboutToQuit, &today, [&] {
+        today.saveNow();
+        store.save();
+    });
     window.showBunny();
     return app.exec();
 }

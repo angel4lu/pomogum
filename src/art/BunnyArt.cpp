@@ -242,7 +242,7 @@ void bubble(Canvas &g, int x, int y, int radius, const Look &c, int thin, bool s
 }
 
 // A torn ring flies out while the gum bits shrink.
-void burst(Canvas &g, int x, int y, int radius, double p, const Look &c)
+void burst(Canvas &g, int x, int y, int radius, double p, const Look &c, bool whole)
 {
     constexpr int limit = 55, n = 16;
     const double reach = radius * (.85 + .75 * (1 - std::pow(1 - p, 3)));
@@ -250,7 +250,8 @@ void burst(Canvas &g, int x, int y, int radius, double p, const Look &c)
         const double a = (q + .5) * 2 * std::numbers::pi / n, d = reach * (.82 + .09 * (q * 7 % 5));
         const int i = rounded(x + std::cos(a) * d), j = rounded(y + std::sin(a) * d);
         const double s = (q % 2 ? .3 : .19) * radius * (1 - p * .75);
-        if (j > limit)
+        const int edge = int(std::ceil(std::max(1.6, s))) + 1;
+        if (j > limit || (whole && (j - edge < -Top || i - edge < -Left || i + edge >= Wide - Left)))
             continue;
         if (s > 1.1)
             stack(g, {{.shape = egg(i, j, std::max(1.6, s), std::max(1.6, s)), .fill = Pink}}, c);
@@ -368,7 +369,7 @@ QImage draw(const Look &c, const View &v)
         const int y = std::min(rounded(mix(37, floor - full, v.share)), floor - radius);
         bubble(g, 50 + v.shiver, y, radius, c, v.lastSeconds ? 3 : wide ? 2 : v.share >= .55 ? 1 : 0, !v.lastSeconds);
     } else if (flying) {
-        burst(g, 50, 25, 28, v.burst, c);
+        burst(g, 50, 25, 28, v.burst, c, v.wholeGum);
     } else if (v.mood == Mood::Popped) {
         leftoverGum(g, c);
     }

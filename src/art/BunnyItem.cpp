@@ -6,6 +6,7 @@
 BunnyItem::BunnyItem(QQuickItem *parent) : QQuickItem(parent)
 {
     setFlag(ItemHasContents);
+    m_view.wholeGum = true;
     redraw();
 }
 
@@ -14,23 +15,6 @@ void BunnyItem::setCell(int cell)
     if (cell < 1 || cell == m_cell)
         return;
     m_cell = cell;
-    redraw();
-}
-
-void BunnyItem::setStretch(int stretch)
-{
-    stretch = std::max(0, stretch);
-    if (stretch == m_view.stretch)
-        return;
-    m_view.stretch = stretch;
-    redraw();
-}
-
-void BunnyItem::setGlasses(bool on)
-{
-    if (on == m_view.glasses)
-        return;
-    m_view.glasses = on;
     redraw();
 }
 
@@ -44,7 +28,12 @@ void BunnyItem::setDark(bool dark)
 
 void BunnyItem::redraw()
 {
-    m_picture = BunnyArt::draw(m_dark ? BunnyArt::Dark : BunnyArt::Light, m_view);
+    const QImage picture = BunnyArt::draw(m_dark ? BunnyArt::Dark : BunnyArt::Light, m_view);
+    if (picture == m_picture && implicitWidth() == picture.width() * m_cell) {
+        emit changed();
+        return;
+    }
+    m_picture = picture;
     setImplicitSize(m_picture.width() * m_cell, m_picture.height() * m_cell);
 
     // the outline: runs of drawn pixels, with equal rows joined into one rectangle

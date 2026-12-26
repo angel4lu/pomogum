@@ -73,6 +73,30 @@ Column {
         }
     }
 
+    component Minutes: Item {
+        id: row
+        required property string type
+        required property string label
+        width: parent.width
+        height: Style.px(36)
+        PixelText { anchors.verticalCenter: parent.verticalCenter; text: row.label }
+        Stepper {
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            label: row.label
+            value: panel.settings[row.type + "Minutes"]
+            least: panel.settings.least(row.type)
+            most: panel.settings.most(row.type)
+            onPicked: value => panel.settings.setMinutes(row.type, value)
+        }
+    }
+    Section {
+        title: "Default minutes"
+        Minutes { type: "focus"; label: "Focus" }
+        Minutes { type: "short"; label: "Short break" }
+        Minutes { type: "long"; label: "Long break" }
+    }
+
     Section {
         title: "Day"
         Item {

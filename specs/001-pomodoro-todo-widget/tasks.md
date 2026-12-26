@@ -88,23 +88,23 @@
 
 ### Tests
 
-- [ ] T036 [P] [US2] Write `tests/core/tst_timer.cpp`: every state and arrow in data-model.md ("States"); lengths `focus 5–60, short break 1–15, long break 5–60`; one-time length; long break after 4; pause, sleep and clock tests without real waiting
-- [ ] T037 [P] [US2] Write `tests/core/tst_timerstore.cpp`: coming back after a crash while running, paused and ended; quitting stops the session; a damaged file gives a fresh timer; no tasks in the file
+- [X] T036 [P] [US2] Write `tests/core/tst_timer.cpp`: every state and arrow in data-model.md ("States"); lengths `focus 5–60, short break 1–15, long break 5–60`; one-time length; long break after 4; pause, sleep and clock tests without real waiting
+- [X] T037 [P] [US2] Write `tests/core/tst_timerstore.cpp`: coming back after a crash while running, paused and ended; quitting stops the session; a damaged file gives a fresh timer; no tasks in the file
 
 ### Implementation
 
-- [ ] T038 [US2] Implement `src/core/PomodoroTimer.h` and `.cpp`, calculating from `endsAt`
-- [ ] T039 [US2] Implement `src/core/TimerStore.h` and `.cpp`, saved atomically in `~/.local/state/pomodoro-bunny/timer.json` at every change of state
-- [ ] T040 [US2] Create `qml/TimerPanel.qml`: clock that can be clicked to change this session's minutes, session name (empty goes back to the type), four squares with tooltip, Start / Pause / Resume, and Skip and Reset on the feet
-- [ ] T041 [US2] Add the confirmations for Pause and Skip in focus to `qml/TimerPanel.qml`: "Keep going" preselected, the timer keeps running, and the end of the session closes them
-- [ ] T042 [US2] Connect the drawing to the timer in `qml/Main.qml`: bubble by share, thinner from 55%, wide eyes from 80%, shiver and shut eyes in the last 10 seconds, one burst, gum, tea and nap; redraw only when a pixel changes
-- [ ] T043 [P] [US2] Implement `src/desktop/DesktopSettings.h` and `.cpp`: dark mode and reduced motion from the portal, with changes; use reduced motion in `qml/Main.qml` as in data-model.md
-- [ ] T044 [P] [US2] Implement `src/desktop/Notifier.h` and `.cpp`: the texts in contracts/desktop.md, one sound, `pw-play` if the desktop has no sound support, and a click that shows the bunny
-- [ ] T045 [US2] Add the section "Default minutes" to `qml/SettingsPanel.qml`, applying from the next session; create `qml/controls/Stepper.qml` (− value +) for it, also used by T060
-- [ ] T046 [US2] Add "This session will stop" to `qml/QuitQuestion.qml`
-- [ ] T047 [US2] Add `--test-profile` and `--minutes-as-seconds` to `src/main.cpp` (quickstart.md)
-- [ ] T048 [P] [US2] Write `tests/qml/tst_timer.qml`: confirmations, clock editing, names, and settings opened during a session
-- [ ] T049 [US2] Run quickstart checks 5–8, measure the processor use during a focus session (below 1%), compare with the design page, and add the results to `design-review.md`
+- [X] T038 [US2] Implement `src/core/PomodoroTimer.h` and `.cpp`, calculating from `endsAt`
+- [X] T039 [US2] Implement `src/core/TimerStore.h` and `.cpp`, saved atomically in `~/.local/state/pomodoro-bunny/timer.json` at every change of state
+- [X] T040 [US2] Create `qml/TimerPanel.qml`: clock that can be clicked to change this session's minutes, session name (empty goes back to the type), four squares with tooltip, Start / Pause / Resume, and Skip and Reset on the feet
+- [X] T041 [US2] Add the confirmations for Pause and Skip in focus to `qml/TimerPanel.qml`: "Keep going" preselected, the timer keeps running, and the end of the session closes them
+- [X] T042 [US2] Connect the drawing to the timer in `qml/Main.qml`: bubble by share, thinner from 55%, wide eyes from 80%, shiver and shut eyes in the last 10 seconds, one burst, gum, tea and nap; redraw only when a pixel changes
+- [X] T043 [P] [US2] Implement `src/desktop/DesktopSettings.h` and `.cpp`: dark mode and reduced motion from the portal, with changes; use reduced motion in `qml/Main.qml` as in data-model.md
+- [X] T044 [P] [US2] Implement `src/desktop/Notifier.h` and `.cpp`: the texts in contracts/desktop.md, one sound, `pw-play` if the desktop has no sound support, and a click that shows the bunny
+- [X] T045 [US2] Add the section "Default minutes" to `qml/SettingsPanel.qml`, applying from the next session; create `qml/controls/Stepper.qml` (− value +) for it, also used by T060
+- [X] T046 [US2] Add "This session will stop" to `qml/QuitQuestion.qml`
+- [X] T047 [US2] Add `--test-profile` and `--minutes-as-seconds` to `src/main.cpp` (quickstart.md)
+- [X] T048 [P] [US2] Write `tests/qml/tst_timer.qml`: confirmations, clock editing, names, and settings opened during a session
+- [X] T049 [US2] Run quickstart checks 5–8, measure the processor use during a focus session (below 1%), compare with the design page, and add the results to `design-review.md`
 
 **Checkpoint**: tasks and timer both work, each without the other.
 

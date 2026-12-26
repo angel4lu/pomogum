@@ -19,3 +19,21 @@ Differences on purpose:
 - After adding tasks, Escape puts the focus back on + (the page lost it).
 - If the log file disappears while the quit question is open, pressing Quit first shows the new warning; pressing it again quits.
 - Changed after the user tried it: without phases the tasks are a simple list with "Add a task"; "No phase" only appears next to phases, when it has tasks.
+
+## Story 2: timer (2026-12-25, light)
+
+| View | Result |
+|---|---|
+| Ready, running, paused | Same |
+| Bubble at 50% and 86%, last 10 seconds, gum left on the face | Same |
+| Short break | Same |
+| Pause question, quit during a session | Same |
+| Settings with Default minutes | Same. Look comes with story 4 |
+
+Measured in the invisible GNOME session: 0.2% of one processor core during focus (limit: 1%), about 5% in the last 10 seconds, while the bubble shivers. After `kill -9`, the remaining time is exact. Reduced motion follows GNOME's setting.
+
+Not checked yet: real sleep of the computer (only simulated), and hearing the sound.
+
+Differences on purpose:
+- Gum that would be cut by the edge of the window is left out while it flies.
+- The explanation of the four squares is a pixel box instead of the browser's tooltip.

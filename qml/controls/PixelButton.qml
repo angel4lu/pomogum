@@ -8,6 +8,7 @@ T.Button {
     property bool danger: false
     property bool bare: false          // no border or background
     property string pixelIcon: ""
+    property bool underlined: danger && hovered
     property int dot: Math.max(1, Math.round(Style.cell * .75))
     property color background0: go ? Style.pink : danger ? Style.red : Style.fur
     property color backgroundHover: go ? Style.pinkHover : danger ? Style.red : Style.tint
@@ -44,7 +45,7 @@ T.Button {
             anchors.verticalCenterOffset: button.down ? Style.px(2) : 0
             text: button.text
             color: button.ink
-            font.underline: button.danger && button.hovered
+            font.underline: button.underlined
         }
         PixelIcon {
             visible: button.pixelIcon

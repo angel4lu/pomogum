@@ -13,6 +13,9 @@ class Settings : public QObject
     Q_PROPERTY(bool logOn READ logOn WRITE setLogOn NOTIFY changed)
     Q_PROPERTY(QString logFile READ logFile WRITE setLogFile NOTIFY changed)
     Q_PROPERTY(QString dayStart READ dayStartText WRITE setDayStartText NOTIFY changed)
+    Q_PROPERTY(int focusMinutes READ focusMinutes NOTIFY changed)
+    Q_PROPERTY(int shortMinutes READ shortMinutes NOTIFY changed)
+    Q_PROPERTY(int longMinutes READ longMinutes NOTIFY changed)
     Q_PROPERTY(QString look READ look WRITE setLook NOTIFY changed)
     Q_PROPERTY(int size READ size WRITE setSize NOTIFY changed)
     Q_PROPERTY(bool listOpen READ listOpen WRITE setListOpen NOTIFY changed)
@@ -30,7 +33,12 @@ public:
     void setDayStartText(const QString &text);  // anything that is not a time is ignored
 
     int minutes(const QString &type) const;     // "focus", "short" or "long"
-    void setMinutes(const QString &type, int minutes);
+    Q_INVOKABLE void setMinutes(const QString &type, int minutes);
+    int focusMinutes() const { return minutes("focus"); }
+    int shortMinutes() const { return minutes("short"); }
+    int longMinutes() const { return minutes("long"); }
+    Q_INVOKABLE static int least(const QString &type);  // the limits
+    Q_INVOKABLE static int most(const QString &type);
 
     QString look() const;
     void setLook(const QString &look);

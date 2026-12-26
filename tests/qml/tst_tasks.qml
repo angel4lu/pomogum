@@ -25,7 +25,7 @@ Item {
         function chooseFile() { choices++ }
         function quitApp() { quits++ }
     }
-    Component { id: app; Main { desk: fakeDesk; today: bench.today; settings: bench.settings } }
+    Component { id: app; Main { desk: fakeDesk; today: bench.today; settings: bench.settings; timer: bench.timer } }
 
     TestCase {
         id: test
@@ -257,7 +257,7 @@ Item {
         function quitText(): string {
             fakeDesk.quitAsked()
             wait(1)
-            const words = item("content").item.tasksText
+            const words = item("content").item.lines.join(" ")
             keyClick(Qt.Key_Escape)
             wait(1)
             return words
@@ -284,12 +284,12 @@ Item {
             bench.today.chooseLog(bench.file)
             fakeDesk.quitAsked()
             wait(1)
-            compare(item("content").item.tasksText, "Your tasks are saved.")
+            compare(item("content").item.lines.join(" "), "Your tasks are saved.")
             bench.hide()
             day.addTask(0, "Two")
             press("Quit")
             compare(fakeDesk.quits, 0)       // first shows that something would be lost
-            compare(item("content").item.tasksText, "Your log file is missing, so today’s changes will be lost.")
+            compare(item("content").item.lines.join(" "), "Your log file is missing, so today’s changes will be lost.")
             keyClick(Qt.Key_Return)
             compare(fakeDesk.quits, 1)
         }

@@ -50,6 +50,9 @@ void Settings::setDayStartText(const QString &text)
         write("dayStart", t.toString("HH:mm"));
 }
 
+int Settings::least(const QString &type) { return limits(type).least; }
+int Settings::most(const QString &type) { return limits(type).most; }
+
 int Settings::minutes(const QString &type) const
 {
     const Limits l = limits(type);

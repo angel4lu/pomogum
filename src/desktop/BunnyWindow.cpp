@@ -1,7 +1,9 @@
 #include "BunnyWindow.h"
 
+#include "DesktopSettings.h"
 #include "ScreenScale.h"
 #include "art/BunnyItem.h"
+#include "core/PomodoroTimer.h"
 #include "core/Settings.h"
 #include "core/Today.h"
 
@@ -24,7 +26,8 @@ bool BunnyWindow::prepare()
     return true;
 }
 
-BunnyWindow::BunnyWindow(Settings *settings, Today *today) : m_settings(settings), m_today(today)
+BunnyWindow::BunnyWindow(Settings *settings, Today *today, PomodoroTimer *timer, DesktopSettings *desktop)
+    : m_settings(settings), m_today(today), m_desktop(desktop)
 {
     setTitle("Pomodoro Bunny");
     setFlags(Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint | Qt::Tool);
@@ -37,11 +40,13 @@ BunnyWindow::BunnyWindow(Settings *settings, Today *today) : m_settings(settings
     connect(&m_moved, &QTimer::timeout, this, [this] { m_settings->setPosition(m_home); });
     connect(&m_picker, &FilePicker::chosen, this, &BunnyWindow::fileChosen);
     connect(settings, &Settings::changed, this, &BunnyWindow::applySize);
+    connect(desktop, &DesktopSettings::changed, this, &BunnyWindow::desktopChanged);
     connect(this, &QWindow::screenChanged, this, &BunnyWindow::followScreen);
 
     followScreen();
     setInitialProperties({{"desk", QVariant::fromValue<QObject *>(this)},
                           {"today", QVariant::fromValue<QObject *>(today)},
+                          {"timer", QVariant::fromValue<QObject *>(timer)},
                           {"settings", QVariant::fromValue<QObject *>(settings)}});
     loadFromModule("Bunny", "Main");
     setResizeMode(QQuickView::SizeRootObjectToView);
@@ -65,6 +70,8 @@ QRect BunnyWindow::freeArea() const
             return s->availableGeometry();
     return screen()->availableGeometry();
 }
+
+bool BunnyWindow::reducedMotion() const { return m_desktop->reducedMotion(); }
 
 int BunnyWindow::freeCells() const { return freeArea().height() / m_cell; }
 

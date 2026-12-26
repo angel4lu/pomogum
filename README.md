@@ -2,7 +2,7 @@
 
 A small always-on-top desktop widget that combines a **daily to-do list organised in phases** with a **focus/break timer**, held by a retro pixel bunny that blows bubblegum while you focus. It can also keep a log in any text file you choose.
 
-> **Status:** part 1 of 4 works: today's tasks and the log file. The timer comes next.
+> **Status:** parts 1 and 2 of 4 work: today's tasks, the log file for tasks, and the timer. Logging sessions comes next.
 
 ## Features (planned)
 
@@ -41,7 +41,7 @@ cmake -B build -G Ninja && cmake --build build
 ./build/pomodoro-bunny
 ```
 
-The packages to install first are in the [quickstart](specs/001-pomodoro-todo-widget/quickstart.md). To add it to your apps menu: `cmake --install build --prefix ~/.local`
+The packages to install first are in the [quickstart](specs/001-pomodoro-todo-widget/quickstart.md). To see a whole session in 25 seconds: `./build/pomodoro-bunny --test-profile /tmp/bunny --minutes-as-seconds`. To add the app to your apps menu: `cmake --install build --prefix ~/.local`
 
 ## Target platforms
 
@@ -68,4 +68,4 @@ This project uses [Spec Kit](https://github.com/github/spec-kit):
 4. Design: final look ✅, small window test on the desktop ✅
 5. `/speckit-plan`: technology and architecture ✅
 6. `/speckit-tasks`: task list ✅
-7. `/speckit-implement`: build it, one story at a time (tasks and log ✅, timer, log question, presence)
+7. `/speckit-implement`: build it, one story at a time (tasks and log ✅, timer ✅, log question, presence)

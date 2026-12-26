@@ -8,12 +8,13 @@ Item {
     required property var desk
     required property var today
     required property var settings
+    required property var timer
 
     readonly property int u: Style.cell
     property string panel: settings.listOpen ? "list" : ""   // "", "list" or "settings"
-    property string ask: ""            // "" or "quit"
+    property string ask: ""            // "", "pause", "skip", "quit", or "end" while the gum flies
     property string before: ""         // where the settings go back to
-    readonly property string view: ask || panel
+    readonly property string view: ask === "quit" ? ask : panel
     readonly property int raised: view === "settings" ? 24 : 0   // the settings start higher, where the timer is
     readonly property int offsetX: 6
     readonly property int offsetY: 14
@@ -41,7 +42,7 @@ Item {
         gear.forceActiveFocus()
     }
     function askQuit() {
-        if (ask)
+        if (ask === "quit" || ask === "end")
             return
         content.item?.keepTyped?.()
         today.saveNow()
@@ -53,8 +54,10 @@ Item {
             quit.forceActiveFocus()
     }
     function reallyQuit() {
-        if (today.saveNow() || quitSeen)
+        if (today.saveNow() || quitSeen) {
+            timer.reset()
             return desk.quitApp()
+        }
         quitSeen = true      // the text now says that something can't be saved: let the user read it first
     }
     property bool quitSeen: false
@@ -131,6 +134,8 @@ Item {
     Keys.onEscapePressed: event => {
         if (ask === "quit")
             stay()
+        else if (ask === "pause" || ask === "skip")
+            answer(false)
         else if (panel === "settings")
             leaveSettings()
         else
@@ -149,15 +154,112 @@ Item {
         stretch: Math.round(main.stretch)
         dark: Style.dark
         glasses: main.view === "settings"
+
+        readonly property bool blowing: main.timer.type === "focus" && main.timer.state !== "ready"
+        readonly property int steps: main.desk.reducedMotion ? 10 : 100
+        mood: main.ask === "end" || main.timer.gum ? BunnyPicture.Popped
+            : main.timer.type === "short" ? BunnyPicture.Tea : main.timer.type === "long" ? BunnyPicture.Nap
+            : blowing ? BunnyPicture.Bubble : BunnyPicture.Plain
+        share: blowing ? Math.floor(main.timer.share * steps + 1e-9) / steps : 0
+        readonly property bool ending: blowing && main.timer.left <= 10
+        lastSeconds: ending
+        shiver: shivering.running ? shivering.side : 0
+        burst: 1
+
+        Timer {
+            id: shivering
+            property int side: 1
+            interval: 90
+            repeat: true
+            running: bunny.ending && main.timer.state === "running" && !main.desk.reducedMotion
+            onTriggered: side = -side
+        }
+        Timer {
+            id: flying
+            property int frame: 0
+            interval: 60
+            repeat: true
+            onTriggered: {
+                frame++
+                bunny.burst = Math.min(1, frame / 12)
+                if (frame <= 12)
+                    return
+                stop()
+                if (main.ask === "end")
+                    main.ask = ""
+            }
+        }
+    }
+    function pop() {
+        ask = "end"
+        flying.frame = 0
+        bunny.burst = 0
+        flying.start()
+    }
+    function question(what: string) {
+        ask = what
+        timerPanel.focusMain()
+    }
+    function answer(yes: bool) {
+        const what = ask
+        ask = ""
+        if (yes && what === "pause")
+            timer.pause()
+        else if (yes && what === "skip")
+            timer.skip()
+        timerPanel.focusMain()
+    }
+    Connections {
+        target: main.timer
+        function onEnded(type, name, late) {
+            main.ask = ""          // whatever was asked, the session is over
+            if (type === "focus" && !late && !main.desk.reducedMotion)
+                main.pop()
+        }
     }
 
-    PixelText {
+    // Skip and Reset are written on the feet
+    component Foot: PixelButton {
+        bare: true
+        width: 22 * main.u
+        height: Style.px(44)
+        y: (main.offsetY + 102 + Math.round(main.stretch)) * main.u - height / 2
+        visible: main.view !== "settings"
+        enabled: main.timer.state !== "ready" && !main.ask
+        underlined: hovered
+    }
+    Foot {
+        x: (main.offsetX + 36 - 11) * main.u
+        text: "Skip"
+        onClicked: {
+            if (main.timer.type === "focus" && main.timer.state === "running")
+                return main.question("skip")
+            main.timer.skip()
+            timerPanel.focusMain()
+        }
+    }
+    Foot {
+        x: (main.offsetX + 64 - 11) * main.u
+        text: "Reset"
+        onClicked: {
+            main.timer.reset()
+            timerPanel.focusMain()
+        }
+    }
+
+    TimerPanel {
+        id: timerPanel
         x: (main.offsetX + 26) * main.u
+        y: (main.offsetY + 56) * main.u
+        z: 1
         width: 48 * main.u
-        y: (main.offsetY + 80) * main.u - height / 2 + Style.px(2)
-        horizontalAlignment: Text.AlignHCenter
-        visible: main.ask === "quit"
-        text: "Quit the app?"
+        height: 38 * main.u
+        visible: main.view !== "settings"
+        timer: main.timer
+        ask: main.ask
+        onWantPause: main.question("pause")
+        onKeepGoing: main.answer(false)
+        onConfirmed: main.answer(true)
     }
     PixelText {
         x: (main.offsetX + 26) * main.u
@@ -189,6 +291,7 @@ Item {
         x: (main.offsetX + 76) * main.u
         y: (main.offsetY + 61) * main.u
         visible: main.view !== "settings"
+        enabled: main.ask !== "end"
         backgroundHover: Style.red
         background0: main.ask === "quit" ? Style.red : Style.fur
         ink: hovered || main.ask === "quit" ? "#ffffff" : Style.ink
@@ -204,7 +307,7 @@ Item {
         background0: main.view === "list" ? Style.tint : Style.fur
         pixelIcon: main.view === "settings" ? "back" : main.view === "list" ? "minus" : "plus"
         text: main.view === "settings" ? "Back" : main.view === "list" ? "Hide tasks" : "Show tasks"
-        enabled: !main.ask
+        enabled: main.ask !== "quit" && main.ask !== "end"
         onClicked: main.panel === "settings" ? main.leaveSettings() : main.open("list")
     }
 
@@ -299,6 +402,7 @@ Item {
         id: quitView
         QuitQuestion {
             today: main.today
+            timer: main.timer
             onStay: main.stay()
             onQuit: main.reallyQuit()
         }

@@ -13,6 +13,8 @@ bunny_test(tst_dayclock core/tst_dayclock.cpp core)
 bunny_test(tst_day core/tst_day.cpp core)
 bunny_test(tst_logformat core/tst_logformat.cpp core)
 bunny_test(tst_logfile core/tst_logfile.cpp core)
+bunny_test(tst_timer core/tst_timer.cpp core)
+bunny_test(tst_timerstore core/tst_timerstore.cpp core)
 
 # the interface, used with the keyboard only
 add_executable(tst_qml qml/main.cpp)

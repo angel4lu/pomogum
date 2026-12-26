@@ -5,6 +5,7 @@ import Bunny.Controls
 Column {
     id: question
     required property var today
+    required property var timer
     signal stay()
     signal quit()
 
@@ -12,7 +13,7 @@ Column {
     readonly property string tasksText: {
         const some = tasks === 1 ? "task" : tasks + " tasks"
         if (!tasks)
-            return "Nothing will be lost."
+            return ""
         switch (today.logState) {
         case "connected": return "Your tasks are saved."
         case "missing": return "Your log file is missing, so today’s changes will be lost."
@@ -20,19 +21,29 @@ Column {
         default: return `Your log is off, so today’s ${some} will be lost.`
         }
     }
+    readonly property string sessionText: timer.state === "ready" ? ""
+        : timer.type === "focus" ? "This session will stop and won’t be logged." : "This break will stop."
+    readonly property var lines: {
+        const some = [sessionText, tasksText].filter(Boolean)
+        return some.length ? some : ["Nothing will be lost."]
+    }
     function begin() { stayButton.forceActiveFocus() }
 
     Accessible.role: Accessible.Dialog
-    Accessible.name: "Quit the app? " + tasksText
+    Accessible.name: "Quit the app? " + lines.join(" ")
 
-    PixelText {
-        width: parent.width
-        bottomPadding: Style.px(10)
-        horizontalAlignment: Text.AlignHCenter
-        wrapMode: Text.Wrap
-        lineHeight: 1.1
-        color: Style.mute
-        text: question.tasksText
+    Repeater {
+        model: question.lines
+        PixelText {
+            required property string modelData
+            width: question.width
+            bottomPadding: Style.px(10)
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            lineHeight: 1.1
+            color: Style.mute
+            text: modelData
+        }
     }
     Row {
         anchors.horizontalCenter: parent.horizontalCenter
