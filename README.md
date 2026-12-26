@@ -1,0 +1,60 @@
+# Pomodoro Desktop Widget
+
+A small always-on-top desktop widget that combines a **daily to-do list organised in phases** with a **focus/break timer**, held by a retro pixel bunny that blows bubblegum while you focus. It can also keep a log in any text file you choose.
+
+> **Status:** the design and the technical plan are ready; building comes next. Nothing to install yet.
+
+## Features (planned)
+
+- **Today's tasks**, grouped into phases, with completion times
+- **Focus/break timer** (25 / 5 / 15 min by default; click the clock to change one session): start, pause, skip, reset; never starts on its own
+- **Bubblegum bunny**: its bubble grows as you focus and pops when time is up
+- **Keep a log (optional, off by default)**: connect any text or Markdown file, also one in Obsidian. It saves today's tasks and asks after each session whether to log it. When it's off, nothing is saved
+- **Day starts at 04:00** (configurable), so late nights stay on the same day
+- **Always on top** and see-through around the bunny, four sizes, light/dark, panel/tray timer, global shortcuts
+
+## What the log looks like
+
+The widget adds one section per day and changes nothing else in the file:
+
+```markdown
+<!-- bunny 2026-12-25 -->
+## Fri 25 Dec 2026: Thesis chapter 2
+
+### Tasks
+
+#### Research
+- [x] Read the three key papers ✅ 10:42
+- [ ] Summarise findings
+
+### Sessions
+- 09:00-09:25 · Focus · Key papers · finished paper 1
+<!-- /bunny 2026-12-25 -->
+```
+
+You can write anything you like outside those two marks. Don't edit between them. The exact format is in the [log file contract](specs/001-pomodoro-todo-widget/contracts/log-file.md).
+
+## Target platforms
+
+Linux desktops first (GNOME and KDE Plasma, on Wayland). Windows and macOS are possible later. Built with Qt 6, QML and C++.
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [Feature spec](specs/001-pomodoro-todo-widget/spec.md) | User stories, requirements, success criteria |
+| [Spec checklist](specs/001-pomodoro-todo-widget/checklists/requirements.md) | Spec quality validation |
+| [Implementation plan](specs/001-pomodoro-todo-widget/plan.md) | Technology, structure and build order |
+| [Approved look](docs/design/20-final-look-quit-button.html) | The interactive design. To try it with a real test file: `python3 docs/design/try-it.py` |
+| [Project principles](.specify/memory/constitution.md) | Rules every plan and feature must follow |
+
+## Development workflow
+
+This project uses [Spec Kit](https://github.com/github/spec-kit):
+
+1. `/speckit-constitution`: project principles ✅
+2. `/speckit-specify`: feature spec ✅
+3. `/speckit-clarify`: resolve open points ✅
+4. Design: final look ✅, small window test on the desktop ✅
+5. `/speckit-plan`: technology and architecture ✅
+6. `/speckit-tasks` → `/speckit-implement`

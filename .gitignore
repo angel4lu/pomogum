@@ -1,0 +1,12 @@
+# build results
+/build/
+__pycache__/
+# prototype: downloaded Qt and remembered position
+/prototype/.venv/
+/prototype/position.json
+# local only
+/.cache/
+/.claude/settings.local.json
+# pictures by other people, used as inspiration: keep them out of anything that may be shared
+/docs/design inspo/
+/docs/similar solutions inspo/
