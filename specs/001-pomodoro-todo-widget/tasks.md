@@ -165,7 +165,8 @@ Asked by the user after trying it (2026-12-26):
 - [X] T078 [US4] Fix the settings being cut off after a change of size (`src/desktop/BunnyWindow.cpp`, `qml/Main.qml`), with the check `window_sizes`
 - [X] T079 [US4] Don't show the scroll bar while the tummy is still opening (`qml/Main.qml`)
 - [ ] T080 [US4] Tick sound "Pixel" (FR-049): one line "Tick sound" in `qml/SettingsPanel.qml`, played with Qt Multimedia from `src/desktop/`; the settings must still fit without a scroll bar
-- [ ] T081 [US4] Panel icon, logo and name: the user picks from `docs/design/28-more-icon-logo-name.html`; then update the spec and build them
+- [X] T081 [US4] Panel icon: only the bunny face, grey while paused, the time in the menu (`src/desktop/PanelTimer.cpp`), as the user chose
+- [ ] T082 [US4] Logo and name: the user picks from `docs/design/29-logo-ideas-names.html`; then update the spec, the icons in `assets/`, the app id and the texts
 
 **Checkpoint**: everything in the spec is built.
 

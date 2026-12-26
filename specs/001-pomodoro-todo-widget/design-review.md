@@ -82,7 +82,7 @@ On purpose different from version 10: Pause happens at once. "Reset this session
 | Settings at 75% and 125%, light and dark | In proportion, everything visible, no scroll bar |
 | Main view in dark | The approved dimmed bunny |
 
-The [panel icon and its menu](../../docs/design/26-panel-icon.png) were not on the design page: no session, running, last minute, paused. **Waiting for the user's approval.**
+The panel icon first showed the minutes; the user chose a plain bunny face instead (option B of `docs/design/27-sound-icon-logo-name.html`).
 
 Also checked in the invisible GNOME session: "System" follows the desktop at once; 150% isn't offered where the settings wouldn't fit, and is used when the screen's scale changes; place, size and open list after a restart; the panel menu; both shortcuts from another app, also after a restart; Ctrl+Alt+P with an open log question shows the question and starts nothing (quickstart check 10). The settings never scroll, tested with the log on, off, without a file and with a missing file. A running session used 0.16% of one processor core, measured for 25 seconds.
 

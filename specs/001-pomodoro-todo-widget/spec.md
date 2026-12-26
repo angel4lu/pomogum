@@ -112,7 +112,7 @@ When "Keep a log" is on and a focus or break session ends (or is skipped), the w
 
 ### User Story 4 - Keep the widget present but unobtrusive (Priority: P4)
 
-The widget floats above other windows. The bunny is see-through around its outline, with no box. The user can close the list (bunny, timer and controls only) or open it: the bunny's tummy stretches to hold the tasks. A gear opens the settings. The widget remembers where it was placed, follows the system light/dark appearance (or a manual override), and shows the remaining time in the system panel/tray.
+The widget floats above other windows. The bunny is see-through around its outline, with no box. The user can close the list (bunny, timer and controls only) or open it: the bunny's tummy stretches to hold the tasks. A gear opens the settings. The widget remembers where it was placed, follows the system light/dark appearance (or a manual override), and sits in the system panel/tray as a small bunny face, with the remaining time in its menu.
 
 **Why this priority**: These behaviours make the widget pleasant all day, but Stories 1–3 deliver value without them.
 
@@ -125,7 +125,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 3. **Given** the list is open, **When** the user closes it, **Then** only the bunny, the timer, the session name, the cycle squares and the controls are shown.
 4. **Given** the user moved the widget, changed its size and opened the list, **When** the widget is closed and opened again, **Then** it reopens in the same position and size with the list open.
 5. **Given** theme mode "follow system", **When** the system switches between light and dark, **Then** the widget follows.
-6. **Given** a session is running, **When** the user looks at the system panel/tray, **Then** the remaining time is shown, and clicking it shows or hides the widget, directly or through the first available entry of its menu.
+6. **Given** a session is running, **When** the user opens the menu of the bunny face in the system panel/tray, **Then** the remaining time is shown, and clicking the face shows or hides the widget, directly or through the first available entry of its menu.
 7. *Removed on 2026-12-26 (system-wide shortcuts).*
 8. **Given** the user opens the settings, in any log state and at any offered size, **When** they look at them, **Then** every setting is visible at once without a scroll bar.
 9. **Given** a session is running and the settings are open, **When** the user closes them (with the back arrow, the gear or Escape), **Then** the previous view returns and the session has kept running.
@@ -222,7 +222,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **FR-031**: The widget MUST be a single window in the shape of the bunny, see-through around it, that contains the timer, the to-do list and the settings. The list MUST open and close, and the bunny's tummy MUST stretch to hold it. Clicks outside the bunny's outline MUST reach whatever is behind.
 - **FR-032**: The widget MUST be movable by dragging, up until its head touches the top panel, and MUST remember its position, size and whether the list was open between restarts.
 - **FR-033**: The widget MUST offer light and dark appearances, following the system setting by default, with a manual override.
-- **FR-034**: The widget MUST show the remaining time in the system panel/tray. Clicking it MUST show or hide the widget or, where the desktop always opens a menu on a click (such as Ubuntu's GNOME), open a menu whose first available entry does so; a double click MUST then do it directly.
+- **FR-034**: The widget MUST show a small bunny face in the system panel/tray, grey while a session is paused, with the remaining time in its menu and tooltip. (Changed 2026-12-26: the user chose the face over a number, which was too small to read.) Clicking it MUST show or hide the widget or, where the desktop always opens a menu on a click (such as Ubuntu's GNOME), open a menu whose first available entry does so; a double click MUST then do it directly.
 - **FR-035**: *Removed on 2026-12-26: no system-wide keyboard shortcuts in this version.*
 - **FR-036**: The settings MUST contain: Keep a log and its file; appearance (System, Light, Dark); size; default focus, short break and long break lengths; and day start time.
 - **FR-045**: The settings MUST look clearly different from the main view: a "Settings" title, the bunny's glasses (hidden while it has gum) and a back arrow, without the timer, Start, Skip, Reset, squares or the quit ×. The back arrow, the gear and Escape MUST return to the previous view. A running session MUST continue.

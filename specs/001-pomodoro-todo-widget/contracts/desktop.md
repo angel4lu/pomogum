@@ -13,7 +13,7 @@ App id: `io.github.pomodoro_bunny.PomodoroBunny` (also the name of the `.desktop
 
 ## Panel icon
 
-- Shows the remaining minutes, rounded up; in the last minute, the seconds (`:42`). Pink while running, white while paused. With no session running, it shows a small bunny.
+- Shows a small bunny face, grey while a session is paused. The remaining time is the first line of the menu, and the tooltip.
 - Menu: the session name and exact time (not clickable), Show bunny or Hide bunny, Start / Pause / Resume, Quit.
 - Double click on GNOME, or single click on KDE, shows or hides the bunny.
 - Quit shows the bunny with "Quit the app?".

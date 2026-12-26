@@ -64,6 +64,7 @@ choose "Hide bunny"; check "the menu hides the bunny" "$(shown)" hidden
 choose Start; check "the menu starts, also while it is hidden" "$(state) $(shown)" "running hidden"
 check "the menu follows" "$(words | cut -d'|' -f2-)" "Show bunny|Pause|Quit"
 choose Pause; check "the menu pauses at once" "$(state)" paused
+check "and says so, with the time" "$(words | grep -cE '^Focus, 2[45]:[0-9]{2}, paused\|')" 1
 choose "Show bunny"; check "the menu shows it again, where it was" "$(shown) $(rect)" "shown $PLACE"
 activate() { gdbus call --session --dest "$ITEM" --object-path /StatusNotifierItem --method org.kde.StatusNotifierItem.Activate 0 0 >/dev/null; sleep .8; }
 activate; check "a double click hides it" "$(shown)" hidden

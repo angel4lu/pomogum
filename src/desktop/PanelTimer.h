@@ -7,17 +7,15 @@
 class PomodoroTimer;
 class QWindow;
 
-// The remaining time in the desktop's panel, with a small menu.
+// The bunny's face in the desktop's panel, with a small menu that shows the remaining time.
 class PanelTimer : public QObject
 {
     Q_OBJECT
 public:
     PanelTimer(PomodoroTimer *timer, QWindow *bunny, QObject *parent = nullptr);
 
-    // "25" minutes, rounded up; ":42" in the last minute; empty without a session.
-    static QString labelFor(const QString &state, int secondsLeft);
-    // The label on a piece of gum, or a small bunny without a label. Always square.
-    static QImage picture(const QString &label, bool paused, int size);
+    // A small bunny face, grey while a session is paused. The time is in the menu. Always square.
+    static QImage picture(bool paused, int size);
 
 signals:
     void toggleAsked();
@@ -33,6 +31,6 @@ private:
     QMenu m_menu;  // before the icon, which uses it until the end
     QAction *m_time, *m_toggle, *m_start;
     QSystemTrayIcon m_icon;
-    QString m_shown = "?";  // what the icon shows now
-    bool m_open = false;
+    int m_shown = -1;  // what the icon shows now: 0 the face, 1 the paused one
+    QString m_text;    // the first line of the menu
 };
