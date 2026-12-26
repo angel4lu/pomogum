@@ -2,7 +2,7 @@
 
 A small always-on-top desktop widget that combines a **daily to-do list organised in phases** with a **focus/break timer**, held by a retro pixel bunny that blows bubblegum while you focus. It can also keep a log in any text file you choose.
 
-> **Status:** the design and the technical plan are ready; building comes next. Nothing to install yet.
+> **Status:** part 1 of 4 works: today's tasks and the log file. The timer comes next.
 
 ## Features (planned)
 
@@ -34,6 +34,15 @@ The widget adds one section per day and changes nothing else in the file:
 
 You can write anything you like outside those two marks. Don't edit between them. The exact format is in the [log file contract](specs/001-pomodoro-todo-widget/contracts/log-file.md).
 
+## Try it
+
+```bash
+cmake -B build -G Ninja && cmake --build build
+./build/pomodoro-bunny
+```
+
+The packages to install first are in the [quickstart](specs/001-pomodoro-todo-widget/quickstart.md). To add it to your apps menu: `cmake --install build --prefix ~/.local`
+
 ## Target platforms
 
 Linux desktops first (GNOME and KDE Plasma, on Wayland). Windows and macOS are possible later. Built with Qt 6, QML and C++.
@@ -45,6 +54,7 @@ Linux desktops first (GNOME and KDE Plasma, on Wayland). Windows and macOS are p
 | [Feature spec](specs/001-pomodoro-todo-widget/spec.md) | User stories, requirements, success criteria |
 | [Spec checklist](specs/001-pomodoro-todo-widget/checklists/requirements.md) | Spec quality validation |
 | [Implementation plan](specs/001-pomodoro-todo-widget/plan.md) | Technology, structure and build order |
+| [Design comparison](specs/001-pomodoro-todo-widget/design-review.md) | How the built app compares with the approved look |
 | [Approved look](docs/design/20-final-look-quit-button.html) | The interactive design. To try it with a real test file: `python3 docs/design/try-it.py` |
 | [Project principles](.specify/memory/constitution.md) | Rules every plan and feature must follow |
 
@@ -58,4 +68,4 @@ This project uses [Spec Kit](https://github.com/github/spec-kit):
 4. Design: final look ✅, small window test on the desktop ✅
 5. `/speckit-plan`: technology and architecture ✅
 6. `/speckit-tasks`: task list ✅
-7. `/speckit-implement`: build it, one story at a time
+7. `/speckit-implement`: build it, one story at a time (tasks and log ✅, timer, log question, presence)

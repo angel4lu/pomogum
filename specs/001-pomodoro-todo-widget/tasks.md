@@ -17,10 +17,10 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Ask the user to install the Qt packages listed in `specs/001-pomodoro-todo-widget/quickstart.md`, then confirm with `qmake6 --version` that Qt is 6.8 or newer
-- [ ] T002 Create `CMakeLists.txt` with the program `pomodoro-bunny`, the internal library `core` (Qt Core only), the QML module, and `ctest`; add a minimal `src/main.cpp` that starts and quits
-- [ ] T003 [P] Add VT323 and Silkscreen as TTF files with their OFL licence texts in `assets/fonts/`
-- [ ] T004 [P] Add `assets/io.github.pomodoro_bunny.PomodoroBunny.desktop` and an app icon made from the approved bunny in `assets/icons/`, with install rules in `CMakeLists.txt`
+- [X] T001 Ask the user to install the Qt packages listed in `specs/001-pomodoro-todo-widget/quickstart.md`, then confirm with `qmake6 --version` that Qt is 6.8 or newer
+- [X] T002 Create `CMakeLists.txt` with the program `pomodoro-bunny`, the internal library `core` (Qt Core only), the QML module, and `ctest`; add a minimal `src/main.cpp` that starts and quits
+- [X] T003 [P] Add VT323 and Silkscreen as TTF files with their OFL licence texts in `assets/fonts/`
+- [X] T004 [P] Add `assets/io.github.pomodoro_bunny.PomodoroBunny.desktop` and an app icon made from the approved bunny in `assets/icons/`, with install rules in `CMakeLists.txt`
 
 ---
 
@@ -28,20 +28,20 @@
 
 **Purpose**: the bunny, empty, on the desktop, in the right size.
 
-- [ ] T005 [P] Write `tests/art/export-reference.mjs`, which saves reference images from the design page at one pixel per bunny pixel: plain face, glasses, tea, nap, bubble at 4, 50, 86 and 99.5%, burst, gum left on the face, and a stretched tummy, in light and dark; commit the images to `tests/art/reference/`
-- [ ] T006 [P] Write `tests/art/tst_bunnyart.cpp`, comparing `BunnyArt` with every reference image, pixel by pixel
-- [ ] T007 Port the drawing code of the design page to `src/art/BunnyArt.h` and `src/art/BunnyArt.cpp` until T006 passes
-- [ ] T008 [P] Write `tests/desktop/tst_screenscale.cpp`: bunny pixel = `max(1, round(4 × size × scale))`, giving 5, 7, 8 and 10 at 167%; and a size is offered only if 245 bunny pixels fit the free screen height
-- [ ] T009 Implement `src/desktop/ScreenScale.h` and `.cpp`: GNOME's `DisplayConfig`, then text resolution / 96, then 1 (research.md, 4)
-- [ ] T010 Implement `src/core/Clock.h`: the current time, replaceable in tests
-- [ ] T011 [P] Write `tests/core/tst_settings.cpp`: defaults and limits from data-model.md ("Settings"); values outside the limits become the default
-- [ ] T012 Implement `src/core/Settings.h` and `.cpp`, saved in `~/.config/pomodoro-bunny/settings.ini`
-- [ ] T013 Implement `src/desktop/BunnyWindow.h` and `.cpp`: forces XWayland, no Qt scaling, no frame, on top, opens without taking the keyboard, outline mask from the drawing, dragging, and a remembered position that is moved back if it is off the screen
-- [ ] T014 [P] Create the pixel controls in `qml/controls/`: `PixelButton.qml`, `PixelCheck.qml`, `PixelField.qml`, `Stepper.qml`, `PixelScrollBar.qml`, with the design page's borders, hover, disabled and visible keyboard focus, all measured in bunny pixels
-- [ ] T015 Create `qml/Main.qml`: the bunny, a tummy that stretches to its content in whole bunny pixels (180–260 ms, or at once with reduced motion), and the gear, × and + / − buttons in their approved places; connect it in `src/main.cpp`
-- [ ] T016 Implement single start in `src/main.cpp`: starting the app again shows the running bunny (contracts/desktop.md)
-- [ ] T017 Create `tests/desktop/gnome-session.sh` and `tests/desktop/window-check.sh`: in an invisible GNOME session at 150%, check on top, exact position, no keyboard taken, clicks beside the ears reaching the window behind, and dragging, with the tummy closed and open; register with `ctest`
-- [ ] T018 Remove `prototype/` once T017 passes, along with its lines in `.gitignore` and its mention in `spec.md`
+- [X] T005 [P] Write `tests/art/export-reference.mjs`, which saves reference images from the design page at one pixel per bunny pixel: plain face, glasses, tea, nap, bubble at 4, 50, 86 and 99.5%, burst, gum left on the face, and a stretched tummy, in light and dark; commit the images to `tests/art/reference/`
+- [X] T006 [P] Write `tests/art/tst_bunnyart.cpp`, comparing `BunnyArt` with every reference image, pixel by pixel
+- [X] T007 Port the drawing code of the design page to `src/art/BunnyArt.h` and `src/art/BunnyArt.cpp` until T006 passes
+- [X] T008 [P] Write `tests/desktop/tst_screenscale.cpp`: bunny pixel = `max(1, round(4 × size × scale))`, giving 5, 7, 8 and 10 at 167%; and a size is offered only if 245 bunny pixels fit the free screen height
+- [X] T009 Implement `src/desktop/ScreenScale.h` and `.cpp`: GNOME's `DisplayConfig`, then text resolution / 96, then 1 (research.md, 4)
+- [X] T010 Implement `src/core/Clock.h`: the current time, replaceable in tests
+- [X] T011 [P] Write `tests/core/tst_settings.cpp`: defaults and limits from data-model.md ("Settings"); values outside the limits become the default
+- [X] T012 Implement `src/core/Settings.h` and `.cpp`, saved in `~/.config/pomodoro-bunny/settings.ini`
+- [X] T013 Implement `src/desktop/BunnyWindow.h` and `.cpp`: forces XWayland, no Qt scaling, no frame, on top, opens without taking the keyboard, outline mask from the drawing, dragging, and a remembered position that is moved back if it is off the screen
+- [X] T014 [P] Create the pixel controls in `qml/controls/`: `PixelButton.qml`, `PixelCheck.qml`, `PixelField.qml`, `PixelScrollBar.qml`, with the design page's borders, hover, disabled and visible keyboard focus, all measured in bunny pixels
+- [X] T015 Create `qml/Main.qml`: the bunny, a tummy that stretches to its content in whole bunny pixels (180–260 ms, or at once with reduced motion), and the gear, × and + / − buttons in their approved places; connect it in `src/main.cpp`
+- [X] T016 Implement single start in `src/main.cpp`: starting the app again shows the running bunny (contracts/desktop.md)
+- [X] T017 Create `tests/desktop/gnome-session.sh` and `tests/desktop/window-check.sh`: in an invisible GNOME session at 150%, check on top, exact position, no keyboard taken, clicks beside the ears reaching the window behind, and dragging, with the tummy closed and open; register with `ctest`
+- [X] T018 Remove `prototype/` once T017 passes, along with its lines in `.gitignore` and its mention in `spec.md`
 
 **Checkpoint**: an empty bunny sits on the desktop, correct in size and look.
 
@@ -55,26 +55,26 @@
 
 ### Tests
 
-- [ ] T019 [P] [US1] Write `tests/core/tst_dayclock.cpp`: "times before the day start belong to the previous date", changing at the day start, months, years and clock changes for summer time
-- [ ] T020 [P] [US1] Write `tests/core/tst_day.cpp`: every rule of Day, Phase and Task in data-model.md, including `"No phase" always exists, is always last, and can't be renamed or deleted`, moving tasks between phases, and deleting a phase moving its tasks
-- [ ] T021 [P] [US1] Write `tests/core/tst_logformat.cpp`: writing then reading gives the same day, and every "can't be understood" case in contracts/log-file.md
-- [ ] T022 [P] [US1] Write `tests/core/tst_logfile.cpp`: the rest of "Required tests" in contracts/log-file.md, the merge rules in data-model.md ("Log connection"), and saving late changes under their own date
+- [X] T019 [P] [US1] Write `tests/core/tst_dayclock.cpp`: "times before the day start belong to the previous date", changing at the day start, months, years and clock changes for summer time
+- [X] T020 [P] [US1] Write `tests/core/tst_day.cpp`: every rule of Day, Phase and Task in data-model.md, including `"No phase" always exists, is always last, and can't be renamed or deleted`, moving tasks between phases, and deleting a phase moving its tasks
+- [X] T021 [P] [US1] Write `tests/core/tst_logformat.cpp`: writing then reading gives the same day, and every "can't be understood" case in contracts/log-file.md
+- [X] T022 [P] [US1] Write `tests/core/tst_logfile.cpp`: the rest of "Required tests" in contracts/log-file.md, the merge rules in data-model.md ("Log connection"), and saving late changes under their own date
 
 ### Implementation
 
-- [ ] T023 [P] [US1] Implement `src/core/DayClock.h` and `.cpp`
-- [ ] T024 [P] [US1] Implement `src/core/Day.h` and `.cpp` as list models for QML
-- [ ] T025 [US1] Implement `src/core/LogFormat.h` and `.cpp`: one day to text and back, exactly as in contracts/log-file.md
-- [ ] T026 [US1] Implement `src/core/LogFile.h` and `.cpp`: byte-exact replacement with `QSaveFile`, 200 ms delay, up to 5 tries when the file changed, merging on connect, and the states Off, Connected, Missing and Unreadable
-- [ ] T027 [P] [US1] Create `qml/TaskRow.qml`: tick with time, edit, move up or down (also into the next phase), delete
-- [ ] T028 [US1] Create `qml/PhaseGroup.qml`: fold, progress, edit, move, delete with confirmation, add a task (Enter adds and lets the user type another)
-- [ ] T029 [US1] Create `qml/TaskList.qml`: date, day name at the right (default "My day"), phases, "Add a phase", and scrolling only beyond 2.5 times the width or 95% of the free height
-- [ ] T030 [US1] Create `qml/SettingsPanel.qml` with the "Settings" title, glasses, back arrow, Escape, no scroll bar, and the sections Log (Keep a log, file, Choose/Change) and Day (Starts at)
-- [ ] T031 [P] [US1] Create `qml/Notice.qml` for the states Missing ("Can't find your log file") and Unreadable, with Try again and Choose file
-- [ ] T032 [US1] Create `qml/QuitQuestion.qml`: Stay preselected, Escape stays, red Quit, and the texts about lost tasks or unsaved changes; save once more before quitting
-- [ ] T033 [US1] Connect day, clock and log file in `src/main.cpp`: change the day at the day start time and after sleep
-- [ ] T034 [P] [US1] Write `tests/qml/tst_tasks.qml`: every action of this story using only the keyboard, where the focus goes after each, and the quit question
-- [ ] T035 [US1] Run quickstart checks 1–4, compare list, settings, notice and quit question with the design page in light, and fix the differences; record the result in `specs/001-pomodoro-todo-widget/checklists/design.md`
+- [X] T023 [P] [US1] Implement `src/core/DayClock.h` and `.cpp`
+- [X] T024 [P] [US1] Implement `src/core/Day.h` and `.cpp` as list models for QML
+- [X] T025 [US1] Implement `src/core/LogFormat.h` and `.cpp`: one day to text and back, exactly as in contracts/log-file.md
+- [X] T026 [US1] Implement `src/core/LogFile.h` and `.cpp`: byte-exact replacement with `QSaveFile`, 200 ms delay, up to 5 tries when the file changed, merging on connect, and the states Off, Connected, Missing and Unreadable
+- [X] T027 [P] [US1] Create `qml/TaskRow.qml`: tick with time, edit, move up or down (also into the next phase), delete
+- [X] T028 [US1] Create `qml/PhaseGroup.qml`: fold, progress, edit, move, delete with confirmation, add a task (Enter adds and lets the user type another)
+- [X] T029 [US1] Create `qml/TaskList.qml`: date, day name at the right (default "My day"), phases, "Add a phase", and scrolling only beyond 2.5 times the width or 95% of the free height
+- [X] T030 [US1] Create `qml/SettingsPanel.qml` with the "Settings" title, glasses, back arrow, Escape, no scroll bar, and the sections Log (Keep a log, file, Choose/Change) and Day (Starts at)
+- [X] T031 [P] [US1] Create `qml/Notice.qml` for the states Missing ("Can't find your log file") and Unreadable, with Try again and Choose file
+- [X] T032 [US1] Create `qml/QuitQuestion.qml`: Stay preselected, Escape stays, red Quit, and the texts about lost tasks or unsaved changes; save once more before quitting
+- [X] T033 [US1] Connect day, clock and log file in `src/main.cpp`: change the day at the day start time and after sleep
+- [X] T034 [P] [US1] Write `tests/qml/tst_tasks.qml`: every action of this story using only the keyboard, where the focus goes after each, and the quit question
+- [X] T035 [US1] Run quickstart checks 1–4, compare list, settings, notice and quit question with the design page in light, and fix the differences; record the result in `specs/001-pomodoro-todo-widget/design-review.md`
 
 **Checkpoint**: a useful to-do widget. Show it to the user before going on.
 
@@ -100,11 +100,11 @@
 - [ ] T042 [US2] Connect the drawing to the timer in `qml/Main.qml`: bubble by share, thinner from 55%, wide eyes from 80%, shiver and shut eyes in the last 10 seconds, one burst, gum, tea and nap; redraw only when a pixel changes
 - [ ] T043 [P] [US2] Implement `src/desktop/DesktopSettings.h` and `.cpp`: dark mode and reduced motion from the portal, with changes; use reduced motion in `qml/Main.qml` as in data-model.md
 - [ ] T044 [P] [US2] Implement `src/desktop/Notifier.h` and `.cpp`: the texts in contracts/desktop.md, one sound, `pw-play` if the desktop has no sound support, and a click that shows the bunny
-- [ ] T045 [US2] Add the section "Default minutes" to `qml/SettingsPanel.qml`, applying from the next session
+- [ ] T045 [US2] Add the section "Default minutes" to `qml/SettingsPanel.qml`, applying from the next session; create `qml/controls/Stepper.qml` (− value +) for it, also used by T060
 - [ ] T046 [US2] Add "This session will stop" to `qml/QuitQuestion.qml`
 - [ ] T047 [US2] Add `--test-profile` and `--minutes-as-seconds` to `src/main.cpp` (quickstart.md)
 - [ ] T048 [P] [US2] Write `tests/qml/tst_timer.qml`: confirmations, clock editing, names, and settings opened during a session
-- [ ] T049 [US2] Run quickstart checks 5–8, measure the processor use during a focus session (below 1%), compare with the design page, and add the results to `checklists/design.md`
+- [ ] T049 [US2] Run quickstart checks 5–8, measure the processor use during a focus session (below 1%), compare with the design page, and add the results to `design-review.md`
 
 **Checkpoint**: tasks and timer both work, each without the other.
 
@@ -122,7 +122,7 @@
 - [ ] T053 [US3] Create `qml/LogQuestion.qml`: name, optional note, Log it (Enter), Skip it (Escape), "Skip without logging?" with Go back preselected and typed text kept; it opens after the burst
 - [ ] T054 [US3] Add "The log question will wait for you" to `qml/QuitQuestion.qml`, and bring the question back when the app opens
 - [ ] T055 [P] [US3] Write `tests/qml/tst_logquestion.qml`: both answers, Go back, Enter and Escape, and gum that stays until the answer
-- [ ] T056 [US3] Run quickstart checks 9–10, compare with the design page, and add the results to `checklists/design.md`
+- [ ] T056 [US3] Run quickstart checks 9–10, compare with the design page, and add the results to `design-review.md`
 
 **Checkpoint**: the log file is a full record of the day.
 
@@ -139,10 +139,10 @@
 - [ ] T059 [US4] Connect the shortcuts and the panel in `src/main.cpp`: pausing a focus session shows the bunny with its question, and starting is refused while the log question is open
 - [ ] T060 [US4] Add the section "Look" to `qml/SettingsPanel.qml`: System / Light / Dark, and size 75–150%, offering only sizes that fit
 - [ ] T061 [US4] Apply dark colours and size changes at once in `qml/Main.qml` and `src/desktop/BunnyWindow.cpp`; use the largest size that fits when the screen changes
-- [ ] T062 [US4] Remember whether the list was open, in `src/core/Settings.cpp` and `qml/Main.qml`
+- [X] T062 [US4] Remember whether the list was open, in `src/core/Settings.cpp` and `qml/Main.qml`
 - [ ] T063 [P] [US4] Write `tests/qml/tst_settings.qml`: no scrolling at any offered size with the log on and off, and the focus staying on the size buttons
 - [ ] T064 [US4] Extend `tests/desktop/window-check.sh`: fullscreen windows stay above, position and size after a restart
-- [ ] T065 [US4] Run quickstart checks 11–15 with the user, compare dark mode and all sizes with the design page, and add the results to `checklists/design.md`
+- [ ] T065 [US4] Run quickstart checks 11–15 with the user, compare dark mode and all sizes with the design page, and add the results to `design-review.md`
 
 **Checkpoint**: everything in the spec is built.
 
@@ -150,7 +150,7 @@
 
 ## Phase 7: Finish
 
-- [ ] T066 [P] Measure contrast in light and dark on the built app (WCAG 2.1 AA) and check names for screen readers in `qml/`; record in `checklists/design.md`
+- [ ] T066 [P] Measure contrast in light and dark on the built app (WCAG 2.1 AA) and check names for screen readers in `qml/`; record in `design-review.md`
 - [ ] T067 Install for the current user with `cmake --install build --prefix ~/.local` and check that the app starts from the app menu with the right icon
 - [ ] T068 [P] Update `README.md`: a picture, how to install, use and remove it, and that KDE is untested
 - [ ] T069 Run all of `specs/001-pomodoro-todo-widget/quickstart.md` once more on the installed app, including check 16 and the full 25-minute session

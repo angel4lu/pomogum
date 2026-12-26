@@ -1,9 +1,6 @@
 # build results
 /build/
 __pycache__/
-# prototype: downloaded Qt and remembered position
-/prototype/.venv/
-/prototype/position.json
 # local only
 /.cache/
 /.claude/settings.local.json

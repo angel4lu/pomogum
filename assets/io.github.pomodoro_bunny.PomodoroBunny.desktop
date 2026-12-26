@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Pomodoro Bunny
+Comment=Today's tasks and a Pomodoro timer
+Exec=pomodoro-bunny
+Icon=io.github.pomodoro_bunny.PomodoroBunny
+Terminal=false
+Categories=Utility;Clock;
+Keywords=pomodoro;timer;tasks;focus;
+StartupNotify=false

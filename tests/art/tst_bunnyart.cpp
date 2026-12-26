@@ -1,0 +1,56 @@
+#include "art/BunnyArt.h"
+
+#include <QTest>
+
+using namespace BunnyArt;
+
+class TestBunnyArt : public QObject
+{
+    Q_OBJECT
+private slots:
+    void matchesTheApprovedDesign_data()
+    {
+        QTest::addColumn<View>("view");
+        const auto bubble = [](double share, bool last = false, int shiver = 0) {
+            return View{.mood = Mood::Bubble, .share = share, .lastSeconds = last, .shiver = shiver};
+        };
+        const QList<std::pair<const char *, View>> views{
+            {"plain", {}},
+            {"stretched", {.stretch = 90}},
+            {"glasses", {.glasses = true, .stretch = 40}},
+            {"tea", {.mood = Mood::Tea}},
+            {"nap", {.mood = Mood::Nap}},
+            {"bubble04", bubble(.04)},
+            {"bubble50", bubble(.5)},
+            {"bubble60", bubble(.6)},
+            {"bubble86", bubble(.86)},
+            {"bubble995", bubble(.995, true)},
+            {"shiver", bubble(.995, true, 1)},
+            {"burst", {.mood = Mood::Popped, .share = 1, .burst = .3}},
+            {"burst70", {.mood = Mood::Popped, .share = 1, .burst = .7}},
+            {"gum", {.mood = Mood::Popped, .share = 1}},
+        };
+        for (const auto &[name, view] : views)
+            QTest::newRow(name) << view;
+    }
+
+    void matchesTheApprovedDesign()
+    {
+        QFETCH(View, view);
+        for (const bool dark : {false, true}) {
+            const QString file = QStringLiteral(REFERENCE "/%1-%2.png").arg(QTest::currentDataTag(), dark ? "dark" : "light");
+            const QImage wanted = QImage(file).convertToFormat(QImage::Format_ARGB32_Premultiplied);
+            QVERIFY2(!wanted.isNull(), qPrintable(file));
+            const QImage got = draw(dark ? Dark : Light, view);
+            QCOMPARE(got.size(), wanted.size());
+            int different = 0;
+            for (int y = 0; y < got.height(); ++y)
+                for (int x = 0; x < got.width(); ++x)
+                    different += got.pixel(x, y) != wanted.pixel(x, y);
+            QCOMPARE(different, 0);
+        }
+    }
+};
+
+QTEST_GUILESS_MAIN(TestBunnyArt)
+#include "tst_bunnyart.moc"

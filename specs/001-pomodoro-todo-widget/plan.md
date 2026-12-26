@@ -12,7 +12,7 @@ A see-through, always-on-top desktop window in the shape of a pixel bunny, with 
 
 **Language/Version**: C++20 and QML, Qt 6.8 or newer (developed on 6.10.2, from Ubuntu 26.04's own packages)
 
-**Primary Dependencies**: Qt 6 only: Core, Gui, Widgets (panel icon and its menu), DBus, Quick, Quick Dialogs, Test. No other libraries. Fonts VT323 and Silkscreen are bundled with their licences.
+**Primary Dependencies**: Qt 6 only: Core, Gui, Widgets (panel icon and its menu), DBus, Quick, Test. No other libraries. Fonts VT323 and Silkscreen are bundled with their licences.
 
 **Storage**: The user's own log file (optional, see [contracts/log-file.md](contracts/log-file.md)). Settings and timer state in two small files in the standard config and state folders ([data-model.md](data-model.md)).
 
@@ -74,35 +74,38 @@ src/
 ├── core/                # no UI; fully tested
 │   ├── Clock.h          # the current time, replaceable in tests
 │   ├── Day.*            # phases and tasks, for QML lists
+│   ├── DayData.h        # one day as plain data
 │   ├── DayClock.*       # which date is "today"
 │   ├── PomodoroTimer.*  # sessions, cycle, states
 │   ├── LogFormat.*      # section <-> text
 │   ├── LogFile.*        # reading, merging, atomic saving, retrying
 │   ├── Settings.*
+│   ├── Today.*          # ties the day, the settings and the log file together
 │   └── TimerStore.*     # timer state on disk
 ├── desktop/             # one small class per desktop feature
 │   ├── BunnyWindow.*    # on top, outline, dragging, position
+│   ├── FilePicker.*     # the desktop's own file dialog
 │   ├── ScreenScale.*    # screen pixels per bunny pixel
 │   ├── DesktopSettings.*# dark mode, reduced motion
 │   ├── Shortcuts.*
 │   ├── PanelTimer.*
 │   └── Notifier.*
 └── art/
-    └── BunnyArt.*       # the approved pixel drawing, ported from the design page
+    ├── BunnyArt.*       # the approved pixel drawing, ported from the design page
+    └── BunnyItem.*      # the same drawing for QML, and the outline for clicks
 qml/
 ├── Main.qml             # the bunny and what is in its tummy
 ├── TimerPanel.qml
-├── TaskList.qml, PhaseGroup.qml, TaskRow.qml
+├── TaskList.qml, PhaseGroup.qml, TaskRow.qml, EditLine.qml
 ├── LogQuestion.qml, QuitQuestion.qml, Notice.qml
 ├── SettingsPanel.qml
-└── controls/            # PixelButton, PixelCheck, PixelField, Stepper, PixelScrollBar
+└── controls/            # PixelButton, PixelCheck, PixelField, Stepper, PixelScrollBar, Section, colours and sizes
 assets/                  # fonts, app icon, .desktop file
 tests/
 ├── core/                # timer, day change, log format, log file
 ├── art/                 # drawings compared with images from the design page
 ├── qml/                 # interface behaviour
 └── desktop/             # invisible GNOME session: on top, clicks, position
-prototype/               # throwaway; removed when BunnyWindow passes the same checks
 ```
 
 **Structure Decision**: One program with one internal library (`core`), so that the timer and the log file can be tested without a window. The other folders are only for order, not separate libraries.

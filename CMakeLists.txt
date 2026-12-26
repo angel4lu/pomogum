@@ -1,0 +1,82 @@
+cmake_minimum_required(VERSION 3.22)
+project(pomodoro-bunny VERSION 0.1 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE RelWithDebInfo)
+endif()
+add_compile_options(-Wall -Wextra)
+
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets DBus Quick Test QuickTest)
+qt_standard_project_setup(REQUIRES 6.8)
+include(GNUInstallDirs)
+
+# timer, tasks and log file: no windows, fully tested
+qt_add_library(core STATIC
+    src/core/Clock.h
+    src/core/Day.h src/core/Day.cpp
+    src/core/DayClock.h src/core/DayClock.cpp
+    src/core/DayData.h
+    src/core/LogFile.h src/core/LogFile.cpp
+    src/core/LogFormat.h src/core/LogFormat.cpp
+    src/core/Settings.h src/core/Settings.cpp
+    src/core/Today.h src/core/Today.cpp
+)
+target_include_directories(core PUBLIC src)
+target_link_libraries(core PUBLIC Qt6::Core)
+
+# the interface: the bunny picture, the pixel controls and every view
+set_source_files_properties(qml/controls/Style.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+qt_add_library(controls STATIC)
+qt_add_qml_module(controls
+    URI Bunny.Controls
+    VERSION 1.0
+    RESOURCE_PREFIX /qt/qml
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/Bunny/Controls
+    QML_FILES
+        qml/controls/FocusRing.qml qml/controls/PixelButton.qml qml/controls/PixelCheck.qml
+        qml/controls/PixelField.qml qml/controls/PixelIcon.qml qml/controls/PixelScrollBar.qml
+        qml/controls/PixelText.qml qml/controls/Section.qml qml/controls/Style.qml qml/controls/TextButton.qml
+    RESOURCES assets/fonts/VT323-Regular.ttf assets/fonts/Silkscreen-Regular.ttf
+)
+target_link_libraries(controls PUBLIC Qt6::Quick)
+
+qt_add_library(ui STATIC)
+qt_add_qml_module(ui
+    URI Bunny
+    VERSION 1.0
+    RESOURCE_PREFIX /qt/qml
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/Bunny
+    DEPENDENCIES TARGET controls
+    QML_FILES
+        qml/EditLine.qml qml/Main.qml qml/Notice.qml qml/PhaseGroup.qml qml/QuitQuestion.qml
+        qml/SettingsPanel.qml qml/TaskList.qml qml/TaskRow.qml
+    SOURCES
+        src/art/BunnyArt.h src/art/BunnyArt.cpp
+        src/art/BunnyItem.h src/art/BunnyItem.cpp
+)
+target_include_directories(ui PUBLIC src src/art)
+target_link_libraries(ui PUBLIC Qt6::Quick controls controlsplugin)
+
+# everything that talks to the desktop
+qt_add_library(desktop STATIC
+    src/desktop/BunnyWindow.h src/desktop/BunnyWindow.cpp
+    src/desktop/FilePicker.h src/desktop/FilePicker.cpp
+    src/desktop/ScreenScale.h src/desktop/ScreenScale.cpp
+)
+target_link_libraries(desktop PUBLIC core ui Qt6::DBus)
+
+add_executable(pomodoro-bunny src/main.cpp)
+target_link_libraries(pomodoro-bunny PRIVATE desktop uiplugin)
+
+install(TARGETS pomodoro-bunny)
+install(FILES assets/io.github.pomodoro_bunny.PomodoroBunny.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+foreach(size 128x128 256x256 512x512)
+    install(FILES assets/icons/${size}/io.github.pomodoro_bunny.PomodoroBunny.png
+            DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/${size}/apps)
+endforeach()
+
+enable_testing()
+add_subdirectory(tests)

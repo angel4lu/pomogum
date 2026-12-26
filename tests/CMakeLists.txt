@@ -1,0 +1,27 @@
+function(bunny_test name file)
+    add_executable(${name} ${file})
+    target_link_libraries(${name} PRIVATE ${ARGN} Qt6::Test)
+    add_test(NAME ${name} COMMAND ${name})
+    set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+endfunction()
+
+bunny_test(tst_settings core/tst_settings.cpp core)
+bunny_test(tst_bunnyart art/tst_bunnyart.cpp ui)
+target_compile_definitions(tst_bunnyart PRIVATE REFERENCE="${CMAKE_CURRENT_SOURCE_DIR}/art/reference")
+bunny_test(tst_screenscale desktop/tst_screenscale.cpp desktop)
+bunny_test(tst_dayclock core/tst_dayclock.cpp core)
+bunny_test(tst_day core/tst_day.cpp core)
+bunny_test(tst_logformat core/tst_logformat.cpp core)
+bunny_test(tst_logfile core/tst_logfile.cpp core)
+
+# the interface, used with the keyboard only
+add_executable(tst_qml qml/main.cpp)
+target_link_libraries(tst_qml PRIVATE core ui uiplugin controlsplugin Qt6::QuickTest)
+target_compile_definitions(tst_qml PRIVATE QUICK_TEST_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/qml")
+add_test(NAME tst_qml COMMAND tst_qml)
+set_tests_properties(tst_qml PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+
+# the real window in an invisible GNOME session; skipped where GNOME is not installed
+add_test(NAME window_check COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/gnome-session.sh 1.5
+    bash ${CMAKE_CURRENT_SOURCE_DIR}/desktop/window-check.sh $<TARGET_FILE:pomodoro-bunny>)
+set_tests_properties(window_check PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 70)

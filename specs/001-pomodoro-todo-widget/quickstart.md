@@ -5,7 +5,7 @@
 ```bash
 sudo apt install qt6-base-dev qt6-declarative-dev \
   qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtquick-controls \
-  qml6-module-qtquick-dialogs qml6-module-qtquick-layouts qml6-module-qttest
+  qml6-module-qtquick-templates qml6-module-qttest
 ```
 
 CMake, Ninja and g++ are already installed on this computer.
@@ -21,7 +21,9 @@ ctest --test-dir build --output-on-failure
 
 Install for the current user (needed for shortcuts): `cmake --install build --prefix ~/.local`
 
-For trying things quickly, `./build/pomodoro-bunny --test-profile /tmp/bunny --minutes-as-seconds` uses separate settings and makes a 25-minute session last 25 seconds. Never use it with your real log file.
+To try it without touching your own settings: `XDG_CONFIG_HOME=/tmp/bunny ./build/pomodoro-bunny`
+
+From story 2 on, for trying things quickly, `./build/pomodoro-bunny --test-profile /tmp/bunny --minutes-as-seconds` uses separate settings and makes a 25-minute session last 25 seconds. Never use it with your real log file.
 
 ## Checks
 

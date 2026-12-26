@@ -12,7 +12,7 @@
 
 The look and behaviour were approved on 2026-12-25: [Final look, version 10](../../docs/design/20-final-look-quit-button.html). Run `python3 docs/design/try-it.py` from the project folder to try it with a real test file. Earlier rounds are in `docs/design/` for reference only. Where the page and this spec differ, this spec wins.
 
-A window prototype (`prototype/window_test.py`) passed on the user's desktop the same day: always on top, see-through, clicks passing around the bunny, dragging, fullscreen and position.
+A window prototype (since replaced by the app) passed on the user's desktop the same day: always on top, see-through, clicks passing around the bunny, dragging, fullscreen and position.
 
 ## Clarifications
 
