@@ -1,0 +1,36 @@
+# Builds the .deb file and puts it on the Releases page.
+# To make a release: set the version in CMakeLists.txt, commit, then push a tag with the same number, for example v0.1.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  deb:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the tag and the version are the same
+        run: grep -qF "project(pomogum VERSION ${GITHUB_REF_NAME#v} " CMakeLists.txt
+      - name: Install the tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build g++ file libxcb1-dev \
+            qt6-base-dev qt6-declarative-dev qt6-multimedia-dev \
+            qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtquick-controls \
+            qml6-module-qtquick-templates qml6-module-qttest
+      - name: Build
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - name: Make the package and install it once
+        run: |
+          cpack -G DEB --config build/CPackConfig.cmake -B build
+          sudo apt-get install -y ./build/pomogum_*.deb
+      - name: Publish
+        run: gh release create "$GITHUB_REF_NAME" build/pomogum_*.deb --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -94,8 +94,25 @@ foreach(size 128x128 256x256 512x512)
     install(FILES assets/icons/${size}/io.github.pomogum.Pomogum.png
             DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/${size}/apps)
 endforeach()
+# the licences of the code and of the two fonts inside the program
+install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DOCDIR} RENAME copyright)
+install(FILES assets/fonts/VT323-OFL.txt assets/fonts/Silkscreen-OFL.txt DESTINATION ${CMAKE_INSTALL_DOCDIR})
 # An older icon-theme.cache would hide the new icon: a newer folder makes the desktop ignore it.
 install(CODE "file(TOUCH \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_DATADIR}/icons/hicolor\")")
 
 enable_testing()
 add_subdirectory(tests)
+
+# One file to install on Ubuntu: `cpack -G DEB --config build/CPackConfig.cmake -B build`.
+# Qt's private parts change with every Qt version, so the file fits only the Ubuntu version it is built on.
+set(CPACK_GENERATOR DEB)
+set(CPACK_SET_DESTDIR ON)   # so that the menu entry points to /usr/bin
+set(CPACK_INSTALL_PREFIX /usr)
+set(CPACK_STRIP_FILES ON)
+set(CPACK_PACKAGE_CONTACT "Pomogum contributors")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Focus timer and small to-do list, held by a pixel bunny")
+set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
+set(CPACK_DEBIAN_PACKAGE_SECTION utils)
+set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "qml6-module-qtquick, qml6-module-qtquick-window, qml6-module-qtquick-templates, xwayland")
+include(CPack)
