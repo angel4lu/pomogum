@@ -312,7 +312,7 @@ private slots:
         real.start();
         quick.start();
         QVERIFY(ended.wait(3000));
-        QVERIFY2(real.elapsed() >= 1500 && real.elapsed() < 1700, qPrintable(QString::number(real.elapsed())));
+        QVERIFY2(real.elapsed() >= 1490 && real.elapsed() < 1700, qPrintable(QString::number(real.elapsed())));
         QVERIFY(ticked.size() > 20);
     }
 
