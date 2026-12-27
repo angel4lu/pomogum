@@ -279,8 +279,8 @@ Item {
             fakeDesk.fileChosen(bench.file)
             wait(1)
             compare(bench.today.logState, "connected")
-            compare(item("content").last, 0)     // the settings never scroll
             verify(!item("scrollBar").visible)
+            tryCompare(item("content"), "last", 0)     // the settings never scroll, once the bunny has grown
             item("dayStart").forceActiveFocus()
             replace("6:30")
             compare(bench.settings.dayStart, "06:30")
