@@ -1,5 +1,5 @@
 # Builds the .deb file and puts it on the Releases page.
-# To make a release: set the version in CMakeLists.txt, commit, then push a tag with the same number, for example v0.1.
+# To make a release: set the version in CMakeLists.txt, commit, then push a tag with the same number, for example v0.2.0.
 name: Release
 on:
   push:
