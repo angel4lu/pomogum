@@ -23,7 +23,7 @@ Sounds::Sounds(Settings *settings, PomodoroTimer *timer, Day *day, QObject *pare
 void Sounds::tick()
 {
     const int before = m_left;
-    m_left = m_timer->state() == "running" && m_timer->type() == "focus" ? m_timer->left() : -1;
+    m_left = m_timer->state() == "running" ? m_timer->left() : -1;
     if (m_left < 0 || before < 0 || m_left == before || !m_settings->tick())
         return;
     if (m_sinceTick.isValid() && m_sinceTick.elapsed() < Fastest)

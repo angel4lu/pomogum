@@ -231,7 +231,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **FR-046**: The settings MUST always be shown whole, without a scroll bar.
 - **FR-047**: The widget MUST offer every size from 60 to 150% (default 100) at which all bunny pixels are equally large, scaling everything together. Which ones these are depends on the screen, for example 63, 75, 88, 100 and 113%. A size MUST NOT be offered if the settings would not fit in the free screen height at that size.
 - **FR-048**: With the list open, the bunny MUST grow with its tasks up to 2.5 times its width or 95% of the free screen height, whichever is smaller. Beyond that, only the task list MUST scroll.
-- **FR-049**: The settings MUST offer a tick sound, off by default: one short "Pixel" tick per second, only while a focus session is running (not while paused, and not in breaks). (Added 2026-12-26.)
+- **FR-049**: The settings MUST offer a tick sound, off by default: one short "Pixel" tick per second, while a focus session or a break is running (not while paused). (Added 2026-12-26; breaks tick too since the user tried version 0.1.)
 - **FR-050**: The widget MUST play one short pixel sound, chosen by the user on 2026-12-26 from Logo, sounds and names (design page 31), when: a focus session reaches its full length ("Pop and plop", together with the pop), a break reaches its full length ("Wake-up"), a session starts ("Blip"; not on Resume), and a task is ticked off ("Bloop"; not when unticked). Skip and Reset MUST be silent. The settings MUST offer to turn all sounds off, on by default; the widget is then completely silent, the tick included.
 
 ### Key Entities

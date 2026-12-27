@@ -95,7 +95,7 @@ private slots:
         QCOMPARE(heard(), QStringList{});
     }
 
-    void ticksOnlyInARunningFocusSession()
+    void ticksWhileATimerRuns()
     {
         settings->setTick(true);
         timer->start();
@@ -116,8 +116,9 @@ private slots:
         pass(25 * 60);
         QCOMPARE(heard(), QStringList{"pop"});
         timer->start();
+        QTest::qWait(920);
         pass(1);
-        QCOMPARE(heard(), QStringList{"start"});  // a break doesn't tick
+        QCOMPARE(heard(), (QStringList{"start", "tick"}));  // a break ticks too
     }
 
     void neverTicksFast()
