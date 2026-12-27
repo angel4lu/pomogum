@@ -39,10 +39,60 @@ private slots:
         QCOMPARE(timer->left(), 25 * 60);
         QCOMPARE(timer->share(), 0.);
         timer->pause();
-        timer->skip();
         timer->reset();
         QCOMPARE(timer->state(), "ready");
         QCOMPARE(timer->type(), "focus");
+    }
+
+    void skipsBeforeStarting()
+    {
+        QSignalSpy started(timer.get(), &PomodoroTimer::started), ended(timer.get(), &PomodoroTimer::ended),
+            logged(timer.get(), &PomodoroTimer::logged);
+        timer->setAsks(true);
+        timer->setName("Key papers");
+        timer->setMinutes(40);
+        for (int done = 1; done <= 4; ++done) {
+            QCOMPARE(timer->type(), "focus");
+            timer->skip();
+            QCOMPARE(timer->focusDone(), done);  // counts, even if it never started
+            QCOMPARE(timer->type(), done < 4 ? "short" : "long");
+            QCOMPARE(timer->name(), done < 4 ? "Short break" : "Long break");
+            timer->skip();
+            QCOMPARE(timer->state(), "ready");
+        }
+        QCOMPARE(timer->focusDone(), 0);
+        QCOMPARE(timer->name(), "Focus");
+        QCOMPARE(timer->left(), 25 * 60);
+        QCOMPARE(started.size() + ended.size() + logged.size(), 0);
+    }
+
+    void skipsOnlyTheSessionThatJustEnded()
+    {
+        timer->start();
+        time = time.addSecs(25 * 60);
+        timer->skip();  // its time was already up
+        QCOMPARE(timer->type(), "short");
+        QCOMPARE(timer->focusDone(), 1);
+    }
+
+    void startsOver()
+    {
+        finish();
+        QVERIFY(timer->gum());
+        timer->skip();
+        QVERIFY(!timer->gum());
+        finish();
+        QCOMPARE(timer->focusDone(), 2);
+        timer->start();
+        timer->startOver();  // not while running
+        QCOMPARE(timer->state(), "running");
+        timer->reset();
+        QCOMPARE(timer->type(), "short");
+        QCOMPARE(timer->focusDone(), 2);
+        timer->setMinutes(9);
+        timer->startOver();
+        QCOMPARE(timer->data(), TimerData());
+        QCOMPARE(timer->left(), 25 * 60);
     }
 
     void runsAndEnds()

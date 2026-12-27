@@ -39,6 +39,10 @@ A window prototype (since replaced by the app) passed on the user's desktop the 
 - Q: How is the app closed? → A: With a × at the top right of the main view. It always asks "Quit the app?" first, with Stay preselected and a red Quit button. The settings close with a back arrow, so × only ever means quit.
 - Q: What does a click on the panel timer do? → A: It shows or hides the bunny. On Ubuntu's GNOME a single click always opens a menu, so there it is the first available menu entry, and a double click does it directly.
 
+### Session 2026-12-27
+
+- Q: Can a session be skipped, or the cycle started over, before a session is started? → A: Yes, with the same Skip and Reset, which until now did nothing while the timer was waiting. Skip goes to the next session, and a skipped focus session fills its square, because the widget can't know why it was skipped. Reset goes back to the first focus session of the cycle (FR-051).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Plan and track today's tasks (Priority: P1)
@@ -89,6 +93,11 @@ The user can name what they are about to do, and starts a focus timer (25 minute
 15. **Given** a focus session is running, **When** 10 seconds remain, **Then** the bubble shivers and the bunny squeezes its eyes shut until the pop.
 16. **Given** the timer is idle and the default focus length is 25 minutes, **When** the user clicks the clock, types 40 and presses Start, **Then** this session lasts 40 minutes and the next focus session is 25 minutes again.
 17. **Given** a short or long break is the current session, **When** the user looks at the bunny, **Then** it is drinking tea (short) or napping (long), without gum.
+18. **Given** a short or long break is ready but not started, **When** the user presses Skip, **Then** the next focus session is ready at once, and nothing is asked or logged.
+19. **Given** a focus session is ready but not started, **When** the user presses Skip, **Then** its square is filled, nothing is asked or logged, and a break is ready: a long one if four squares are now filled, otherwise a short one.
+20. **Given** at least one square is filled and a session is ready but not started, **When** the user presses Reset, **Then** "Start over?" appears with Go back preselected. Confirming empties the squares and makes the first focus session ready; Go back (or Escape) changes nothing.
+21. **Given** the first focus session of a cycle is ready with no square filled, **When** the user looks at Reset, **Then** it is not available, because there is nothing to start over.
+22. **Given** a break is running, **When** the user presses Reset twice, **Then** the first press makes the same break ready again and the second one asks "Start over?".
 
 ---
 
@@ -160,6 +169,9 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **Session ended while the screen was locked or the computer asleep**: the bubble is shown already popped, with the gum on the bunny's face and ear; the pop is not replayed.
 - **System set to reduce motion**: the bubble changes size and thickness without animation, does not shiver, and the pop is shown as a still image.
 - **Trying to start a session while the log prompt is open**: not possible; the question must be answered first (see Story 3).
+- **Skip or Reset while the popped gum is still on the bunny's face**: the gum goes away.
+- **Name or time typed for a session that is then skipped before it starts**: both are forgotten; the next session has its default name and length.
+- **Start chosen in the panel menu while "Start over?" is open**: the question closes, nothing is reset, and the waiting session starts.
 
 ## Requirements *(mandatory)*
 
@@ -185,10 +197,11 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **FR-013**: A session's name MUST default to its type ("Focus", "Short break" or "Long break") and be editable. An empty name MUST go back to the default.
 - **FR-014**: The timer MUST NOT start the next phase automatically; it MUST show the next phase ready and wait for the user.
 - **FR-015**: When a session ends, the widget MUST show a desktop notification and play its own sound (FR-050).
-- **FR-016**: Skip MUST, once confirmed where FR-041 requires it, end the current session and continue as if it had ended (log question if the log is on, then next phase). Reset MUST, once confirmed where FR-041 requires it, restart the current phase from its full length without a log prompt.
+- **FR-016**: While a session is running or paused, Skip MUST, once confirmed where FR-041 requires it, end the current session and continue as if it had ended (log question if the log is on, then next phase). Reset MUST, once confirmed where FR-041 requires it, restart the current phase from its full length without a log prompt.
 - **FR-017**: The timer and any pending log prompt MUST survive screen locking, sleep, crashes, and restarts of the computer or the desktop session, without losing time accuracy.
 - **FR-018**: The timer MUST be independent of the task list: sessions are not attached to tasks.
 - **FR-044**: The widget MUST show four small squares, filled for each focus session completed towards the next long break, with a tooltip that explains them.
+- **FR-051**: While a session is ready but not started, Skip MUST make the next session ready at once, without asking, logging or writing anything to the log file. A skipped focus session MUST fill its square, as one skipped after it started does, because the widget can't know why it was skipped; the fourth one leads to a long break. Skipping a long break MUST empty the squares, as finishing it does. Reset MUST start the cycle over: the first focus session ready with its default name and length, and all squares empty. It MUST first ask "Start over?" in the same pop-up as FR-041, with "Go back" preselected, and MUST NOT be available when no square is filled. Neither MUST change tasks or logged sessions, or start a session. A double click MUST NOT skip two sessions.
 
 - **FR-041**: During a focus session, running or paused, Skip and Reset MUST each show a confirmation pop-up inside the widget, with the list open or closed. The choice that changes nothing MUST be preselected ("Keep going", or "Go back" while paused), and a running timer MUST keep running until the user confirms. Pause and Resume, and Skip and Reset during breaks, MUST NOT ask for confirmation.
 
@@ -199,7 +212,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **FR-039**: Outside focus sessions (idle or break), the bunny MUST be shown without a bubble. The popped gum (FR-043) is not a bubble. The bunny MUST drink tea during short breaks and nap during long breaks; both are still images.
 - **FR-040**: The bunny MUST be decorative only: the remaining time and phase MUST also be shown as text, in the widget or, while the settings are open, in the panel/tray. Animations MUST respect the system's reduced-motion setting.
 - **FR-042**: The bubble and the bunny MUST signal that a focus session is close to its end. At full size the bubble MUST be slightly bigger than the bunny's face, and it MUST never cover the remaining time. The gum MUST become more see-through in steps: slightly from just over half of the session, and clearly from 80%, when the bunny's eyes also widen. In the last 10 seconds the gum MUST be at its thinnest, the bubble MUST shiver, and the bunny MUST squeeze its eyes shut. The bubble MUST NOT shiver at any other time, or while paused.
-- **FR-043**: After the pop, the gum MUST stay on the bunny's face and one ear until the log question is answered or, with the log off, until the next session starts.
+- **FR-043**: After the pop, the gum MUST stay on the bunny's face and one ear until the log question is answered or, with the log off, until the next session starts or the waiting one is skipped or reset.
 
 **Session logging**
 
@@ -281,6 +294,6 @@ Shows the content required by FR-025; the exact formatting is decided during pla
 - **Target desktops.** Primarily Linux desktops (GNOME and KDE Plasma on Wayland); other operating systems are welcome but not required for this version. The technology choice is made at planning time.
 - **Obsidian is optional.** The log is a normal text file; Obsidian is one way to read it.
 - **Smallest screen**: 768 pixels high, with at least 735 free for windows. At 75% the widget is then at its smallest.
-- **Deliberate deviations from the Pomodoro Technique**: the original technique does not allow pausing and does not count interrupted sessions. This widget allows pausing, and a skipped focus session can still be logged and counts towards the long break. The confirmation pop-up (FR-041) is there to discourage interruptions.
+- **Deliberate deviations from the Pomodoro Technique**: the original technique does not allow pausing and does not count interrupted sessions. This widget allows pausing, and a skipped focus session counts towards the long break, even if it never started, and can be logged if it did. A break can also be skipped before it starts (FR-051). The confirmation pop-up (FR-041) is there to discourage interruptions.
 - **The long-break interval is fixed** at every 4 focus sessions; only the three lengths are configurable.
 - **Out of scope for this version**: phases or other groups of tasks, planning tomorrow or any other day, calendar or history browsing, carry-over of tasks, filters, tags, priorities, task estimates, per-task pomodoro counters, links between sessions and tasks, interruption tracking, end-of-day summaries, adjustable opacity, other characters, character reactions beyond those in FR-037 to FR-043 (such as cheering when a task is done), opening at login, a view of logged sessions in the widget, editing the widget's sections outside the widget.

@@ -54,7 +54,7 @@
   </tr>
   <tr>
     <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/control-feet-dark.png"><img src="docs/images/readme/control-feet-light.png" width="216" alt="Skip and Reset, on the bunny's feet"></picture></td>
-    <td>Skip goes to the next session, Reset starts this one again. During focus, both ask first.</td>
+    <td>Skip goes to the next session, Reset starts this one again. During focus, both ask first. Before a session starts, Reset takes you back to the first focus.</td>
   </tr>
   <tr>
     <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/control-quit-dark.png"><img src="docs/images/readme/control-quit-light.png" width="32" alt="Cross"></picture></td>

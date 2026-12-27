@@ -172,6 +172,7 @@ Asked by the user after trying it (2026-12-26):
 - [X] T085 [US4] One layout for every line of the settings (`qml/SettingsPanel.qml`, `qml/controls/PixelChoice.qml`) and a larger panel icon (`assets/icons/panel.png`)
 - [X] T086 [US4] After trying version 0.1: drag up to the panel also after hiding (`src/desktop/BunnyWindow.cpp`), ticks in breaks (`src/desktop/Sounds.cpp`), a larger app icon (`tools/icons/make.py`)
 - [X] T087 [US1] The count of done tasks under the + button while the list is closed (`qml/Main.qml`)
+- [X] T088 [US2] Skip and Reset before a session starts (FR-051): `src/core/PomodoroTimer.h` and `.cpp`, `qml/Main.qml`, `qml/TimerPanel.qml`; tests in `tests/core/tst_timer.cpp` and `tests/qml/tst_timer.qml`
 
 **Checkpoint**: everything in the spec is built.
 

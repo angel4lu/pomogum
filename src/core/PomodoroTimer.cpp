@@ -116,9 +116,22 @@ void PomodoroTimer::pause()
 
 void PomodoroTimer::skip()
 {
+    const bool waiting = m_now.state == "ready";  // before check(): a session that ends right now isn't skipped twice
     check();
-    if (m_now.state == "running" || m_now.state == "paused")
+    if (waiting) {
+        count();
+        next(false);
+    } else if (m_now.state == "running" || m_now.state == "paused") {
         finish(false);
+    }
+}
+
+void PomodoroTimer::startOver()
+{
+    if (m_now.state != "ready")
+        return;
+    m_now = {};
+    update();
 }
 
 void PomodoroTimer::reset()
@@ -137,11 +150,17 @@ QString PomodoroTimer::nextType() const
     return m_now.type != "focus" ? "focus" : m_now.focusDone >= Cycle ? "long" : "short";
 }
 
-// The session is over, by itself (`full`) or with Skip. A skipped one counts for the squares too.
-void PomodoroTimer::finish(bool full)
+// Fills a square. A skipped focus session counts too, even if it never started.
+void PomodoroTimer::count()
 {
     if (m_now.type == "focus")
         m_now.focusDone = std::min(Cycle, m_now.focusDone + 1);
+}
+
+// The session is over, by itself (`full`) or with Skip.
+void PomodoroTimer::finish(bool full)
+{
+    count();
     const bool gum = full && m_now.type == "focus";
     if (!m_asks)
         return next(gum);

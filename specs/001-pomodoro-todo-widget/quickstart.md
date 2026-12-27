@@ -38,6 +38,7 @@ Use a copy of a file with your own notes in it as the log file.
 6. Pause: it pauses at once. Skip and Reset ask first, with "Keep going" preselected, and the time keeps running.
 7. Kill the app during a session (`pkill -9 pomogum`) and open it: the remaining time is right. Repeat with the computer asleep.
 8. Click the clock, set 40, start, then reset: the next focus session is back at the default.
+   Without starting, press Skip four times: focus, short break, focus, short break, with two squares filled. Press Reset: "Start over?" appears, and confirming empties the squares.
 
 ### Story 3: log question
 9. Log one session with a note and skip the next one. Only the first is in the file.

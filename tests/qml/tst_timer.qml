@@ -121,6 +121,69 @@ Item {
             compare(timer.type, "focus")
             compare(message(), "")
         }
+        function foot(label) {
+            const all = [], look = i => { if (i.text === label && i.bare) all.push(i); for (const c of i.children) look(c) }
+            look(main)
+            compare(all.length, 1)
+            return all[0]
+        }
+        function test_skipBeforeStarting() {
+            verify(!foot("Reset").enabled)       // nothing to start over
+            press("Skip")
+            compare(message(), "")
+            compare(timer.type, "short")
+            compare(timer.focusDone, 1)
+            compare(focused(), "Start")
+            press("Skip")
+            compare(timer.type, "focus")
+            compare(timer.focusDone, 1)
+            compare(timer.state, "ready")
+        }
+        function test_doubleClickSkipsOnce() {
+            const skip = foot("Skip")
+            mouseDoubleClickSequence(skip)
+            compare(timer.type, "short")
+            wait(600)                            // no longer part of the double click
+            mouseClick(skip)
+            compare(timer.type, "focus")
+            compare(timer.focusDone, 1)
+        }
+        function test_startOver() {
+            timer.skip()
+            press("Start")
+            press("Reset")                       // the break again
+            compare(timer.type, "short")
+            compare(timer.state, "ready")
+            compare(message(), "")
+            press("Reset")
+            compare(message(), "Start over?")
+            compare(focused(), "Go back")
+            keyClick(Qt.Key_Return)
+            compare(message(), "")
+            compare(timer.focusDone, 1)
+            press("Reset")
+            keyClick(Qt.Key_Escape)
+            compare(timer.focusDone, 1)
+            press("Reset")
+            timer.start()                        // from the panel menu
+            compare(main.ask, "")
+            timer.reset()
+            press("Reset")
+            press("Reset")
+            compare(timer.type, "focus")
+            compare(timer.focusDone, 0)
+            compare(focused(), "Start")
+            verify(!foot("Reset").enabled)
+        }
+        function test_quitKeepsTheSquares() {
+            timer.skip()
+            press("Quit")
+            keyClick(Qt.Key_Tab)
+            keyClick(Qt.Key_Return)
+            compare(fakeDesk.quits, 1)
+            compare(timer.focusDone, 1)
+            compare(timer.type, "short")
+        }
         function test_endClosesQuestions() {
             for (const ask of ["skip", "reset", "quit"]) {
                 timer.start()

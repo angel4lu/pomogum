@@ -36,3 +36,4 @@
 - The log prompt behaviour (FR-021) was confirmed on 2026-12-25: the user must answer before the next session can start. It now applies only when the log is on.
 - Reviewed again on 2026-12-25 after the final look was approved (design page 20): saving became optional, and sizes, settings, break faces and the quit question were added.
 - Validation passed on the first iteration after two small fixes: neutral example content in the illustrative file, and a measurable target for SC-008.
+- Reviewed again on 2026-12-27 after adding Skip and Reset for a session that hasn't started: all items still pass.

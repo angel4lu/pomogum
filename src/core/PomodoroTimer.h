@@ -76,8 +76,9 @@ public:
 
     Q_INVOKABLE void start();   // also resumes
     Q_INVOKABLE void pause();
-    Q_INVOKABLE void skip();
+    Q_INVOKABLE void skip();    // also a session that hasn't started
     Q_INVOKABLE void reset();   // same type, full length
+    Q_INVOKABLE void startOver();  // while ready: back to the first focus session, no squares filled
     Q_INVOKABLE void answer(bool log);  // the log question
     Q_INVOKABLE void check();   // also called every second: ends the session when its time is up
 
@@ -94,6 +95,7 @@ private:
     qint64 now() const { return m_clock().toMSecsSinceEpoch(); }
     qint64 length() const { return qint64(minutes()) * m_minuteMs; }
     qint64 remaining() const;
+    void count();
     void finish(bool full);
     void next(bool gum);
     void update();

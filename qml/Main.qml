@@ -12,7 +12,7 @@ Item {
 
     readonly property int u: Style.cell
     property string panel: settings.listOpen ? "list" : ""   // "", "list" or "settings"
-    property string ask: ""            // "", "skip", "reset", "quit", or "end" while the gum flies
+    property string ask: ""            // "", "skip", "reset", "over" (start over), "quit", or "end" while the gum flies
     property string before: ""         // where the settings go back to
     property bool sure: false          // "Skip without logging?"
     // what is asked right now; the log question comes from the timer, so it is back after a restart
@@ -146,7 +146,7 @@ Item {
             stay()
         else if (view === "log" || view === "sure")
             sure = !sure
-        else if (ask === "skip" || ask === "reset")
+        else if (["skip", "reset", "over"].includes(ask))
             answer(false)
         else if (panel === "settings")
             leaveSettings()
@@ -208,10 +208,11 @@ Item {
         bunny.burst = 0
         flying.start()
     }
-    // Skip and Reset: only a focus session asks first
+    // Skip and Reset: a focus session that has started asks first, and so does starting the cycle over
     function leaveSession(what: string) {
-        ask = what
-        if (timer.type === "focus")
+        const waiting = timer.state === "ready"
+        ask = waiting && what === "reset" ? "over" : what
+        if (waiting ? ask === "over" : timer.type === "focus")
             timerPanel.focusMain()
         else
             answer(true)
@@ -223,6 +224,8 @@ Item {
             timer.skip()
         else if (yes && what === "reset")
             timer.reset()
+        else if (yes && what === "over")
+            timer.startOver()
         timerPanel.focusMain()
     }
     Connections {
@@ -231,6 +234,10 @@ Item {
             main.ask = ""          // whatever was asked, the session is over
             if (type === "focus" && !late && !main.desk.reducedMotion)
                 main.pop()
+        }
+        function onStarted() {
+            if (main.ask === "over")   // started from the panel menu
+                main.ask = ""
         }
     }
 
@@ -250,7 +257,8 @@ Item {
         height: Style.px(44)
         y: (main.offsetY + 102 + Math.round(main.stretch)) * main.u - height / 2
         visible: main.view !== "settings"
-        enabled: main.timer.state !== "ready" && !main.asked
+        enabled: !main.asked
+        onDoubleClicked: {}      // a double click is one click, it must not skip two sessions
         underlined: hovered
     }
     Foot {
@@ -261,6 +269,7 @@ Item {
     Foot {
         x: (main.offsetX + 64 - 11) * main.u
         text: "Reset"
+        enabled: !main.asked && (main.timer.state !== "ready" || main.timer.focusDone > 0)
         onClicked: main.leaveSession("reset")
     }
 
