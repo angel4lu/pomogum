@@ -6,7 +6,7 @@
 #include <QPainter>
 #include <QWindow>
 
-// The app's logo with its ears closer to the gum, so it can be larger in a square.
+// The app's logo, a little rounder so it is taller in a square (tools/icons/make.py).
 QImage PanelTimer::picture(bool paused, int size)
 {
     static const QImage logo = [] {

@@ -24,18 +24,18 @@ private slots:
     }
     void fillsTheSquare()
     {
-        const QImage image = PanelTimer::picture(false, 40);
+        const QImage image = PanelTimer::picture(false, 46);
         int rows = 0;
         QSet<QRgb> colours;
-        for (int y = 0; y < 40; ++y) {
+        for (int y = 0; y < 46; ++y) {
             bool used = false;
-            for (int x = 0; x < 40; ++x) {
+            for (int x = 0; x < 46; ++x) {
                 colours << image.pixel(x, y);
                 used = used || qAlpha(image.pixel(x, y));
             }
             rows += used;
         }
-        QVERIFY(rows >= 36);          // it looked small beside other icons
+        QVERIFY(rows >= 40);          // it looked small beside other icons
         QCOMPARE(colours.size(), 6);  // nothing, line, white and three pinks: no blurred edges
     }
     void pausedIsGrey()
