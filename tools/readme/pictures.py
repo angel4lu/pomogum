@@ -177,8 +177,7 @@ def feet_alone(part, ink):
 
 
 # --- drawn pictures: title, buttons, labels
-logo = Image.open(ROOT + '/assets/icons/128x128/io.github.pomogum.Pomogum.png').convert('RGBA')
-logo = logo.crop(logo.getbbox())
+logo = bigger(Image.open(ROOT + '/tools/icons/logo.png').convert('RGBA'), 2)
 for look, c in LOOKS.items():
     word = text('Pomogum', c['word'], SILKSCREEN, 8)
     title = Image.new('RGBA', (logo.width + 28 + word.width, max(logo.height, word.height)))
