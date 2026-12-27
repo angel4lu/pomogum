@@ -23,6 +23,7 @@ rect() { value '(r=>[r.x,r.y,r.width,r.height].join(" "))(global.bunny().get_buf
 button() { shell_eval "global.mouse.notify_button(global.get_current_time()*1000,1,$1)" >/dev/null; }
 point() { shell_eval "(()=>{const r=global.bunny().get_buffer_rect(),c=r.width/118;global.mouse.notify_absolute_motion(global.get_current_time()*1000,r.x+c*$1,r.y+c*$2)})()" >/dev/null; sleep .1; }
 click() { point "$1" "$2"; button 1; sleep .05; button 0; sleep .3; }
+drag() { point 48 100; button 1; for _ in $(seq 12); do shell_eval "(()=>{const [x,y]=global.get_pointer();global.mouse.notify_absolute_motion(global.get_current_time()*1000,x,y+($1))})()" >/dev/null; sleep .05; done; button 0; sleep .8; }
 clicks() { grep -c click "$BUNNY_HOME/behind.log"; }
 top() { value 'global.display.sort_windows_by_stacking(global.get_window_actors().map(a=>a.meta_window)).at(-1).title'; }
 
@@ -66,6 +67,10 @@ check "the menu follows" "$(words | cut -d'|' -f2-)" "Show bunny|Pause|Quit"
 choose Pause; check "the menu pauses at once" "$(state)" paused
 check "and says so, with the time" "$(words | grep -cE '^Focus, 2[45]:[0-9]{2}, paused\|')" 1
 choose "Show bunny"; check "the menu shows it again, where it was" "$(shown) $(rect)" "shown $PLACE"
+TOP=$(value 'global.bunny().get_work_area_current_monitor().y')
+drag -60; read -r _ Y5 W5 _ <<<"$(rect)"
+check "and it can still be dragged up until the head touches the panel" $((Y5 + 14 * W5 / 118)) "$TOP"
+PLACE=$(rect)
 activate() { gdbus call --session --dest "$ITEM" --object-path /StatusNotifierItem --method org.kde.StatusNotifierItem.Activate 0 0 >/dev/null; sleep .8; }
 activate; check "a double click hides it" "$(shown)" hidden
 activate; check "and shows it again, where it was" "$(shown) $(rect)" "shown $PLACE"
@@ -100,7 +105,6 @@ exit $FAILED
 fi
 if [ "$2" = top ]; then
 # up against the panel: the head reaches it, not the empty part above
-drag() { point 48 100; button 1; for _ in $(seq 12); do shell_eval "(()=>{const [x,y]=global.get_pointer();global.mouse.notify_absolute_motion(global.get_current_time()*1000,x,y+($1))})()" >/dev/null; sleep .05; done; button 0; sleep .8; }
 PANEL=$(value 'global.bunny().get_work_area_current_monitor().y')
 drag -60
 read -r _ Y4 W4 _ <<<"$(rect)"

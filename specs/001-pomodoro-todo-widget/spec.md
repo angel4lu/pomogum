@@ -222,7 +222,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 
 - **FR-030**: The widget MUST stay above normal application windows and MUST NOT cover fullscreen applications.
 - **FR-031**: The widget MUST be a single window in the shape of the bunny, see-through around it, that contains the timer, the to-do list and the settings. The list MUST open and close, and the bunny's tummy MUST stretch to hold it. Clicks outside the bunny's outline MUST reach whatever is behind.
-- **FR-032**: The widget MUST be movable by dragging, up until its head touches the top panel, and MUST remember its position, size and whether the list was open between restarts.
+- **FR-032**: The widget MUST be movable by dragging, up until its head touches the top panel, also after it was hidden and shown again, and MUST remember its position, size and whether the list was open between restarts.
 - **FR-033**: The widget MUST offer light and dark appearances, following the system setting by default, with a manual override.
 - **FR-034**: The widget MUST show its logo in the system panel/tray, grey while a session is paused, with the remaining time in its menu and tooltip. (Changed 2026-12-26: the user first chose a bunny face over a number, which was too small to read, and then the logo.) Clicking it MUST show or hide the widget or, where the desktop always opens a menu on a click (such as Ubuntu's GNOME), open a menu whose first available entry does so; a double click MUST then do it directly.
 - **FR-035**: *Removed on 2026-12-26: no system-wide keyboard shortcuts in this version.*

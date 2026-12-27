@@ -238,6 +238,7 @@ bool BunnyWindow::event(QEvent *event)
 void BunnyWindow::showBunny()
 {
     show();
+    markHeadroom();  // Qt forgets it when the window was hidden
     raise();
     m_check.start();  // the desktop may put it elsewhere
 }
