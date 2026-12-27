@@ -20,7 +20,8 @@ Rationale: the file may hold personal notes that matter more than the widget.
 - The widget MUST NOT take keyboard focus unless the user opens it or acts on it.
 - Sessions MUST NOT start on their own.
 - Animation MUST be slow or brief, and MUST respect the system's reduced-motion setting.
-- Sound MUST be limited to the end of a session.
+- Sounds MUST be short and quiet, and the user MUST be able to turn them off. The tick MUST be off by
+  default.
 
 Rationale: a focus tool that distracts defeats its purpose.
 
@@ -87,4 +88,4 @@ Rationale: a timer or log that is sometimes wrong will not be used.
 - Every plan MUST check its design against these principles; any exception MUST be justified in the
   plan.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-25
+**Version**: 3.0.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
