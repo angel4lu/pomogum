@@ -33,8 +33,6 @@
 - **Your taste**: light, dark or like your system, several sizes, pixel sounds you can turn off, and an optional tick every second.
 - **Private**: no account, no internet, no tracking.
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/line-dark.png"><img src="docs/images/readme/line-light.png" width="132" alt=""></picture></p>
-
 ## How to use
 
 <table>
@@ -74,11 +72,23 @@ Drag the bunny to move it. The icon in the panel shows the time in its menu, and
 
 </details>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/line-dark.png"><img src="docs/images/readme/line-light.png" width="132" alt=""></picture></p>
-
 ## Install
 
-There is no file to download and open yet, so you build the app from its source code. On Ubuntu 26.04, install the tools first:
+On Ubuntu 26.04:
+
+1. Download the `.deb` file from the [latest release](../../releases/latest).
+2. Open it and choose Install. Or use a terminal, in the folder with the file:
+
+   ```bash
+   sudo apt install ./pomogum_*_amd64.deb
+   ```
+
+Pomogum is now in your apps. For a new version, do the same again: your settings stay.
+
+<details>
+<summary><strong>Build it yourself</strong></summary>
+
+For other systems, or to change the code. These are the tools on Ubuntu 26.04:
 
 ```bash
 sudo apt install cmake ninja-build g++ libxcb1-dev \
@@ -97,13 +107,15 @@ cmake --install build --prefix ~/.local
 
 Pomogum is now in your apps.
 
+</details>
+
 <details>
 <summary><strong>Where it works</strong></summary>
 
 | System | |
 |---|---|
-| Ubuntu 26.04 with GNOME 50 (Wayland) | Built and tested here |
-| Other Linux desktops with GNOME | Should work, not tested. The panel icon may need an extension such as AppIndicator |
+| Ubuntu 26.04 with GNOME 50 (Wayland) | Built and tested here. The `.deb` file is for Intel and AMD processors |
+| Other Linux desktops with GNOME | Build it yourself. Should work, not tested. The panel icon may need an extension such as AppIndicator |
 | KDE Plasma | Not tested yet |
 | Windows, macOS | Not yet |
 
@@ -117,7 +129,7 @@ It needs Qt 6.8 or newer, and XWayland, which most Wayland desktops include.
 This uses separate settings, so your own stay as they are:
 
 ```bash
-~/.local/bin/pomogum --test-profile /tmp/pomogum-test --minutes-as-seconds
+pomogum --test-profile /tmp/pomogum-test --minutes-as-seconds
 ```
 
 </details>
@@ -125,17 +137,15 @@ This uses separate settings, so your own stay as they are:
 <details>
 <summary><strong>Remove it</strong></summary>
 
-In the project folder:
-
 ```bash
-xargs rm < build/install_manifest.txt
+sudo apt remove pomogum
 ```
+
+If you built it yourself, run `xargs rm < build/install_manifest.txt` in the project folder instead.
 
 Your settings stay in `~/.config/pomogum` and `~/.local/state/pomogum`. Delete those two folders too if you don't want them any more. Your log file is never touched.
 
 </details>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/line-dark.png"><img src="docs/images/readme/line-light.png" width="132" alt=""></picture></p>
 
 ## The log file
 
@@ -155,8 +165,6 @@ The log is off until you connect a file in the settings. Pomogum adds one sectio
 ```
 
 Write anything you like outside those two marks, but don't edit between them. The exact format is in the [log file contract](specs/001-pomodoro-todo-widget/contracts/log-file.md).
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/line-dark.png"><img src="docs/images/readme/line-light.png" width="132" alt=""></picture></p>
 
 ## Credits
 

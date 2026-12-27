@@ -19,7 +19,7 @@ os.makedirs(OUT, exist_ok=True)
 
 FINE = 2                                   # real pixels per shown pixel
 KEY = (0, 255, 0)                          # the desktop behind the recorded app
-PINK, WHITE = (255, 157, 187), (255, 255, 255)
+PINK = (255, 157, 187)
 LOOKS = {                                  # the colours of the app: src/art/BunnyArt.cpp and qml/controls/Style.qml
     'light': dict(fur=(255, 255, 255), ink=(64, 57, 92), tint=(250, 221, 230), word=(64, 57, 92)),
     'dark': dict(fur=(198, 194, 203), ink=(58, 52, 80), tint=(217, 179, 192), word=(198, 194, 203)),
@@ -99,16 +99,6 @@ def label(left, right, look):
     return image
 
 
-def gum(look):
-    rows = ['..###..', '.#ppp#.', '#pwppp#', '#ppppp#', '#ppppp#', '.#ppp#.', '..###..']
-    image = Image.new('RGBA', (7, 7))
-    for y, row in enumerate(rows):
-        for x, letter in enumerate(row):
-            if letter != '.':
-                image.putpixel((x, y), {'#': LOOKS[look]['ink'], 'p': PINK, 'w': WHITE}[letter] + (255,))
-    return bigger(image, 4)
-
-
 def session(look):
     """Turns the recording into see-through pictures of one whole session, and says how long each one stays."""
     files = sorted(glob.glob(f'{WORK}/recording-{look}/*.png'))
@@ -186,7 +176,7 @@ def feet_alone(part, ink):
     return Image.fromarray(pixels)
 
 
-# --- drawn pictures: title, buttons, labels, the line of gum
+# --- drawn pictures: title, buttons, labels
 logo = Image.open(ROOT + '/assets/icons/128x128/io.github.pomogum.Pomogum.png').convert('RGBA')
 logo = logo.crop(logo.getbbox())
 for look, c in LOOKS.items():
@@ -201,10 +191,6 @@ for look, c in LOOKS.items():
     for name, left, right in [('linux', 'made for', 'Linux'), ('qt', 'built with', 'Qt 6'),
                               ('offline', 'internet', 'not needed'), ('licence', 'licence', 'MIT')]:
         save(label(left, right, look), f'label-{name}-{look}')
-    line = Image.new('RGBA', (132, 28))
-    for i in range(3):
-        line.alpha_composite(gum(look), (i * 52, 0))
-    save(line, f'line-{look}')
 
 # --- the bunny alone: the bubble shivers, pops, and the gum stays on its face
 for look in LOOKS:
