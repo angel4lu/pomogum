@@ -1,6 +1,6 @@
 # Feature Specification: Pomogum, a Focus Timer & Daily To-Do Desktop Widget
 
-**App name**: Pomogum, chosen by the user on 2026-12-26. It names the gum and not the bunny, because later versions may add other creatures. **Logo**: A2 of [round 3](../../docs/design/30-logo-name-round-3.html), a gum bubble in the shape of a bunny's head with tomato leaves.
+**App name**: Pomogum, chosen by the user on 2026-12-26. It names the gum and not the bunny, because later versions may add other creatures. **Logo**: A2 of round 3 (design page 30), a gum bubble in the shape of a bunny's head with tomato leaves.
 
 **Feature Branch**: `001-pomodoro-todo-widget`
 
@@ -12,7 +12,7 @@
 
 ## Approved Design
 
-The look and behaviour were approved on 2026-12-25: [Final look, version 10](../../docs/design/20-final-look-quit-button.html). Run `python3 docs/design/try-it.py` from the project folder to try it with a real test file. Earlier rounds are in `docs/design/` for reference only. Changed on 2026-12-26: phases were removed from this version. The list is now as in [Final list](../../docs/design/23-final-list.html), but with the count at the end and softer titles, as in option 3 of [Softer bold](../../docs/design/25-softer-bold.html); everything else is still as in version 10. Where the page and this spec differ, this spec wins.
+The look and behaviour were approved on 2026-12-25: Final look, version 10 (design page 20). The design pages are not part of this repository. Changed on 2026-12-26: phases were removed from this version. The list is now as in Final list (design page 23), but with the count at the end and softer titles, as in option 3 of Softer bold (design page 25); everything else is still as in version 10. Where the page and this spec differ, this spec wins.
 
 A window prototype (since replaced by the app) passed on the user's desktop the same day: always on top, see-through, clicks passing around the bunny, dragging, fullscreen and position.
 
@@ -26,7 +26,7 @@ A window prototype (since replaced by the app) passed on the user's desktop the 
 - Q: Can a focus session be paused when something interrupts it? → A: Yes, Pause and Skip stay available, but each asks for confirmation in a pop-up first, so that interrupting a session is a deliberate choice. (Changed on 2026-12-26: Pause no longer asks; Skip and Reset do.)
 - Q: Can the next session start while the log prompt is unanswered? → A: No; the prompt appears after every focus and break session, and the user must choose Log or Skip before the next one can start.
 - Q: Can the user plan tomorrow in the MVP? → A: No; the MVP has no Tomorrow feature. Everything in the widget belongs to today. (This replaces "lets the user plan tomorrow" in the original input above.)
-- Q: How does the bubblegum show that time is running out? → A: "Stretched thin" (option 3 of `docs/design/10-bubblegum-behaviour.html`): the bubble grows until it covers the bunny's whole face, the gum gets thinner until it is see-through, the bunny's eyes widen and finally squeeze shut, and the popped gum stays on its face and ear until the log prompt is answered. (This extends the earlier answer about the character.)
+- Q: How does the bubblegum show that time is running out? → A: "Stretched thin" (option 3 of design page 10): the bubble grows until it covers the bunny's whole face, the gum gets thinner until it is see-through, the bunny's eyes widen and finally squeeze shut, and the popped gum stays on its face and ear until the log prompt is answered. (This extends the earlier answer about the character.)
 - Q: Is saving to Obsidian required? → A: No. Saving is an optional feature called "Keep a log", off by default. The user connects any existing text or Markdown file, which may be in an Obsidian vault. On: today's tasks and logged sessions are saved in that file, and the log question is asked. Off: neither is saved, and nothing is asked. (This replaces "one file per day" and "the only place data is stored" in the original input, and limits the earlier answers about the log prompt to when the log is on.)
 - Q: Are sessions shown with the tasks? → A: No; logged sessions appear only in the log file.
 - Q: Can the time be changed for one session? → A: Yes; clicking the clock before starting changes that session only. The settings hold the defaults.
@@ -232,7 +232,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **FR-047**: The widget MUST offer every size from 60 to 150% (default 100) at which all bunny pixels are equally large, scaling everything together. Which ones these are depends on the screen, for example 63, 75, 88, 100 and 113%. A size MUST NOT be offered if the settings would not fit in the free screen height at that size.
 - **FR-048**: With the list open, the bunny MUST grow with its tasks up to 2.5 times its width or 95% of the free screen height, whichever is smaller. Beyond that, only the task list MUST scroll.
 - **FR-049**: The settings MUST offer a tick sound, off by default: one short "Pixel" tick per second, only while a focus session is running (not while paused, and not in breaks). (Added 2026-12-26.)
-- **FR-050**: The widget MUST play one short pixel sound, chosen by the user on 2026-12-26 from [Logo, sounds and names](../../docs/design/31-logo-sounds-names.html), when: a focus session reaches its full length ("Pop and plop", together with the pop), a break reaches its full length ("Wake-up"), a session starts ("Blip"; not on Resume), and a task is ticked off ("Bloop"; not when unticked). Skip and Reset MUST be silent. The settings MUST offer to turn all sounds off, on by default; the widget is then completely silent, the tick included.
+- **FR-050**: The widget MUST play one short pixel sound, chosen by the user on 2026-12-26 from Logo, sounds and names (design page 31), when: a focus session reaches its full length ("Pop and plop", together with the pop), a break reaches its full length ("Wake-up"), a session starts ("Blip"; not on Resume), and a task is ticked off ("Bloop"; not when unticked). Skip and Reset MUST be silent. The settings MUST offer to turn all sounds off, on by default; the widget is then completely silent, the tick included.
 
 ### Key Entities
 

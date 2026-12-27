@@ -3,7 +3,7 @@
 #include <QColor>
 #include <QImage>
 
-// The approved pixel drawing, ported from docs/design/20-final-look-quit-button.html.
+// The approved pixel drawing, ported from design page 20.
 // One image pixel is one bunny pixel. tests/art compares it with pictures from that page.
 namespace BunnyArt {
 

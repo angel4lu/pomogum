@@ -52,4 +52,4 @@ Use a copy of a file with your own notes in it as the log file.
 16. Leave a session running for 25 minutes: less than 1% processor (`pidstat -p $(pgrep pomogum) 60 25`), and it ends within 1 second of a clock.
 
 ### Look
-17. Compare every view with [the approved design](../../docs/design/20-final-look-quit-button.html) and [the final list](../../docs/design/25-softer-bold.html) (option 3), side by side, in light and dark.
+17. Compare every view with the approved design (design page 20) and the final list (design page 25) (option 3), side by side, in light and dark.

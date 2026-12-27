@@ -3,7 +3,14 @@
 __pycache__/
 # local only
 /.cache/
-/.claude/settings.local.json
+/.claude/
+/test_log.md
+/docs/design/
+# Spec Kit makes these files itself; only the project principles are ours
+/.specify/*
+!/.specify/memory/
+/.specify/memory/*
+!/.specify/memory/constitution.md
 # pictures by other people, used as inspiration: keep them out of anything that may be shared
 /docs/design inspo/
 /docs/similar solutions inspo/

@@ -6,7 +6,7 @@
 
 **Tests**: Included, because the constitution (Principle VI) requires them for the timer, the day change and the log file. Write each test before the code it checks, and see it fail first.
 
-**Design**: "The design page" means `docs/design/20-final-look-quit-button.html`. Every measure there is in bunny pixels (`--c` = 4 px at 100%). A story is done only after its views have been compared with that page (Principle IV).
+**Design**: "The design page" means design page 20. Every measure there is in bunny pixels (`--c` = 4 px at 100%). A story is done only after its views have been compared with that page (Principle IV).
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -28,7 +28,7 @@
 
 **Purpose**: the bunny, empty, on the desktop, in the right size.
 
-- [X] T005 [P] Write `tests/art/export-reference.mjs`, which saves reference images from the design page at one pixel per bunny pixel: plain face, glasses, tea, nap, bubble at 4, 50, 86 and 99.5%, burst, gum left on the face, and a stretched tummy, in light and dark; commit the images to `tests/art/reference/`
+- [X] T005 [P] Save reference images from the design page at one pixel per bunny pixel: plain face, glasses, tea, nap, bubble at 4, 50, 86 and 99.5%, burst, gum left on the face, and a stretched tummy, in light and dark; commit the images to `tests/art/reference/`
 - [X] T006 [P] Write `tests/art/tst_bunnyart.cpp`, comparing `BunnyArt` with every reference image, pixel by pixel
 - [X] T007 Port the drawing code of the design page to `src/art/BunnyArt.h` and `src/art/BunnyArt.cpp` until T006 passes
 - [X] T008 [P] Write `tests/desktop/tst_screenscale.cpp`: bunny pixel = `max(1, round(4 × size × scale))`, giving 5, 7, 8 and 10 at 167%; and a size is offered only if 245 bunny pixels fit the free screen height
@@ -130,14 +130,14 @@
 
 ## Change: one simple list (2026-12-26, asked by the user)
 
-Phases are removed from this version, so parts of T020, T022, T027–T029 no longer apply. The list is compared with `docs/design/23-final-list.html`.
+Phases are removed from this version, so parts of T020, T022, T027–T029 no longer apply. The list is compared with design page 23.
 
 - [X] T070 [US1] Remove phases from `src/core/DayData.h`, `Day.*` and `LogFormat.*`, and their tests; old sections with `#### ` lines are still read
 - [X] T071 [US1] Add a late session to an earlier day without rewriting the rest of its section, in `src/core/LogFormat.cpp` and `LogFile.cpp`
 - [X] T072 [US1] Replace `qml/PhaseGroup.qml` with one list in `qml/TaskList.qml`: an always ready line for a new task, and one count beside the date
 - [X] T073 [US1] Rewrite `tests/qml/tst_tasks.qml`, compare with the design page and update `design-review.md`
 
-- [X] T074 [US1] Move the count to the end of the list in `qml/TaskList.qml` and make titles softer in `qml/controls/PixelText.qml`, as in option 3 of `docs/design/25-softer-bold.html`
+- [X] T074 [US1] Move the count to the end of the list in `qml/TaskList.qml` and make titles softer in `qml/controls/PixelText.qml`, as in option 3 of design page 25
 - [X] T075 [US2] Pause at once, and ask before Reset as well as Skip during focus, in `qml/Main.qml` and `qml/TimerPanel.qml`
 
 ---
@@ -166,8 +166,8 @@ Asked by the user after trying it (2026-12-26):
 - [X] T079 [US4] Don't show the scroll bar while the tummy is still opening (`qml/Main.qml`)
 - [X] T080 [US4] Tick sound "Pixel" (FR-049): a tick box in `qml/SettingsPanel.qml`, played with Qt Multimedia from `src/desktop/`; the settings must still fit without a scroll bar
 - [X] T081 [US4] Panel icon: only the bunny face, grey while paused, the time in the menu (`src/desktop/PanelTimer.cpp`), as the user chose
-- [X] T082 [US4] Logo A2 of `docs/design/30-logo-name-round-3.html` in `assets/icons/`, and the name **Pomogum**: app id `io.github.pomogum.Pomogum`, program `pomogum`, folders, texts, README and spec
-- [X] T083 [US4] Pixel sounds (FR-050) in `src/desktop/Sounds.h` and `.cpp`, files in `assets/sounds/` made by `docs/design/31-sounds.py`; one line with "Sounds" and "Tick" in `qml/SettingsPanel.qml`; tests in `tests/desktop/tst_sounds.cpp`
+- [X] T082 [US4] Logo A2 of design page 30 in `assets/icons/`, and the name **Pomogum**: app id `io.github.pomogum.Pomogum`, program `pomogum`, folders, texts, README and spec
+- [X] T083 [US4] Pixel sounds (FR-050) in `src/desktop/Sounds.h` and `.cpp`, files in `assets/sounds/` made by `tools/sounds.py`; one line with "Sounds" and "Tick" in `qml/SettingsPanel.qml`; tests in `tests/desktop/tst_sounds.cpp`
 - [X] T084 [US4] The logo as the panel icon (`src/desktop/PanelTimer.cpp`), "Sounds" and "Tick" in the same columns as "System" and "Light" (`qml/SettingsPanel.qml`), and one tick per second in sped-up test sessions too (`src/desktop/Sounds.cpp`)
 - [X] T085 [US4] One layout for every line of the settings (`qml/SettingsPanel.qml`, `qml/controls/PixelChoice.qml`) and a larger panel icon (`assets/icons/panel.png`)
 

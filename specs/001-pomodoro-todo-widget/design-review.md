@@ -1,6 +1,6 @@
 # Design comparison
 
-The built app next to [the approved page](../../docs/design/20-final-look-quit-button.html), at the same size, with the same tasks.
+The built app next to the approved page (design page 20), at the same size, with the same tasks.
 
 ## Story 1: tasks and log (2026-12-25, light)
 
@@ -52,7 +52,7 @@ Not checked yet: starting with the shortcut while the question is open (quicksta
 
 ## Change: one simple list (2026-12-26, light)
 
-Compared with [the final list](../../docs/design/23-final-list.html), which replaces the list of version 10.
+Compared with the final list (design page 23), which replaces the list of version 10.
 
 | View | Result |
 |---|---|
@@ -68,7 +68,7 @@ Differences on purpose:
 
 ### Later the same day: count at the end, softer titles
 
-Compared with option 3 of [Softer bold](../../docs/design/25-softer-bold.html): the list, typing a task, all done and the settings are the same (Look comes with story 4). The title of the "missing file" message uses the same soft bold.
+Compared with option 3 of Softer bold (design page 25): the list, typing a task, all done and the settings are the same (Look comes with story 4). The title of the "missing file" message uses the same soft bold.
 
 ### Questions during a focus session (2026-12-26, asked by the user)
 
@@ -82,7 +82,7 @@ On purpose different from version 10: Pause happens at once. "Reset this session
 | Settings at 75% and 125%, light and dark | In proportion, everything visible, no scroll bar |
 | Main view in dark | The approved dimmed bunny |
 
-The panel icon first showed the minutes; the user chose a plain bunny face instead (option B of `docs/design/27-sound-icon-logo-name.html`).
+The panel icon first showed the minutes; the user chose a plain bunny face instead (option B of design page 27).
 
 Also checked in the invisible GNOME session: "System" follows the desktop at once; 150% isn't offered where the settings wouldn't fit, and is used when the screen's scale changes; place, size and open list after a restart; the panel menu; both shortcuts from another app, also after a restart; Ctrl+Alt+P with an open log question shows the question and starts nothing (quickstart check 10). The settings never scroll, tested with the log on, off, without a file and with a missing file. A running session used 0.16% of one processor core, measured for 25 seconds.
 
@@ -96,7 +96,7 @@ Fixed: the settings were sometimes cut off after a change of size (about 1 in 14
 
 ### Name, logo and sounds (2026-12-26)
 
-The app is called Pomogum, with logo A2. Sounds as chosen on [page 31](../../docs/design/31-logo-sounds-names.html): Pop 4, Break 2, Start 1, Task 2, and the Pixel tick.
+The app is called Pomogum, with logo A2. Sounds as chosen on page 31 (design page 31): Pop 4, Break 2, Start 1, Task 2, and the Pixel tick.
 
 Different from the picture on page 31, on purpose: the line with "Sounds" and "Tick" is in the part "Look and sound" instead of under its own title "Sound", and the space above the dividers in the settings is 14 px instead of 18. With its own title, the settings would no longer fit at 113% on the user's screen. While Sounds is off, Tick is dimmed.
 
