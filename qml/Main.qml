@@ -327,6 +327,26 @@ Item {
         onClicked: main.panel === "settings" ? main.leaveSettings() : main.open("list")
     }
 
+    // how many of today's tasks are done, while the list is closed; the open list has its own count
+    Rectangle {
+        objectName: "tasksDone"
+        readonly property var day: main.today.day
+        readonly property bool all: day.doneCount === day.taskCount
+        anchors.horizontalCenter: more.horizontalCenter
+        y: (main.offsetY + 81) * main.u
+        width: done.implicitWidth + 2 * main.u
+        height: 5 * main.u
+        visible: main.view === "" && day.taskCount > 0
+        color: all ? Style.pink : "transparent"
+        PixelText {
+            id: done
+            anchors.centerIn: parent
+            color: parent.all ? Style.pinkInk : Style.ink
+            text: parent.day.doneCount + "/" + parent.day.taskCount
+            Accessible.name: parent.day.doneCount + " of " + parent.day.taskCount + " tasks done"
+        }
+    }
+
     Flickable {
         id: content
         objectName: "content"

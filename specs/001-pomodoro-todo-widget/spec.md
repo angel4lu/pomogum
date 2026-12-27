@@ -174,7 +174,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **FR-005**: The list MUST end with an empty line that is always ready to type a new task in; Enter MUST add the task and leave the line ready for the next one.
 - **FR-006**: Users MUST be able to add, edit, delete and reorder tasks.
 - **FR-007**: Users MUST be able to mark a task done or not done. Marking it done MUST record the completion time; marking it not done MUST clear it.
-- **FR-008**: While there are tasks, the list MUST show one count (done/total) at the end of the list, on the line for a new task, and show it as complete when all tasks are done.
+- **FR-008**: While there are tasks, the list MUST show one count (done/total) at the end of the list, on the line for a new task, and show it as complete when all tasks are done. While the list is closed, the same count MUST be under the button that opens it. (Closed count added after the user tried version 0.1.)
 - **FR-010**: Unfinished tasks MUST NOT be carried over to the next day; each new day starts with an empty list. Logged sessions MUST NOT be listed with the tasks.
 - **FR-009**: The main view MUST have a × that quits the app. It MUST always ask "Quit the app?" first, with Stay preselected (Escape = Stay) and Quit in red, the only use of red. The question MUST say if a session will stop, and if tasks or changes will be lost because the log is off or its file can't be reached. The timer MUST keep running until Quit is pressed. Quitting from the panel/tray MUST ask the same question.
 

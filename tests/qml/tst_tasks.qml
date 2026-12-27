@@ -264,6 +264,20 @@ Item {
             keyClick(Qt.Key_Return)
             compare(fakeDesk.quits, 1)
         }
+        function test_countWhileClosed() {
+            const day = bench.today.day
+            verify(!item("tasksDone").visible)   // nothing to count
+            day.addTask("Read")
+            day.addTask("Write")
+            verify(item("tasksDone").visible)
+            compare(item("tasksDone").children[0].text, "0/2")
+            day.setDone(0, true)
+            compare(item("tasksDone").children[0].text, "1/2")
+            press("Show tasks")
+            verify(!item("tasksDone").visible)   // the open list shows it
+            press("Hide tasks")
+            verify(item("tasksDone").visible)
+        }
         function test_settings() {
             press("Show tasks")
             press("Settings")

@@ -170,6 +170,8 @@ Asked by the user after trying it (2026-12-26):
 - [X] T083 [US4] Pixel sounds (FR-050) in `src/desktop/Sounds.h` and `.cpp`, files in `assets/sounds/` made by `tools/sounds.py`; one line with "Sounds" and "Tick" in `qml/SettingsPanel.qml`; tests in `tests/desktop/tst_sounds.cpp`
 - [X] T084 [US4] The logo as the panel icon (`src/desktop/PanelTimer.cpp`), "Sounds" and "Tick" in the same columns as "System" and "Light" (`qml/SettingsPanel.qml`), and one tick per second in sped-up test sessions too (`src/desktop/Sounds.cpp`)
 - [X] T085 [US4] One layout for every line of the settings (`qml/SettingsPanel.qml`, `qml/controls/PixelChoice.qml`) and a larger panel icon (`assets/icons/panel.png`)
+- [X] T086 [US4] After trying version 0.1: drag up to the panel also after hiding (`src/desktop/BunnyWindow.cpp`), ticks in breaks (`src/desktop/Sounds.cpp`), a larger app icon (`tools/icons/make.py`)
+- [X] T087 [US1] The count of done tasks under the + button while the list is closed (`qml/Main.qml`)
 
 **Checkpoint**: everything in the spec is built.
 
