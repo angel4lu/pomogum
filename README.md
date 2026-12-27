@@ -164,7 +164,7 @@ The log is off until you connect a file in the settings. Pomogum adds one sectio
 <!-- /bunny 2026-12-25 -->
 ```
 
-Write anything you like outside those two marks, but don't edit between them. The exact format is in the [log file contract](specs/001-pomodoro-todo-widget/contracts/log-file.md).
+Write anything you like outside those two marks, but don't edit between them.
 
 ## Credits
 
@@ -175,18 +175,8 @@ Pomogum works with focus sessions and breaks, like the Pomodoro Technique®. It 
 The code is free to use under the [MIT licence](LICENSE).
 
 <details>
-<summary><strong>How it is made</strong></summary>
+<summary><strong>For developers</strong></summary>
 
-Qt 6, QML and C++. Run the tests with `ctest --test-dir build`. They include checks of the real window in an invisible GNOME session.
-
-The project follows [Spec Kit](https://github.com/github/spec-kit): first the text, then the design, then the code.
-
-| Document | Contents |
-|---|---|
-| [Feature spec](specs/001-pomodoro-todo-widget/spec.md) | What it does, and why |
-| [Plan](specs/001-pomodoro-todo-widget/plan.md) | Technology and structure |
-| [Quickstart](specs/001-pomodoro-todo-widget/quickstart.md) | How to check that everything works |
-| [Design review](specs/001-pomodoro-todo-widget/design-review.md) | The built app compared with the approved designs in `docs/design/` |
-| [Principles](.specify/memory/constitution.md) | The rules every change follows |
+Pomogum is made with Qt 6, QML and C++. After building it, run the tests with `ctest --test-dir build`. They include checks of the real window in an invisible GNOME session.
 
 </details>
