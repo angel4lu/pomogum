@@ -7,6 +7,7 @@ Column {
     required property var day
     property var edit: null            // {kind: "day" | "task", t}
     property Component notice: null
+    signal dismissed()                 // Escape in the new line: nothing is typed any more
 
     Accessible.role: Accessible.Pane
     Accessible.name: "Today’s tasks"
@@ -30,6 +31,14 @@ Column {
         keepEdit()
         edit = what
         Qt.callLater(() => what.kind === "day" ? dayEdit.begin() : rows.itemAt(what.t).beginEditing())
+    }
+    // Escape while the keyboard is outside the line being edited
+    function stopEdit(): bool {
+        if (!edit)
+            return false
+        keepEdit()
+        edit = null
+        return true
     }
     function closeTask(t: int) {
         edit = null
@@ -105,6 +114,7 @@ Column {
                     if (page.day.addTask(text))
                         newTask.text = ""
                 }
+                onDismissed: { page.stopEdit(); page.dismissed() }
             }
             // of all tasks; pink when everything is done
             Rectangle {

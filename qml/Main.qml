@@ -150,7 +150,7 @@ Item {
             answer(false)
         else if (panel === "settings")
             leaveSettings()
-        else
+        else if (!content.item?.stopEdit?.())
             event.accepted = false
     }
 
@@ -431,6 +431,7 @@ Item {
         id: listView
         TaskList {
             day: main.today.day
+            onDismissed: main.forceActiveFocus()     // so that the keys still arrive somewhere
             notice: ["missing", "unreadable"].includes(main.today.logState) ? noticeView : null
         }
     }

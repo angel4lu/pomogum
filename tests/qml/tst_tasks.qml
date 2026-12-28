@@ -64,6 +64,7 @@ Item {
         function type(words) { for (const c of words) keyClick(c) }
         function enter(words) { type(words); keyClick(Qt.Key_Return); wait(1) }
         function replace(words) { keyClick(Qt.Key_A, Qt.ControlModifier); enter(words) }
+        function replaceWithoutEnter(words) { keyClick(Qt.Key_A, Qt.ControlModifier); type(words) }
         function item(name) { return findChild(main, name) }
         function tasks() {
             const out = []
@@ -167,6 +168,38 @@ Item {
             keyClick(Qt.Key_Return)
             wait(1)
             compare(tasks(), "Read slowly, Write, Coffee")
+        }
+        function test_escapeStopsTheNewLine() {
+            fillDay()
+            for (const words of ["", "oops"]) {
+                go("New task")
+                type(words)
+                keyClick(Qt.Key_Escape)
+                verify(!item("newLine").activeFocus)
+                compare(item("newLine").text, "")
+                compare(tasks(), "Read, Write, Coffee")
+                type("x")                        // goes nowhere
+                compare(item("newLine").text, "")
+            }
+            go("Start")                          // the keyboard still works
+        }
+        function test_escapeOutsideTheEditor_data() {
+            return [{tag: "Done: Read"}, {tag: "New task"}, {tag: "Start"}]
+        }
+        function test_escapeOutsideTheEditor(data) {
+            fillDay()
+            press("Write")
+            replaceWithoutEnter("Write it all")
+            go(data.tag)
+            keyClick(Qt.Key_Escape)
+            compare(item("content").item.edit, null)
+            compare(tasks(), "Read, Write it all, Coffee")     // words typed elsewhere are kept
+            press("My day")
+            replaceWithoutEnter("Thesis")
+            go(data.tag)
+            keyClick(Qt.Key_Escape)
+            compare(item("content").item.edit, null)
+            compare(day.name, "Thesis")
         }
         function test_movingATask() {
             fillDay()

@@ -1,12 +1,13 @@
 import QtQuick
 import QtQuick.Templates as T
 
-// An empty line that is always ready: click it, type, Enter.
+// An empty line that is always ready: click it, type, Enter. Escape empties it and stops typing.
 Item {
     id: line
     property alias text: field.text
     property string label: ""
     signal accepted(string text)
+    signal dismissed()
 
     implicitHeight: Style.px(32)
 
@@ -54,9 +55,9 @@ Item {
         maximumLength: 300
         Accessible.name: line.label
         onAccepted: line.accepted(text)
-        Keys.onEscapePressed: event => {
-            event.accepted = text !== ""
+        Keys.onEscapePressed: {
             clear()
+            line.dismissed()
         }
         HoverHandler { cursorShape: Qt.IBeamCursor }
 
