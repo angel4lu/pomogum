@@ -46,6 +46,7 @@ A window prototype (since replaced by the app) passed on the user's desktop the 
 ### Session 2026-12-28
 
 - Q: Can the task list be used while the log question is open? → A: Yes. The question still comes by itself, but "Show tasks" opens the list in its place. "Log this session?" stays on the tummy, with an Answer button where Start is. Answer or "Hide tasks" brings the question back. The next session still can't start before the answer. (Design page 35.)
+- Q: What does Escape do while a task is being written? → A: It always stops the typing. In the line being typed in, the words are thrown away. If the keyboard is already elsewhere, the open line closes and its words are kept.
 
 ## User Scenarios & Testing *(mandatory)*
 
