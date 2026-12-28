@@ -6,6 +6,8 @@ Item {
     id: panel
     required property var timer
     property string ask: ""            // "", "skip", "reset", "over", "quit", "end", "log" or "sure"
+    property bool waits: false         // the log question waits while the list is used
+    signal answer()
     signal keepGoing()
     signal confirmed()
 
@@ -170,7 +172,7 @@ Item {
         }
 
         PixelText {
-            visible: panel.ask === "log" || panel.ask === "sure"
+            visible: !panel.waits && (panel.ask === "log" || panel.ask === "sure")
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             color: Style.mute
@@ -202,15 +204,15 @@ Item {
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
             spacing: Style.px(6)
-            visible: !["quit", "end", "log", "sure"].includes(panel.ask)
+            visible: panel.waits || !["quit", "end", "log", "sure"].includes(panel.ask)
             PixelButton {
                 id: main
                 objectName: "mainButton"
                 readonly property bool asking: ["skip", "reset", "over"].includes(panel.ask)
                 go: true
                 width: asking ? implicitWidth : Math.max(implicitWidth, Style.px(104))
-                text: asking ? (panel.timer.state !== "running" ? "Go back" : "Keep going") : panel.ready ? "Start" : panel.timer.state === "paused" ? "Resume" : "Pause"
-                onClicked: asking ? panel.keepGoing() : panel.go()
+                text: panel.waits ? "Answer" : asking ? (panel.timer.state !== "running" ? "Go back" : "Keep going") : panel.ready ? "Start" : panel.timer.state === "paused" ? "Resume" : "Pause"
+                onClicked: panel.waits ? panel.answer() : asking ? panel.keepGoing() : panel.go()
             }
             PixelButton {
                 visible: main.asking

@@ -43,6 +43,10 @@ A window prototype (since replaced by the app) passed on the user's desktop the 
 
 - Q: Can a session be skipped, or the cycle started over, before a session is started? → A: Yes, with the same Skip and Reset, which until now did nothing while the timer was waiting. Skip goes to the next session, and a skipped focus session fills its square, because the widget can't know why it was skipped. Reset goes back to the first focus session of the cycle (FR-051).
 
+### Session 2026-12-28
+
+- Q: Can the task list be used while the log question is open? → A: Yes. The question still comes by itself, but "Show tasks" opens the list in its place. "Log this session?" stays on the tummy, with an Answer button where Start is. Answer or "Hide tasks" brings the question back. The next session still can't start before the answer. (Design page 35.)
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Plan and track today's tasks (Priority: P1)
@@ -118,6 +122,7 @@ When "Keep a log" is on and a focus or break session ends (or is skipped), the w
 5. **Given** a session was paused for 10 minutes, **When** it is logged, **Then** the start and end times show the full real time span.
 6. **Given** the log prompt is open, **When** the screen is locked, or the widget is closed and opened again, **Then** the question is still there afterwards with the same session details.
 7. **Given** the log is off, **When** a session ends or is skipped, **Then** nothing is asked and the next session is ready to start.
+8. **Given** the log question is open, **When** the user presses "Show tasks", **Then** the list opens and can be used, with "Log this session?" and Answer on the tummy. Answer or "Hide tasks" returns to the question with the typed text kept.
 
 ---
 
@@ -216,7 +221,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 
 **Session logging**
 
-- **FR-019**: When the log is on and a session ends or is skipped, the widget MUST ask "Log this session?" with the editable session name, an optional note, and Log it and Skip it (Enter = Log it, Escape = Skip it). Skip it MUST ask "Skip without logging?" with Go back preselected.
+- **FR-019**: When the log is on and a session ends or is skipped, the widget MUST ask "Log this session?" with the editable session name, an optional note, and Log it and Skip it (Enter = Log it, Escape = Skip it). Skip it MUST ask "Skip without logging?" with Go back preselected. The question MUST NOT block the task list: the list can be opened in its place, and meanwhile the main view MUST keep showing that the question waits, with a button that returns to it. (Changed 2026-12-28.)
 - **FR-020**: Log it MUST add an entry with the session type, actual start time, actual end time, name and note to the section of the day the session started. A confirmed Skip it MUST write nothing.
 - **FR-021**: When the log is on, the question MUST appear after every focus and break session that ends or is skipped. The next session MUST NOT start until it is answered; it MUST NOT close or expire on its own while the log stays on. When the log is off, the question MUST NOT appear.
 - **FR-022**: Sessions MUST NOT record interruption reasons or pause counts; pauses and overruns are only visible through the start and end times.

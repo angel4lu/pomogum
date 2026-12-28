@@ -15,10 +15,12 @@ Item {
     property string ask: ""            // "", "skip", "reset", "over" (start over), "quit", or "end" while the gum flies
     property string before: ""         // where the settings go back to
     property bool sure: false          // "Skip without logging?"
+    property bool later: false         // the log question waits while the list is used
     // what is asked right now; the log question comes from the timer, so it is back after a restart
     readonly property string asked: ask === "quit" || ask === "end" ? ask
         : timer.state === "asking" ? (sure ? "sure" : "log") : ask
-    readonly property string view: ["quit", "log", "sure"].includes(asked) ? asked : panel
+    readonly property bool waits: later && panel === "list" && ["log", "sure"].includes(asked)
+    readonly property string view: ["quit", "log", "sure"].includes(asked) && !waits ? asked : panel
     readonly property int raised: view === "settings" ? 24 : 0   // the settings start higher, where the timer is
     readonly property int offsetX: 6
     readonly property int offsetY: 14
@@ -41,6 +43,18 @@ Item {
         if (what === "settings")
             before = panel
         panel = panel === what ? "" : what
+    }
+    // The list button. From the log question it always opens the list, also if that was open before the question came.
+    function toggleList() {
+        if (view === "log" || view === "sure") {
+            later = true
+            panel = "list"
+            sure = false
+        } else if (panel === "settings") {
+            leaveSettings()
+        } else {
+            open("list")
+        }
     }
     function leaveSettings() {
         panel = before
@@ -235,6 +249,10 @@ Item {
             if (type === "focus" && !late && !main.desk.reducedMotion)
                 main.pop()
         }
+        function onChanged() {
+            if (main.timer.state !== "asking")
+                main.later = false     // the next question comes by itself again
+        }
         function onStarted() {
             if (main.ask === "over")   // started from the panel menu
                 main.ask = ""
@@ -283,6 +301,8 @@ Item {
         visible: main.view !== "settings"
         timer: main.timer
         ask: main.asked
+        waits: main.waits
+        onAnswer: main.later = false
         onKeepGoing: main.answer(false)
         onConfirmed: main.answer(true)
     }
@@ -332,8 +352,8 @@ Item {
         background0: main.view === "list" ? Style.tint : Style.fur
         pixelIcon: main.view === "settings" ? "back" : main.view === "list" ? "minus" : "plus"
         text: main.view === "settings" ? "Back" : main.view === "list" ? "Hide tasks" : "Show tasks"
-        enabled: !["quit", "end", "log", "sure"].includes(main.asked)
-        onClicked: main.panel === "settings" ? main.leaveSettings() : main.open("list")
+        enabled: !["quit", "end"].includes(main.asked)
+        onClicked: main.toggleList()
     }
 
     // how many of today's tasks are done, while the list is closed; the open list has its own count

@@ -76,7 +76,7 @@ Item {
             compare(focused(), "Optional")
             verify(!item("mainButton").visible)
             verify(!item("gear").enabled)
-            verify(!item("more").enabled)
+            verify(item("more").enabled)
             type("two done")
             keyClick(Qt.Key_Tab, Qt.ShiftModifier)
             compare(item("logName").text, "Papers")
@@ -154,6 +154,76 @@ Item {
                 timer.skip()
                 timer.answer(false)
             }
+        }
+        function test_questionWaitsForTheList() {
+            bench.today.day.addTask("Read")
+            timer.name = "Papers"
+            end()
+            type("two done")
+            press("Show tasks")
+            compare(main.view, "list")
+            compare(message(), "Log this session?")
+            verify(!item("gear").enabled)
+            go("Done: Read")
+            keyClick(Qt.Key_Space)
+            go("New task")
+            type("Tea")
+            timer.start()                                   // also from the panel menu
+            compare(timer.state, "asking")
+            press("Answer")
+            compare(main.view, "log")
+            compare(focused(), "Optional")
+            compare(item("logNote").text, "two done")
+            keyClick(Qt.Key_Return)
+            wait(1)
+            verify(bench.read().includes("- 10:42-11:07 · Focus · Papers · two done\n"), bench.read())
+            verify(bench.read().includes("- [ ] Tea"), bench.read())
+            compare(bench.today.day.doneCount, 1)
+            compare(main.view, "list")
+            compare(focused(), "Start")
+            timer.start()
+            timer.skip()
+            wait(1)
+            compare(main.view, "log")                       // the next question comes by itself
+        }
+        function test_hidingTheListAsksAgain() {
+            for (const panel of ["", "list", "settings"]) {
+                main.panel = panel
+                wait(1)
+                end()
+                press("Show tasks")
+                compare(main.view, "list", "from " + panel)
+                press("Hide tasks")
+                compare(main.view, "log")
+                keyClick(Qt.Key_Return)
+                wait(1)
+                compare(main.view, "")
+                timer.skip()                                // the break
+            }
+        }
+        function test_listFromTheSecondQuestion() {
+            end()
+            press("Skip it")
+            compare(message(), "Skip without logging?")
+            press("Show tasks")
+            compare(message(), "Log this session?")
+            press("Answer")
+            compare(main.view, "log")
+        }
+        function test_quittingWhileTheQuestionWaits() {
+            end()
+            type("typed")
+            press("Show tasks")
+            press("Quit")
+            compare(main.view, "quit")
+            keyClick(Qt.Key_Escape)
+            wait(1)
+            compare(main.view, "list")
+            main.destroy()                                  // open it again
+            main = app.createObject(root)
+            wait(1)
+            compare(main.view, "log")
+            compare(item("logNote").text, "typed")
         }
         function test_typedTaskIsKept() {
             bench.today.day.addTask("Read")
