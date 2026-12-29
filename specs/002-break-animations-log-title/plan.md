@@ -39,11 +39,11 @@ All open questions were resolved in [research.md](research.md).
 | I. Notes Are Never Lost | Pass | The log file format and the way it is saved don't change. The typed note is still kept in the timer state. An old timer state with a name is read without losing its times or its note. |
 | II. Calm and Unobtrusive | Pass | Every loop has one slow pace (250 to 600 ms a step); a sip takes 1.2 seconds and comes at most every 6.7 seconds. With reduced motion nothing moves. Nothing takes the keyboard, and no sound is added. |
 | III. Simple MVP First | Pass | Only what the spec says, in the order of the stories. No new dependency. One new class (locked screen) is needed by FR-011 and FR-023; keeping the drawn body is needed by the 1% limit ([research.md](research.md), 6 and 7). |
-| IV. Design Before Build | Pass, one point open | Pages 36 and 37 were approved on 2026-12-29 and are named in the spec. One detail of page 37 was changed by this plan and needs the user's look: the blinking keeps the pace of the drips ([research.md](research.md), 3). Each story ends with a comparison against its page. The one new desktop behaviour (locked screen) is tried first, before anything is built on it, and has a harmless fallback. |
+| IV. Design Before Build | Pass | Pages 36 and 37 were approved on 2026-12-29 and are named in the spec. One detail of page 37 was changed by this plan, and the user agreed on the same day: the blinking keeps the pace of the drips ([research.md](research.md), 3). Each story ends with a comparison against its page. The one new desktop behaviour (locked screen) is tried first, before anything is built on it, and has a harmless fallback. |
 | V. Readable and Keyboard-Friendly | Pass | The time and the type stay as text. The cup level and the endings only repeat what the text says. The word under the clock leaves the keyboard order because it no longer does anything; every action is still possible with the keyboard. |
 | VI. A Trustworthy Pomodoro Timer | Pass | The timer's states and times don't change. The cup level follows the timer's own remaining time. Tests cover the timer without names, the saved state of older versions, and the log entry. |
 
-**After the design**: nothing changed in the table. The open point of principle IV stays until the user has seen page 37.
+**After the design**: nothing changed in the table, and no point is open.
 
 ## Project Structure
 
@@ -116,7 +116,6 @@ Each step ends with something that works, its tests, and a comparison with the a
 | The movement costs more than 1% | The body is kept and only the head is redrawn. Measured in step 2 and again at the end (quickstart, check 9). |
 | The window's outline changes with every Z | It is one small request to the desktop, 1.7 times a second. Measured with the long break in step 3. |
 | A sip starts late and the break ends in the middle of it | The ending shows the empty cup in any case, so nothing looks wrong. |
-| The user doesn't agree with the changed blinking on page 37 | The eyes get their own pace again and FR-004 is changed in the spec first. |
 | KDE Plasma can't be tested on this computer | As in the first feature: it counts as untested until someone runs the quickstart there. |
 
 ## Complexity Tracking

@@ -26,7 +26,7 @@
   | A look into the cup (after a short break) | 250 ms | 20 steps, 5 s |
   | Still drowsy (after a long break) | 400 ms | 15 steps, 6 s |
 
-- **Changed from the design page**: on page 37 the blinking had its own pace (250 ms) beside the drips (300 ms). In some seconds the picture then changed five or six times, more than FR-004 allows (four). The eyes now keep the pace of the drips: a blink lasts 300 ms instead of 250, and comes every 6 seconds instead of every 5. Page 37 was updated on 2026-12-29 to show this. **The user still has to look at it and agree.**
+- **Changed from the design page**: on page 37 the blinking had its own pace (250 ms) beside the drips (300 ms). In some seconds the picture then changed five or six times, more than FR-004 allows (four). The eyes now keep the pace of the drips: a blink lasts 300 ms instead of 250, and comes every 6 seconds instead of every 5. Page 37 was updated on 2026-12-29 to show this. The user agreed on 2026-12-29.
 - **Rationale**: One timer, one counter, and FR-004 holds in every second, not only on average.
 - **Alternatives**: Two timers (breaks FR-004 now and then). Dropping the blinking (the user chose option 5 because it has both).
 
