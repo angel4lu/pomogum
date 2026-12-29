@@ -22,6 +22,18 @@ private slots:
         }
     }
 
+    // the window ends there, so more would be cut off
+    void nothingReachesTheEdge()
+    {
+        for (int step = 0; step < 10; ++step) {
+            const QImage picture = draw(Light, {.mood = Mood::Nap, .step = step});
+            for (int x = 0; x < picture.width(); ++x)
+                QCOMPARE(qAlpha(picture.pixel(x, 0)), 0);
+            for (int y = 0; y < Top; ++y)
+                QCOMPARE(qAlpha(picture.pixel(picture.width() - 1, y)), 0);
+        }
+    }
+
     void matchesTheApprovedDesign_data()
     {
         QTest::addColumn<View>("view");
@@ -43,6 +55,10 @@ private slots:
             {"steamone", {.mood = Mood::Tea, .step = 3, .level = 3}},
             {"lift2", {.mood = Mood::Tea, .step = 0, .level = 2, .lift = 2}},
             {"lift5", {.mood = Mood::Tea, .step = 0, .level = 2, .lift = 5}},
+            {"snore0", {.mood = Mood::Nap, .step = 0}},
+            {"snore3", {.mood = Mood::Nap, .step = 3}},
+            {"snore6", {.mood = Mood::Nap, .step = 6}},
+            {"snore9", {.mood = Mood::Nap, .step = 9}},
             {"bubble04", bubble(.04)},
             {"bubble50", bubble(.5)},
             {"bubble60", bubble(.6)},

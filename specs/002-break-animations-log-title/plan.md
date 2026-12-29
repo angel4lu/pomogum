@@ -103,7 +103,7 @@ Each step ends with something that works, its tests, and a comparison with the a
 
 1. **Foundation**: try the locked-screen value by hand, then `seen`. The drawing learns `step`, `level` and `lift` and keeps the body; today's pictures stay the same pixel for pixel (existing tests). The step counter (`BunnyMotion`).
 2. **Story 1, short break**: steam, cup levels, sips. *Already usable.*
-3. **Story 2, long break**: dreaming.
+3. **Story 2, long break**: floating Zs.
 4. **Story 3, log question**: sessions without a name: timer, saved state, panel, notification, the word under the clock, the log question.
 5. **Story 4, endings**: `complete`, the three endings, repeating with the log on, one round with the log off.
 6. **Finish**: all checks in [quickstart.md](quickstart.md), a note in the first spec at the five places this feature changes, README pictures made again where they show something that changed, version 0.4.0.

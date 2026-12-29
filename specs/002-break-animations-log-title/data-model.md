@@ -51,7 +51,7 @@ The exact pixels are on design page 36 (breaks) and 37 (endings).
 | Loop | Pace | What the steps show |
 |---|---|---|
 | Steam | 400 ms, 10 steps | Wisps rise from the cup: two while `level` is under 3, one until it is 9, none with an empty cup |
-| Dreaming | 600 ms, 20 steps | Steps 0 to 9: Zs leave, grow and fade. Steps 10 to 19: two puffs, then a cloud with a tomato that bobs, then the puffs again |
+| Zs | 600 ms, 10 steps | Two Zs, 3 steps apart, leave, grow and fade |
 | Dripping and blinking | 300 ms | Drips, every 24 steps: head (grows, falls), ear (grows, falls), mouth (stretches, pulls back). Eyes, every 20 steps: one blink, one look up |
 | A look into the cup | 250 ms, 20 steps | Eyes open; steps 8 to 12 they look down; step 13 a blink |
 | Still drowsy | 400 ms, 15 steps | Eyes half open, lower, shut with a small z that rises, lower, half open |

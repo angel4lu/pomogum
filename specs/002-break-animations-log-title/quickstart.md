@@ -25,7 +25,7 @@ Open design page 36 (breaks, log question) and page 37 (endings) beside the widg
 3. Kill the app in the middle of the break (`pkill -9 pomogum`) and open it: the cup is as empty as the time says.
 
 ### Story 2: long break
-4. Start a long break: Zs leave, grow and fade, then a small cloud with a tomato comes and goes, about every 12 seconds. Click beside the Zs: the click reaches the window behind. Pause: today's two Zs, nothing moves.
+4. Start a long break: Zs leave, grow and fade, about every 6 seconds. Click beside the Zs: the click reaches the window behind. Pause: today's two Zs, nothing moves.
 
 ### Story 3: log question and the word under the clock
 5. Turn on "Keep a log". Before starting, press Tab through the widget: the word "Focus" never gets the keyboard. Click it: nothing happens. It looks as before, with its line. Clicking the clock still changes the time.

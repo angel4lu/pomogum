@@ -320,14 +320,37 @@ void steam(Canvas &g, const Look &c, int step, int wisps)
     }
 }
 
+// A Z of n by n pixels. A thin one is fading: every other pixel is missing.
+void zed(Canvas &g, const Look &c, int x, int y, int n, bool thin = false)
+{
+    const auto dot = [&](int i, int j) {
+        if (!thin || !((i + j) & 1))
+            g.set(i, j, 1, 1, c.line);
+    };
+    for (int i = 0; i < n; ++i) {
+        dot(x + i, y);
+        dot(x + i, y + n - 1);
+    }
+    for (int k = 1; k < n - 1; ++k)
+        dot(x + n - 1 - k, y + k);
+}
+
+// Zs float away, one after another. 10 steps.
+void floatingZs(Canvas &g, const Look &c, int step)
+{
+    struct Z { int x, y, n; };
+    constexpr Z rise[] = {{80, 10, 3}, {81, 8, 3}, {82, 5, 5}, {84, 1, 5}, {87, -3, 7}, {90, -7, 7}, {93, -11, 7}};
+    constexpr int stages = std::size(rise);
+    const int k = step % 10;
+    for (const int stage : {k, k - 3})
+        if (stage >= 0 && stage < stages)
+            zed(g, c, rise[stage].x, rise[stage].y, rise[stage].n, stage == stages - 1);
+}
+
 void snore(Canvas &g, const Look &c)
 {
-    for (const auto &[x, y, n] : {std::tuple{80, 8, 5}, std::tuple{88, -3, 7}}) {
-        g.set(x, y, n, 1, c.line);
-        g.set(x, y + n - 1, n, 1, c.line);
-        for (int k = 1; k < n - 1; ++k)
-            g.set(x + n - 1 - k, y + k, 1, 1, c.line);
-    }
+    zed(g, c, 80, 8, 5);
+    zed(g, c, 88, -3, 7);
 }
 
 Shape body(int stretch)
@@ -414,8 +437,12 @@ QImage draw(const Look &c, const View &v)
         teaCup(g, c, v.level, v.lift);
     if (v.mood == Mood::Tea && !v.lift && v.step >= 0 && v.level < 9)
         steam(g, c, v.step, v.level < 3 ? 2 : 1);
-    if (v.mood == Mood::Nap)
-        snore(g, c);
+    if (v.mood == Mood::Nap) {
+        if (v.step < 0)
+            snore(g, c);
+        else
+            floatingZs(g, c, v.step);
+    }
     return g.image;
 }
 

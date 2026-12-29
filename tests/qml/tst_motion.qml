@@ -162,6 +162,36 @@ Item {
             verify(bunny().glasses)
             tryCompare(bunny(), "step", 1, 600)
         }
+        function test_longBreak() {
+            for (let n = 0; n < 7; ++n)
+                timer.skip()
+            compare(timer.type, "long")
+            compare(bunny().mood, BunnyPicture.Nap)
+            verify(still())
+            timer.start()
+            compare(bunny().step, 0)
+            tryCompare(bunny(), "step", 1, 900)
+            findChild(main, "motion").count = 9
+            tryCompare(bunny(), "step", 0, 900)
+            bench.pass(60)
+            compare(bunny().lift, 0)
+            timer.pause()
+            verify(still())
+            timer.start()
+            fakeDesk.seen = false
+            verify(still())
+            fakeDesk.seen = true
+            compare(bunny().step, 0)
+            fakeDesk.reducedMotion = true
+            verify(still())
+            fakeDesk.reducedMotion = false
+            timer.reset()
+            verify(still())
+            timer.start()
+            timer.skip()
+            verify(still())
+            compare(bunny().mood, BunnyPicture.Plain)
+        }
         function test_focusStaysStill() {
             verify(still())
             timer.start()

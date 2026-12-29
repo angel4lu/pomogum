@@ -21,7 +21,7 @@
   | Loop | Pace | Length |
   |---|---|---|
   | Steam (short break) | 400 ms | 10 steps, 4 s |
-  | Dreaming (long break) | 600 ms | 20 steps, 12 s |
+  | Zs (long break) | 600 ms | 10 steps, 6 s |
   | Dripping and blinking (after focus) | 300 ms | drips 24 steps (7.2 s), eyes 20 steps (6 s) |
   | A look into the cup (after a short break) | 250 ms | 20 steps, 5 s |
   | Still drowsy (after a long break) | 400 ms | 15 steps, 6 s |
@@ -63,9 +63,9 @@
 
 ## 8. The window's outline
 
-- **Decision**: As today, the window's outline follows the picture. The Zs and the dream cloud are part of it while they are drawn.
+- **Decision**: As today, the window's outline follows the picture. The Zs are part of it while they are drawn.
 - **Rationale**: On X11 the outline also cuts the drawing, so what is outside can't be seen. Today's two Zs are already in it.
-- **Checked from the design**: everything stays inside the picture. The dream cloud, the biggest and highest part, ends 3 pixels before the right edge and 2 pixels below the top. A test checks that no step touches the edge.
+- **Checked from the design**: everything stays inside the picture. A test checks that no step touches the edge.
 
 ## 9. Sessions without a name
 

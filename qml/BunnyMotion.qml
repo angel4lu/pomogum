@@ -5,11 +5,13 @@ Item {
     id: motion
     property var timer: null
     property bool allowed: false       // the bunny is seen and may move
-    property string loop: !timer || timer.state !== "running" ? "" : timer.type === "short" ? "steam" : ""   // "" for none
+    property string loop: !timer || timer.state !== "running" ? "" : timer.type === "short" ? "steam"
+        : timer.type === "long" ? "snore" : ""   // "" for none
 
     readonly property var loops: ({
         // pace in ms, and how many pictures
-        steam: [400, 10]
+        steam: [400, 10],
+        snore: [600, 10]
     })
     readonly property string active: allowed ? loop : ""
     readonly property int step: active ? count : -1

@@ -13,7 +13,7 @@
 Approved by the user on 2026-12-29, from Break animations and the log title (design page 36). The design pages are not part of this repository.
 
 - **Short break**: option 5, Sip by sip.
-- **Long break**: option 5, Dreaming.
+- **Long break**: option 5, Dreaming, but only its Zs. The dream (the cloud with the tomato) was taken out on 2026-12-30, after trying the app.
 - **Log question**: option A, Only the note.
 
 One detail was changed after the choice: in Sip by sip, one wisp of steam stays until the cup is empty. In the first drawing the steam stopped halfway, and in a real break the bunny would then have stood still between two sips.
@@ -32,7 +32,7 @@ Everything else keeps the look approved for the first spec (`specs/001-pomodoro-
 
 - Q: Can a session still be named before it starts? → A: No. A session is always called by its type, on the starting screen and in the log question. The starting screen keeps its look, with the line under the word.
 - Q: How does the bunny move in a short break? → A: Sip by sip (option 5 of design page 36).
-- Q: How does the bunny move in a long break? → A: Dreaming (option 5).
+- Q: How does the bunny move in a long break? → A: Dreaming (option 5), later only its Zs, without the dream.
 - Q: How does the log question show the session? → A: Only the note (option A): the name field goes away.
 - Q: Should the bunny also move when a session ends? → A: Yes, for all three kinds of session: for example gum that drips after a focus session, and a bunny that tries to open its sleepy eyes after a long break. (This replaces "no end animation" in the first version of this spec.)
 - Q: What does the bunny do when a focus session, a short break and a long break end? → A: Dripping and blinking (option 5 of design page 37), A look into the cup (option 4) and Still drowsy (option 5).
@@ -112,7 +112,7 @@ When "Keep a log" is on and a session ends, the widget asks "Log this session?" 
 
 Today a focus session ends with a pop and gum that sticks, and a break ends with nothing: the bunny keeps holding its cup or keeps napping while the log question waits. Now each kind of session has its own small ending: the gum drips and the bunny blinks, the bunny looks into its empty cup, and the bunny is still drowsy after its nap. The ending repeats, calmly, for as long as the log question is open. Once the question is answered and the next session waits to be started, the bunny stands still again.
 
-**Why this priority**: It rounds off Stories 1 and 2 and needs them: the endings start from the empty cup and from the dream. The widget is complete without it.
+**Why this priority**: It rounds off Stories 1 and 2 and needs them: the endings start from the empty cup and from the nap. The widget is complete without it.
 
 **Independent Test**: Let a focus session, a short break and a long break each run to their end, once with the log on and once with it off, and check that each shows its ending, that it repeats until the log question is answered, and that the bunny then stands still. Skip a session and check that no ending is shown. Turn on reduced motion and check that nothing moves.
 
@@ -120,7 +120,7 @@ Today a focus session ends with a pop and gum that sticks, and a break ends with
 
 1. **Given** a focus session reaches its end, **When** the bubble has popped, **Then** the gum drips and the bunny blinks (FR-020), again and again, and the log question can be answered meanwhile.
 2. **Given** a short break reaches its end, **When** the bunny has taken its last sip, **Then** it opens its eyes and, now and then, looks down into the empty cup and blinks (FR-021).
-3. **Given** a long break reaches its end, **When** the user looks at the bunny, **Then** the dream is over and the bunny is drowsy: its eyes are half open, fall shut and open halfway again (FR-022).
+3. **Given** a long break reaches its end, **When** the user looks at the bunny, **Then** the Zs are over and the bunny is drowsy: its eyes are half open, fall shut and open halfway again (FR-022).
 4. **Given** the log is off, **When** a session reaches its end, **Then** its ending plays once, and after that the next session waits with a bunny that stands still.
 5. **Given** a session is skipped, **When** the log question or the next session appears, **Then** no ending is shown, as there is no pop today.
 6. **Given** an ending is playing, **When** the user logs or skips the session, or starts the next one, **Then** the ending stops at once, nothing has to be waited for, and the next session waits with a bunny that stands still.
@@ -137,7 +137,7 @@ Today a focus session ends with a pop and gum that sticks, and a break ends with
 - **A break is paused in the middle of a movement** (for example with the cup at the bunny's mouth): the bunny goes back to its resting picture at once.
 - **The widget comes back during a running break**, after a lock, sleep, crash or restart: the movement goes on. The cup is as full as the time that has really passed says.
 - **The reduced-motion setting is changed while a break runs**: it applies at once.
-- **A break of 1 minute or of 60 minutes**: the nine sips are spread over the whole break, whatever its length. The steam and the dream look the same at every length.
+- **A break of 1 minute or of 60 minutes**: the nine sips are spread over the whole break, whatever its length. The steam and the Zs look the same at every length.
 - **The widget is hidden from the panel during a break**: nothing is drawn; when it is shown again, the movement goes on.
 - **The settings are open during a break**: the bunny wears its glasses, as today, and the break keeps moving.
 - **Dark look**: the animations use the dark look's colours. Zs float outside the bunny, so on a dark wallpaper they are as hard to see as today's still Zs; this feature does not change that.
@@ -152,12 +152,12 @@ Today a focus session ends with a pop and gum that sticks, and a break ends with
 **Breaks that move**
 
 - **FR-001**: While a short break is running, the bunny's cup scene MUST move: steam rises from the cup, and nine times, spread evenly over the break, the bunny lifts the cup, drinks with pink cheeks and puts it down again. Each sip lowers the drink by one step, and the ninth empties the cup at the end of the break. Two wisps of steam rise at first, and one from the third sip on, until the cup is empty.
-- **FR-002**: While a long break is running, the bunny's nap MUST move: Zs leave the bunny, grow as they float up, and fade. Then two puffs and a small cloud with a tomato in it appear, the tomato bobs, and the dream goes away again. This repeats about every 12 seconds.
+- **FR-002**: While a long break is running, the bunny's nap MUST move: Zs leave the bunny one after another, grow as they float up, and fade. This repeats about every 6 seconds.
 - **FR-003**: The breaks MUST move only while they are running. A break that is ready but not started MUST show today's still picture: a full cup, or two Zs. A paused break MUST stand still in its resting picture: the cup held low, as full as it was and without steam, or two Zs.
 - **FR-004**: The movement MUST be calm. Only the cup, the steam, the bunny's face, the Zs and what floats beside them may move; the bunny's body, ears, feet and tail MUST NOT. A loop MUST NOT change the picture more than four times a second. One quicker movement, such as a sip, MUST be over within 2 seconds and MUST NOT come more often than once every 5 seconds.
 - **FR-005**: The movement MUST NOT cover the remaining time, the session's type, a button, or anything in the list or the settings, at any size.
 - **FR-006**: When the system is set to reduce motion, nothing in a break MUST move. The drink in the cup MUST still go down with the time, in its nine steps, without the cup being lifted. A long break then shows today's still picture.
-- **FR-007**: How full the cup is MUST show the share of the short break that has passed, without the paused time, also after a lock, sleep or restart, as the bubble does (FR-037 of the first spec). The steam and the dream may begin again at their start.
+- **FR-007**: How full the cup is MUST show the share of the short break that has passed, without the paused time, also after a lock, sleep or restart, as the bubble does (FR-037 of the first spec). The steam and the Zs may begin again at their start.
 - **FR-008**: The animations MUST be decoration only: the remaining time and the kind of session MUST still be shown as text, as today (FR-040 of the first spec).
 - **FR-009**: The animations MUST use only the colours that the break pictures already have, in the light and in the dark look.
 - **FR-010**: When a break is skipped or reset, its movement MUST stop at once. When it reaches its end, its ending follows (FR-021, FR-022).
@@ -168,7 +168,7 @@ Today a focus session ends with a pop and gum that sticks, and a break ends with
 
 - **FR-020**: After the bubble has popped at the end of a focus session, the gum on the bunny MUST drip: a drip grows on its head, lets go and falls; then one on its ear does the same; then the one at its mouth stretches and pulls back. Meanwhile the bunny MUST blink now and then, and look up at the gum on its head. One round of drips takes about 7 seconds.
 - **FR-021**: When a short break reaches its end, the bunny MUST open its eyes and keep holding the empty cup, and about every 5 seconds it MUST look down into the cup and blink.
-- **FR-022**: When a long break reaches its end, the dream MUST be over and the bunny MUST be drowsy: its eyes are half open, fall shut with one small z, and open halfway again, about every 6 seconds.
+- **FR-022**: When a long break reaches its end, the Zs MUST be over and the bunny MUST be drowsy: its eyes are half open, fall shut with one small z, and open halfway again, about every 6 seconds.
 - **FR-023**: An ending MUST be shown only when a session reaches its full length while the widget is shown. A skipped session MUST NOT have one. If the session ended while the screen was locked, the computer was asleep or the widget was hidden, the ending starts when the widget is seen again, if the log question is still open.
 - **FR-024**: An ending MUST NOT make the user wait: the log question appears as early as today, and answering it or starting the next session MUST stop the ending at once.
 - **FR-025**: An ending MUST repeat for as long as the log question is open, also while "Skip without logging?" is asked or the task list is used in its place. When the session is logged or skipped, the ending MUST stop and the next session waits with a bunny that stands still. With the log off there is no question, so the ending MUST play one round, at most 10 seconds; then the next session waits with a bunny that stands still (after a focus session, with the gum on it, as today).

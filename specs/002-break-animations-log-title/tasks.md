@@ -68,14 +68,14 @@
 
 ### Tests
 
-- [ ] T016 [P] [US2] Export from page 36 to `tests/art/reference/`, light and dark: dream steps 0, 3, 6, 9, 10, 11, 12, 14, 17 and 19. Add them to `tests/art/tst_bunnyart.cpp`, with a check that no step from 0 to 19 draws on the outermost pixels of the picture
-- [ ] T017 [P] [US2] Write in `tests/qml/tst_motion.qml`: a running long break counts 20 steps of 600 ms; ready, paused, hidden and reduced motion give step -1; Skip and Reset stop the movement at once
+- [X] T016 [P] [US2] Export from page 36 to `tests/art/reference/`, light and dark: dream steps 0, 3, 6, 9, 10, 11, 12, 14, 17 and 19. Add them to `tests/art/tst_bunnyart.cpp`, with a check that no step from 0 to 19 draws on the outermost pixels of the picture
+- [X] T017 [P] [US2] Write in `tests/qml/tst_motion.qml`: a running long break counts 20 steps of 600 ms; ready, paused, hidden and reduced motion give step -1; Skip and Reset stop the movement at once
 
 ### Implementation
 
-- [ ] T018 [US2] Draw the dream in `src/art/BunnyArt.cpp`, ported from `zed()`, `dream()` and the option "Dreaming" on page 36; step -1 stays today's two Zs. T016 passes
-- [ ] T019 [US2] Connect the long break in `qml/Main.qml`. T017 passes
-- [ ] T020 [US2] Compare with page 36, option 5, in the light and the dark look. Do check 4 of quickstart.md, also the click beside the Zs, and measure the processor (check 9, long break), because the window's outline changes with every Z
+- [X] T018 [US2] Draw the dream in `src/art/BunnyArt.cpp`, ported from `zed()`, `dream()` and the option "Dreaming" on page 36; step -1 stays today's two Zs. T016 passes
+- [X] T019 [US2] Connect the long break in `qml/Main.qml`. T017 passes
+- [X] T020 [US2] Compare with page 36, option 5, in the light and the dark look. Do check 4 of quickstart.md, also the click beside the Zs, and measure the processor (check 9, long break), because the window's outline changes with every Z
 
 **Checkpoint**: both breaks move.
 
@@ -167,3 +167,7 @@ Setup (T001-T002) ─► Foundation (T003-T009) ─► Story 1 ─► Story 2 �
 1. **First usable version**: Setup, Foundation and Story 1. Stop there and look at a real short break for a day if you like.
 2. Then Story 2, Story 3 and Story 4, one after the other. Each one leaves an app that works.
 3. Commit after each task or small group, in a state that builds and passes the tests.
+
+## After trying the app (2026-12-30)
+
+- [X] T041 [US2] Take the dream out of the long break, as the user asked: only the Zs move, 10 steps of 600 ms. This replaces the dream in T016, T017 and T018
