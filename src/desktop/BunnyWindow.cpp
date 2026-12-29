@@ -47,6 +47,8 @@ BunnyWindow::BunnyWindow(Settings *settings, Today *today, PomodoroTimer *timer,
     connect(settings, &Settings::changed, this, &BunnyWindow::applySize);
     connect(settings, &Settings::changed, this, &BunnyWindow::desktopChanged);  // the look
     connect(desktop, &DesktopSettings::changed, this, &BunnyWindow::desktopChanged);
+    connect(&m_lock, &ScreenLock::changed, this, &BunnyWindow::look);
+    connect(this, &QWindow::visibleChanged, this, &BunnyWindow::look);
     connect(this, &QWindow::screenChanged, this, &BunnyWindow::followScreen);
 
     followScreen();
@@ -80,6 +82,14 @@ void BunnyWindow::stepAside(bool fullscreen)
         lower();
     else
         raise();
+    look();
+}
+
+void BunnyWindow::look()
+{
+    const bool seen = isVisible() && !m_lock.locked() && !(m_watch && m_watch->fullscreen());
+    if (std::exchange(m_seen, seen) != seen)
+        emit seenChanged();
 }
 
 QRect BunnyWindow::freeArea() const

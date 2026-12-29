@@ -9,6 +9,11 @@ bunny_test(tst_settings core/tst_settings.cpp core)
 bunny_test(tst_bunnyart art/tst_bunnyart.cpp ui)
 target_compile_definitions(tst_bunnyart PRIVATE REFERENCE="${CMAKE_CURRENT_SOURCE_DIR}/art/reference")
 bunny_test(tst_screenscale desktop/tst_screenscale.cpp desktop)
+# with a login service of its own, on a private bus
+add_executable(tst_screenlock desktop/tst_screenlock.cpp)
+target_link_libraries(tst_screenlock PRIVATE desktop Qt6::Test)
+add_test(NAME tst_screenlock COMMAND dbus-run-session -- $<TARGET_FILE:tst_screenlock>)
+set_tests_properties(tst_screenlock PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
 bunny_test(tst_paneltimer desktop/tst_paneltimer.cpp desktop)
 bunny_test(tst_sounds desktop/tst_sounds.cpp desktop)
 # without a sound server, so the tests are never heard

@@ -70,6 +70,7 @@ qt_add_library(desktop STATIC
     src/desktop/FullscreenWatch.h src/desktop/FullscreenWatch.cpp
     src/desktop/Notifier.h src/desktop/Notifier.cpp
     src/desktop/PanelTimer.h src/desktop/PanelTimer.cpp
+    src/desktop/ScreenLock.h src/desktop/ScreenLock.cpp
     src/desktop/ScreenScale.h src/desktop/ScreenScale.cpp
     src/desktop/Sounds.h src/desktop/Sounds.cpp
 )

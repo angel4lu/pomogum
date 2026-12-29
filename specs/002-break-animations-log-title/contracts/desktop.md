@@ -6,7 +6,7 @@ Only the changes. Everything else is in the [contract of the first feature](../.
 
 | Feature | Interface | If it's missing |
 |---|---|---|
-| Locked screen | System bus, service `org.freedesktop.login1`, object `/org/freedesktop/login1/session/auto`, interface `org.freedesktop.login1.Session`: the property `LockedHint`, and `PropertiesChanged` to follow it | The screen counts as not locked: the bunny keeps moving behind the lock screen. Nothing else changes |
+| Locked screen | System bus, service `org.freedesktop.login1`, `GetSession("auto")` for the session's own path, there the interface `org.freedesktop.login1.Session`: the property `LockedHint`, and `PropertiesChanged` to follow it. (Changes are announced on the session's own path, not on `session/auto`) | The screen counts as not locked: the bunny keeps moving behind the lock screen. Nothing else changes |
 
 The app only reads this value. It is used for one thing: the bunny's loops stop while the screen is locked.
 
