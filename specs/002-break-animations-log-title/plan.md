@@ -74,7 +74,7 @@ src/
 │   └── Today.*          # the log entry's name is the type
 ├── desktop/
 │   ├── ScreenLock.*     # NEW: whether the screen is locked
-│   ├── BunnyWindow.*    # new: seen (shown and not locked)
+│   ├── BunnyWindow.*    # new: seen (shown, not locked, no fullscreen app)
 │   ├── PanelTimer.cpp   # shows the type
 │   └── Notifier.*       # shows the type
 ├── art/

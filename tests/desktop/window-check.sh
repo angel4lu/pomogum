@@ -25,7 +25,8 @@ point() { shell_eval "(()=>{const r=global.bunny().get_buffer_rect(),c=r.width/1
 click() { point "$1" "$2"; button 1; sleep .05; button 0; sleep .3; }
 drag() { point 48 100; button 1; for _ in $(seq 12); do shell_eval "(()=>{const [x,y]=global.get_pointer();global.mouse.notify_absolute_motion(global.get_current_time()*1000,x,y+($1))})()" >/dev/null; sleep .05; done; button 0; sleep .8; }
 clicks() { grep -c click "$BUNNY_HOME/behind.log"; }
-top() { value 'global.display.sort_windows_by_stacking(global.get_window_actors().map(a=>a.meta_window)).at(-1).title'; }
+# without the invisible helper windows
+top() { value 'global.display.sort_windows_by_stacking(global.get_window_actors().map(a=>a.meta_window)).filter(w=>!/watch/.test(w.title)).at(-1).title'; }
 
 python3 "$BUNNY_HOME/behind.py" >"$BUNNY_HOME/behind.log" 2>&1 & BEHIND=$!
 for _ in $(seq 30); do value 'global.display.focus_window?.title' | grep -q Behind && break; sleep .2; done
@@ -139,8 +140,18 @@ kill $BUNNY; wait $BUNNY 2>/dev/null
 "$APP" & BUNNY=$!; sleep 1.5
 check "it opens where it was, as large as it was, with the list open" "$(rect)" "$X2 $Y2 $W $H3"
 full() { shell_eval "(()=>{const w=global.get_window_actors().map(a=>a.meta_window).find(w=>w.title=='Behind');w.activate(global.get_current_time());w.$1();return 1})()" >/dev/null; sleep .8; }
-full make_fullscreen; check "a fullscreen window covers it" "$(top)" Behind
-full unmake_fullscreen; check "afterwards it is on top again" "$(top)" "Pomogum"
+settled() { # what is on top, and whether the bunny asks for it; a covered window may answer a second late
+    for _ in $(seq 15); do [ "$(top) $(above)" = "$1" ] && break; sleep .2; done
+    echo "$(top) $(above)"
+}
+above() { value 'global.bunny().is_above()?"yes":"no"'; }
+check "it asks to stay on top" "$(above)" yes
+full make_fullscreen; check "a fullscreen window covers it" "$(settled "Behind no")" "Behind no"
+full unmake_fullscreen; check "afterwards it is on top again" "$(settled "Pomogum yes")" "Pomogum yes"
+kill $BUNNY; wait $BUNNY 2>/dev/null
+full make_fullscreen; "$APP" & BUNNY=$!; sleep 1.5
+check "it also stays behind when it starts during a fullscreen app" "$(settled "Behind no")" "Behind no"
+full unmake_fullscreen; check "and comes to the top afterwards" "$(settled "Pomogum yes")" "Pomogum yes"
 set_scale 1; sleep 1.5
 check "150% fits when the desktop's scale changes" "$(rect | cut -d' ' -f3)" $((118 * 6))
 kill $BUNNY $BEHIND

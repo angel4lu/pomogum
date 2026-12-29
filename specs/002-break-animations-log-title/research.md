@@ -47,9 +47,10 @@
 
 ## 6. "Hidden" also means a locked screen
 
-- **Decision**: The loops stop while the bunny's window is hidden (Hide bunny, or stepping aside for a fullscreen app) and while the screen is locked. The lock is read from the login service (`org.freedesktop.login1`, the session's `LockedHint`), with Qt D-Bus, which the app already uses.
+- **Decision**: The loops stop while the bunny's window is hidden (Hide bunny) and while the screen is locked. The lock is read from the login service (`org.freedesktop.login1`, the session's `LockedHint`), with Qt D-Bus, which the app already uses.
 - **Rationale**: FR-011 says the animations cost nothing while the widget is hidden, and FR-023 names the locked screen. Without this the steam would be drawn behind the lock screen for the whole break.
 - **Checked here**: the property is there and says "not locked". That it changes when the screen is locked is **still to be checked by hand** (quickstart, check 10). GNOME and KDE both set it.
+- **Also behind a fullscreen app** (2026-12-30): the loops stop there too. GNOME makes a covered window that keeps drawing wait, so a moving bunny came back 0.3 to 1.7 seconds late after a fullscreen app. Now it takes 0.3 seconds at most. This needed the repaired check for fullscreen apps (two helper windows, see the desktop contract of 001): the earlier one gave false alarms, which would have stopped every animation.
 - **If it's missing**: the screen counts as not locked. The loops then run behind the lock screen, and nothing else changes.
 - **Alternatives**: `org.gnome.ScreenSaver` (GNOME only). `org.freedesktop.ScreenSaver` (not on GNOME). Not noticing the lock (breaks FR-011).
 

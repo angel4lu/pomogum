@@ -25,7 +25,7 @@ class BunnyWindow : public QQuickView
     Q_PROPERTY(bool dark READ dark NOTIFY desktopChanged)
     Q_PROPERTY(bool reducedMotion READ reducedMotion NOTIFY desktopChanged)
     Q_PROPERTY(bool byKeyboard READ byKeyboard NOTIFY byKeyboardChanged)  // whether to show the focus
-    Q_PROPERTY(bool seen READ seen NOTIFY seenChanged)  // shown, not behind a fullscreen app, and the screen isn't locked
+    Q_PROPERTY(bool seen READ seen NOTIFY seenChanged)  // shown, not locked, not behind a fullscreen app
 public:
     BunnyWindow(Settings *settings, Today *today, PomodoroTimer *timer, DesktopSettings *desktop);
     ~BunnyWindow() override;

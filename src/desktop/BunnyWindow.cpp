@@ -79,7 +79,7 @@ void BunnyWindow::stepAside(bool fullscreen)
 {
     setFlag(Qt::WindowStaysOnTopHint, !fullscreen);
     if (fullscreen)
-        lower();
+        m_watch->sendBack();
     else
         raise();
     look();

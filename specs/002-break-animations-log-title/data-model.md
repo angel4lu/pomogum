@@ -60,7 +60,7 @@ The exact pixels are on design page 36 (breaks) and 37 (endings).
 
 A loop counts its steps only while **all** of these are true. Otherwise the picture is the still one.
 
-1. The widget is seen: its window is shown and the screen isn't locked.
+1. The widget is seen: its window is shown, the screen isn't locked and no app is fullscreen on its screen.
 2. The system doesn't ask for reduced motion.
 3. For a break: the timer is running.
    For an ending: the log question is open for a complete session, or one round is playing (below). After a focus session it starts when the pop is over.
@@ -79,4 +79,4 @@ A loop starts at step 0 each time.
 
 | Value | Meaning |
 |---|---|
-| seen | **New.** The window is shown and the screen isn't locked ([contract](contracts/desktop.md)) |
+| seen | **New.** The window is shown, the screen isn't locked and no app is fullscreen ([contract](contracts/desktop.md)) |
