@@ -38,6 +38,7 @@ Everything else keeps the look approved for the first spec (`specs/001-pomodoro-
 - Q: What does the bunny do when a focus session, a short break and a long break end? → A: Dripping and blinking (option 5 of design page 37), A look into the cup (option 4) and Still drowsy (option 5).
 - Q: How long does an ending go on? → A: It repeats for as long as the log question is open, until the session is logged or skipped and the next session waits.
 - Q: When does the bunny stand still? → A: While a session waits to be started, while a session is paused, and when the system is set to reduce motion.
+- Q: What does the bunny show when a session ends with the log off and the system set to reduce motion? → A: What it shows today: the plain bunny after a break, the gum after a focus session. No still ending picture is shown for a few seconds.
 
 ## Changes to the first spec
 
@@ -171,7 +172,7 @@ Today a focus session ends with a pop and gum that sticks, and a break ends with
 - **FR-023**: An ending MUST be shown only when a session reaches its full length while the widget is shown. A skipped session MUST NOT have one. If the session ended while the screen was locked, the computer was asleep or the widget was hidden, the ending starts when the widget is seen again, if the log question is still open.
 - **FR-024**: An ending MUST NOT make the user wait: the log question appears as early as today, and answering it or starting the next session MUST stop the ending at once.
 - **FR-025**: An ending MUST repeat for as long as the log question is open, also while "Skip without logging?" is asked or the task list is used in its place. When the session is logged or skipped, the ending MUST stop and the next session waits with a bunny that stands still. With the log off there is no question, so the ending MUST play one round, at most 10 seconds; then the next session waits with a bunny that stands still (after a focus session, with the gum on it, as today).
-- **FR-026**: When the system is set to reduce motion, an ending MUST NOT move. The bunny then shows one still picture: the gum as it is today, open eyes above the empty cup, or half-open eyes.
+- **FR-026**: When the system is set to reduce motion, an ending MUST NOT move. The bunny then shows one still picture: the gum as it is today, open eyes above the empty cup, or half-open eyes. With the log off there is no question to show it beside, so the next session waits at once with the bunny of today: plain after a break, with the gum after a focus session.
 - **FR-027**: The limits for the breaks hold for the endings too: calm (FR-004), nothing covered (FR-005), decoration only (FR-008), no new colours (FR-009), the same low cost (FR-011). The endings add no sound.
 
 **When the bunny stands still**
