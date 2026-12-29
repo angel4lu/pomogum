@@ -174,6 +174,12 @@ Item {
         onActiveChanged: if (active) main.desk.startMove()
     }
 
+    BunnyMotion {
+        id: motion
+        objectName: "motion"
+        timer: main.timer
+        allowed: main.desk.seen && !main.desk.reducedMotion
+    }
     BunnyPicture {
         id: bunny
         cell: main.u
@@ -191,6 +197,9 @@ Item {
         lastSeconds: ending
         shiver: shivering.running ? shivering.side : 0
         burst: 1
+        step: motion.step
+        level: motion.level
+        lift: motion.lift
 
         Timer {
             id: shivering

@@ -178,7 +178,7 @@ void stack(Canvas &g, const QList<Part> &parts, const Look &look) { put(g, stack
 
 enum class Eyes { Normal, Wide, Shut, Tea, Nap };
 
-void face(Canvas &g, const Look &c, Eyes eyes)
+void face(Canvas &g, const Look &c, Eyes eyes, bool flush)
 {
     // nose and mouth
     g.both(46, 30, 2, 1, Pink);
@@ -207,7 +207,7 @@ void face(Canvas &g, const Look &c, Eyes eyes)
         for (const QRect &r : eyes == Eyes::Tea ? tea : nap)
             g.both(r.x(), r.y(), r.width(), r.height(), c.line);
     }
-    g.both(27, 33, 6, 3, c.tint);  // cheeks
+    g.both(27, 33, 6, 3, flush ? Pink : c.tint);  // cheeks
 }
 
 // thin: 0 to 3, how see-through the stretched gum has become
@@ -288,16 +288,36 @@ void glasses(Canvas &g, const Look &c)
     g.set(40, 23, 20, 1, c.line);
 }
 
-void teaCup(Canvas &g, const Look &c)
+// level: 0 is full, 9 is empty. lift: how far it is raised to the mouth.
+void teaCup(Canvas &g, const Look &c, int level, int lift)
 {
-    stack(g, {{.shape = egg(59, 43, 5, 4.5)}}, c);
-    g.set(58, 41, 3, 4, c.fur);
+    stack(g, {{.shape = egg(59, 43 - lift, 5, 4.5)}}, c);
+    g.set(58, 41 - lift, 3, 4, c.fur);
     Shape mug;
     for (int j = 38; j < 50; ++j)
-        mug << Row{j, j > 47 ? 43 : 42, j > 47 ? 56 : 57};
-    splat(g, c, mug);
-    g.set(43, 39, 14, 2, c.tint);
-    g.set(44, 42, 2, 4, White);
+        mug << Row{j - lift, j > 47 ? 43 : 42, j > 47 ? 56 : 57};
+    const Pixels pixels = stacked({{.shape = mug, .fill = Pink}}, c);
+    for (auto it = pixels.cbegin(); it != pixels.cend(); ++it) {
+        const int j = it.key().y() + lift;
+        const bool drunk = level >= 9 || j < 39 + level, top = j < 41 + level;
+        g.set(it.key().x(), it.key().y(), 1, 1, it.value() != Pink ? it.value() : drunk ? c.fur : top ? c.tint : Pink);
+    }
+    const int shine = std::max(42, 41 + level);
+    g.set(44, shine - lift, 2, 46 - shine, White);
+}
+
+// Soft wisps that leave the cup, wave their way up between nose and eyes, and thin out.
+void steam(Canvas &g, const Look &c, int step, int wisps)
+{
+    constexpr int low[] = {37, 37, 37, 36, 34, 32, 30, 28}, high[] = {36, 34, 32, 30, 28, 26, 25, 24}, wave[] = {0, 1, 1, 0, -1, -1};
+    for (int n = 0; n < wisps; ++n) {
+        const int p = (step + n * 5) % 10;
+        if (p > 7)
+            continue;
+        for (int y = low[p]; y >= high[p]; --y)
+            if (p < 6 || !(y & 1))
+                g.set((n ? 56 : 42) + wave[(y + step) % 6], y, 2, 1, c.tint);
+    }
 }
 
 void snore(Canvas &g, const Look &c)
@@ -375,7 +395,7 @@ QImage draw(const Look &c, const View &v)
         eyes = Eyes::Shut;
     else if (v.mood == Mood::Bubble && wide)
         eyes = Eyes::Wide;
-    face(g, c, eyes);
+    face(g, c, eyes, v.mood == Mood::Tea && v.lift);
 
     // the full bubble is a little wider than the face; its bottom edge stops above the clock
     constexpr int full = 34, floor = 58;
@@ -391,7 +411,9 @@ QImage draw(const Look &c, const View &v)
     if (v.glasses && v.mood != Mood::Bubble && v.mood != Mood::Popped)
         glasses(g, c);
     if (v.mood == Mood::Tea)
-        teaCup(g, c);
+        teaCup(g, c, v.level, v.lift);
+    if (v.mood == Mood::Tea && !v.lift && v.step >= 0 && v.level < 9)
+        steam(g, c, v.step, v.level < 3 ? 2 : 1);
     if (v.mood == Mood::Nap)
         snore(g, c);
     return g.image;

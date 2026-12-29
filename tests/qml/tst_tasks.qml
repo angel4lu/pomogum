@@ -20,6 +20,7 @@ Item {
         function stepSize(by) {}
         property bool reducedMotion: true
         property bool visible: true
+        property bool seen: true
         property int quits: 0
         property int choices: 0
         signal quitAsked()

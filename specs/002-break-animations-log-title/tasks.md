@@ -46,15 +46,15 @@
 
 ### Tests
 
-- [ ] T010 [P] [US1] Export from page 36 to `tests/art/reference/`, light and dark: the resting cup at levels 3, 6 and 9 without steam; steam steps 0, 3 and 6 with two wisps (level 0) and step 3 with one wisp (level 3); the cup lifted by 2 and by 5. Add them to `tests/art/tst_bunnyart.cpp`
-- [ ] T011 [P] [US1] Write in `tests/qml/tst_motion.qml`, with `bench.pass()`: sip *k* is due "2 seconds before *k* ninths of the break are over; 0 before the start, 9 at the end", for breaks of 1, 5 and 15 minutes; paused time doesn't count; after a jump over several sips the level is right at once and no sip plays; with reduced motion the level goes down, lift stays 0 and step stays -1; ready and paused give step -1; hidden (`seen` false) gives step -1; Skip and Reset stop the movement at once
+- [X] T010 [P] [US1] Export from page 36 to `tests/art/reference/`, light and dark: the resting cup at levels 3, 6 and 9 without steam; steam steps 0, 3 and 6 with two wisps (level 0) and step 3 with one wisp (level 3); the cup lifted by 2 and by 5. Add them to `tests/art/tst_bunnyart.cpp`
+- [X] T011 [P] [US1] Write in `tests/qml/tst_motion.qml`, with `bench.pass()`: sip *k* is due "2 seconds before *k* ninths of the break are over; 0 before the start, 9 at the end", for breaks of 1, 5 and 15 minutes; paused time doesn't count; after a jump over several sips the level is right at once and no sip plays; with reduced motion the level goes down, lift stays 0 and step stays -1; ready and paused give step -1; hidden (`seen` false) gives step -1; Skip and Reset stop the movement at once
 
 ### Implementation
 
-- [ ] T012 [US1] Draw the cup scene in `src/art/BunnyArt.cpp`, ported from `cup()` and `steam()` on page 36: the level, the lift with pink cheeks and no steam, two wisps while the level is under 3, one until it is 9, none with an empty cup. T010 passes
-- [ ] T013 [US1] Add the cup to `qml/BunnyMotion.qml`: the level that is due from the timer's remaining time, and the sip ("lift 2 for 150 ms, lift 5 for 900 ms, lift 2 for 150 ms, then lift 0 and `level` = `due`") only when exactly one new sip is due and the loop runs
-- [ ] T014 [US1] Connect it in `qml/Main.qml`: a running short break uses the steam loop, 10 steps of 400 ms; `seen`, `reducedMotion` and the timer's state decide whether it runs. Add `seen: true` to the fake desks in `tests/qml/*.qml`. T011 passes
-- [ ] T015 [US1] Compare with page 36, option 5, side by side in the light and the dark look, at the smallest and the biggest size and with the list and the settings open: no text or button is covered (FR-005). Do checks 1–3 of quickstart.md and measure the processor (check 9, short break)
+- [X] T012 [US1] Draw the cup scene in `src/art/BunnyArt.cpp`, ported from `cup()` and `steam()` on page 36: the level, the lift with pink cheeks and no steam, two wisps while the level is under 3, one until it is 9, none with an empty cup. T010 passes
+- [X] T013 [US1] Add the cup to `qml/BunnyMotion.qml`: the level that is due from the timer's remaining time, and the sip ("lift 2 for 150 ms, lift 5 for 900 ms, lift 2 for 150 ms, then lift 0 and `level` = `due`") only when exactly one new sip is due and the loop runs
+- [X] T014 [US1] Connect it in `qml/Main.qml`: a running short break uses the steam loop, 10 steps of 400 ms; `seen`, `reducedMotion` and the timer's state decide whether it runs. Add `seen: true` to the fake desks in `tests/qml/*.qml`. T011 passes
+- [X] T015 [US1] Compare with page 36, option 5, side by side in the light and the dark look, at the smallest and the biggest size and with the list and the settings open: no text or button is covered (FR-005). Do checks 1–3 of quickstart.md and measure the processor (check 9, short break)
 
 **Checkpoint**: short breaks move. Usable on its own.
 

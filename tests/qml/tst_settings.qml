@@ -23,6 +23,7 @@ Item {
         readonly property bool canShrink: step > 0
         property bool reducedMotion: true
         property bool visible: true
+        property bool seen: true
         property int room: 0
         signal quitAsked()
         signal fileChosen(string file)
