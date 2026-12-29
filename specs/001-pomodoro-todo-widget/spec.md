@@ -73,6 +73,8 @@ The user opens the widget and sees today's date and an optional name for the day
 
 ### User Story 2 - Run named focus and break timers (Priority: P2)
 
+*(Changed by [002](../002-break-animations-log-title/spec.md): sessions can no longer be named; and each has an ending on the bunny.)*
+
 The user can name what they are about to do, and starts a focus timer (25 minutes by default). While it runs, a bunny blows a bubblegum bubble that grows until the time is up and then pops. They can pause, resume, skip or reset it. When it ends they get a notification and sound, and the widget offers the next phase (a short or long break), which only starts when the user starts it. The timer works independently of the task list.
 
 **Why this priority**: The timer is the second half of the product. It is useful even without logging (Story 3).
@@ -107,6 +109,8 @@ The user can name what they are about to do, and starts a focus timer (25 minute
 ---
 
 ### User Story 3 - Decide whether each session is logged (Priority: P3)
+
+*(Changed by [002](../002-break-animations-log-title/spec.md): sessions can no longer be named; the log question only asks for the note.)*
 
 When "Keep a log" is on and a focus or break session ends (or is skipped), the widget asks "Log this session?". The user can edit the name, add an optional note, and press Log it, or press Skip it and confirm to log nothing. With the log off, nothing is asked. Logged sessions appear in the log file, under that day, as a chronological list with real start and end times, so overruns and pauses are visible from the times alone.
 
@@ -173,7 +177,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 - **Settings opened while a session ends**: if the log is on, the log question replaces the settings; if it is off, the settings stay open and the next session is ready.
 - **Timer lengths changed while a session runs**: the running session keeps its length; the new lengths apply from the next session.
 - **Session ended while the screen was locked or the computer asleep**: the bubble is shown already popped, with the gum on the bunny's face and ear; the pop is not replayed.
-- **System set to reduce motion**: the bubble changes size and thickness without animation, does not shiver, and the pop is shown as a still image.
+- **System set to reduce motion**: the bubble changes size and thickness without animation, does not shiver, and the pop is shown as a still image. *(Changed by [002](../002-break-animations-log-title/spec.md): this now also covers the breaks and the endings.)*
 - **Trying to start a session while the log prompt is open**: not possible; the question must be answered first (see Story 3).
 - **Skip or Reset while the popped gum is still on the bunny's face**: the gum goes away.
 - **Name or time typed for a session that is then skipped before it starts**: both are forgotten; the next session has its default name and length.
@@ -200,7 +204,7 @@ The widget floats above other windows. The bunny is see-through around its outli
 
 - **FR-011**: The timer MUST support focus, short break and long break phases, with a long break after every 4th focus session. Default lengths are 25, 5 and 15 minutes. The user MUST be able to change each length in whole minutes: focus 5–60, short break 1–15, long break 5–60. Changes apply from the next session. Before a session starts, clicking the clock MUST let the user change the length of that session only, within the same limits.
 - **FR-012**: The timer MUST support Start, Pause/Resume, Skip and Reset.
-- **FR-013**: A session's name MUST default to its type ("Focus", "Short break" or "Long break") and be editable. An empty name MUST go back to the default.
+- **FR-013**: A session's name MUST default to its type ("Focus", "Short break" or "Long break") and be editable. An empty name MUST go back to the default. *(Changed by [002](../002-break-animations-log-title/spec.md): a session is always called by its type and can't be named.)*
 - **FR-014**: The timer MUST NOT start the next phase automatically; it MUST show the next phase ready and wait for the user.
 - **FR-015**: When a session ends, the widget MUST show a desktop notification and play its own sound (FR-050).
 - **FR-016**: While a session is running or paused, Skip MUST, once confirmed where FR-041 requires it, end the current session and continue as if it had ended (log question if the log is on, then next phase). Reset MUST, once confirmed where FR-041 requires it, restart the current phase from its full length without a log prompt.
@@ -215,14 +219,14 @@ The widget floats above other windows. The bunny is see-through around its outli
 
 - **FR-037**: The widget MUST show a bunny blowing a bubblegum bubble. During a focus session the bubble's size MUST reflect the share of the session that has elapsed (paused time excluded, so the bubble stays still while paused), including after a lock, sleep or restart.
 - **FR-038**: When a focus session reaches its full length, the bubble MUST pop once. Reset MUST return it to its starting size, and Skip MUST remove it without a pop and without leaving gum on the bunny.
-- **FR-039**: Outside focus sessions (idle or break), the bunny MUST be shown without a bubble. The popped gum (FR-043) is not a bubble. The bunny MUST drink tea during short breaks and nap during long breaks; both are still images.
+- **FR-039**: Outside focus sessions (idle or break), the bunny MUST be shown without a bubble. The popped gum (FR-043) is not a bubble. The bunny MUST drink tea during short breaks and nap during long breaks; both are still images. *(Changed by [002](../002-break-animations-log-title/spec.md): they move while the break runs.)*
 - **FR-040**: The bunny MUST be decorative only: the remaining time and phase MUST also be shown as text, in the widget or, while the settings are open, in the panel/tray. Animations MUST respect the system's reduced-motion setting.
 - **FR-042**: The bubble and the bunny MUST signal that a focus session is close to its end. At full size the bubble MUST be slightly bigger than the bunny's face, and it MUST never cover the remaining time. The gum MUST become more see-through in steps: slightly from just over half of the session, and clearly from 80%, when the bunny's eyes also widen. In the last 10 seconds the gum MUST be at its thinnest, the bubble MUST shiver, and the bunny MUST squeeze its eyes shut. The bubble MUST NOT shiver at any other time, or while paused.
-- **FR-043**: After the pop, the gum MUST stay on the bunny's face and one ear until the log question is answered or, with the log off, until the next session starts or the waiting one is skipped or reset.
+- **FR-043**: After the pop, the gum MUST stay on the bunny's face and one ear until the log question is answered or, with the log off, until the next session starts or the waiting one is skipped or reset. *(Changed by [002](../002-break-animations-log-title/spec.md): each kind of session now has an ending; the gum drips.)*
 
 **Session logging**
 
-- **FR-019**: When the log is on and a session ends or is skipped, the widget MUST ask "Log this session?" with the editable session name, an optional note, and Log it and Skip it (Enter = Log it, Escape = Skip it). Skip it MUST ask "Skip without logging?" with Go back preselected. The question MUST NOT block the task list: the list can be opened in its place, and meanwhile the main view MUST keep showing that the question waits, with a button that returns to it. (Changed 2026-12-28.)
+- **FR-019**: When the log is on and a session ends or is skipped, the widget MUST ask "Log this session?" with the editable session name, an optional note, and Log it and Skip it (Enter = Log it, Escape = Skip it). Skip it MUST ask "Skip without logging?" with Go back preselected. The question MUST NOT block the task list: the list can be opened in its place, and meanwhile the main view MUST keep showing that the question waits, with a button that returns to it. (Changed 2026-12-28.) *(Changed by [002](../002-break-animations-log-title/spec.md): only the note can be typed.)*
 - **FR-020**: Log it MUST add an entry with the session type, actual start time, actual end time, name and note to the section of the day the session started. A confirmed Skip it MUST write nothing.
 - **FR-021**: When the log is on, the question MUST appear after every focus and break session that ends or is skipped. The next session MUST NOT start until it is answered; it MUST NOT close or expire on its own while the log stays on. When the log is off, the question MUST NOT appear.
 - **FR-022**: Sessions MUST NOT record interruption reasons or pause counts; pauses and overruns are only visible through the start and end times.

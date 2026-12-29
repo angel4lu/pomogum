@@ -59,7 +59,7 @@
 - **Measured here** (optimised build): drawing the whole bunny takes 1.0 ms with a closed tummy and 2.7 ms with the longest list. At 3.3 pictures a second that is 0.3% to 0.9% of one processor, before showing the picture. Too close to the 1% limit (FR-011).
 - **Decision**: The body (tummy, ears, feet, tail) is drawn once and kept. A step draws only what is on the head on a copy of it. A step that looks the same as the one before draws nothing.
 - **Rationale**: The design pages work this way too (body below, face above), and the result is the same picture (see 2). Only the head ever moves (FR-004).
-- **Measured again** in the finished app (quickstart, check 9).
+- **Measured in the finished app** (2026-12-29, invisible desktop on this computer, with its AMD graphics): 0.5 to 0.9% of one processor in a short break, 0.5% in a long break, 0.5 to 0.85% for the endings, under 0.1% while hidden, 0 while a session waits. One measurement of 12 seconds gave 1.0%. The bunny's own drawing is under 0.1 ms a picture; nearly all the rest is Qt showing a new picture.
 
 ## 8. The window's outline
 

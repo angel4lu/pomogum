@@ -136,9 +136,9 @@
 ## Phase 7: Finish
 
 - [ ] T037 Do checks 10–12 of `specs/002-break-animations-log-title/quickstart.md`: locked and hidden, reduced motion, and a whole focus session as before
-- [ ] T038 [P] Add a short note at the five places of `specs/001-pomodoro-todo-widget/spec.md` that this feature changes (spec.md, "Changes to the first spec"), pointing to feature 002; do the same for the panel and notification texts in `specs/001-pomodoro-todo-widget/contracts/desktop.md`
-- [ ] T039 [P] Look through `README.md` and `docs/images/readme/` for texts and pictures that show the name field or say that breaks stand still; make those pictures again with `tools/readme/make.sh`
-- [ ] T040 Run every test once more with `ctest --test-dir build --output-on-failure`, then set the version to 0.4.0 in `CMakeLists.txt`
+- [X] T038 [P] Add a short note at the five places of `specs/001-pomodoro-todo-widget/spec.md` that this feature changes (spec.md, "Changes to the first spec"), pointing to feature 002; do the same for the panel and notification texts in `specs/001-pomodoro-todo-widget/contracts/desktop.md`
+- [X] T039 [P] Look through `README.md` and `docs/images/readme/` for texts and pictures that show the name field or say that breaks stand still; make those pictures again with `tools/readme/make.sh`
+- [X] T040 Run every test once more with `ctest --test-dir build --output-on-failure`, then set the version to 0.4.0 in `CMakeLists.txt`
 
 ---
 

@@ -15,7 +15,7 @@ App id: `io.github.pomogum.Pomogum` (also the name of the `.desktop` file). Only
 ## Panel icon
 
 - Shows the logo, grey while a session is paused. The remaining time is the first line of the menu, and the tooltip.
-- Menu: the session name and exact time (not clickable), Show bunny or Hide bunny, Start / Pause / Resume, Quit.
+- Menu: the session's type and exact time (not clickable), Show bunny or Hide bunny, Start / Pause / Resume, Quit.
 - Double click on GNOME, or single click on KDE, shows or hides the bunny.
 - Quit shows the bunny with "Quit the app?".
 
@@ -23,7 +23,7 @@ App id: `io.github.pomogum.Pomogum` (also the name of the `.desktop` file). Only
 
 | End of | Title | Text |
 |---|---|---|
-| Focus | Time's up! | "Key papers" is done. Next: short break. |
+| Focus | Time's up! | "Focus" is done. Next: short break. |
 | Break | Break's over | Ready for the next focus session. |
 
 Clicking it shows the bunny. A session that ended while the computer slept gives one notification on waking.
