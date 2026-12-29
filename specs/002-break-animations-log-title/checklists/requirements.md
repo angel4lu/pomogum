@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -32,7 +32,6 @@
 ## Notes
 
 - Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`
-- Validation run 1 (2026-12-29): 15 of 16 items pass.
-- Open: three [NEEDS CLARIFICATION] markers remain on purpose, in FR-001, FR-002 and FR-014. Each is a design choice that only the user can make: the short-break animation, the long-break animation and the layout of the log question. The five options for each are on design page 36 (`docs/design/36-break-animations-log-title.html`, kept outside the repository). The project's constitution (IV. Design Before Build) requires this approval before planning.
-- FR-001, FR-002 and FR-014 are testable once the choices are recorded; the other requirements (FR-003 to FR-013, FR-015 to FR-019) hold for every option.
+- Validation run 1 (2026-12-29): 15 of 16 items passed; three design choices were open.
+- Validation run 2 (2026-12-29): all 16 items pass. The user chose the short break, the long break and the log question, and they are recorded in FR-001, FR-002 and FR-014.
 - SC-005 names a share of the processor. It repeats SC-008 of the first spec, which the user already accepted as a user-facing limit ("does not noticeably slow the computer").

@@ -10,7 +10,13 @@
 
 ## Design
 
-Not approved yet. Break animations and the log title (design page 36) shows five options for each of the three parts of this feature, beside the way each part is today: the short break, the long break, and the log question. The design pages are not part of this repository. The user's three choices will be recorded here, and the three open points below will then be closed. Nothing is built before that.
+Approved by the user on 2026-12-29, from Break animations and the log title (design page 36). The design pages are not part of this repository.
+
+- **Short break**: option 5, Sip by sip.
+- **Long break**: option 5, Dreaming.
+- **Log question**: option A, Only the note.
+
+One detail was changed after the choice: in Sip by sip, one wisp of steam stays until the cup is empty. In the first drawing the steam stopped halfway, and in a real break the bunny would then have stood still between two sips.
 
 Everything else keeps the look approved for the first spec (`specs/001-pomodoro-todo-widget/spec.md`). Where the page and this spec differ, this spec wins.
 
@@ -19,6 +25,9 @@ Everything else keeps the look approved for the first spec (`specs/001-pomodoro-
 ### Session 2026-12-29
 
 - Q: Can a session still be named before it starts? → A: No. A session is always called by its type, on the starting screen and in the log question. The starting screen keeps its look, with the line under the word.
+- Q: How does the bunny move in a short break? → A: Sip by sip (option 5 of design page 36).
+- Q: How does the bunny move in a long break? → A: Dreaming (option 5).
+- Q: How does the log question show the session? → A: Only the note (option A): the name field goes away.
 
 ## Changes to the first spec
 
@@ -39,15 +48,15 @@ During a focus session the bunny's bubble grows, so one look at the bunny says t
 
 **Why this priority**: It is the user's main wish, and short breaks are the most common break: three of every four.
 
-**Independent Test**: Start a short break and watch the bunny for 30 seconds: the cup scene moves in the chosen way and the clock stays readable. Pause, and check that nothing moves. Turn on the system's reduced-motion setting and check that nothing moves at all.
+**Independent Test**: Start a short break and watch the bunny for 30 seconds: the cup scene moves as approved and the clock stays readable. Pause, and check that nothing moves. Turn on the system's reduced-motion setting and check that only the drink goes down, step by step.
 
 **Acceptance Scenarios**:
 
-1. **Given** a short break is running, **When** the user looks at the bunny, **Then** the cup scene moves in the chosen way (FR-001), and the remaining time is fully readable below it.
+1. **Given** a short break is running, **When** the user looks at the bunny, **Then** the cup scene moves as approved (FR-001), and the remaining time is fully readable below it.
 2. **Given** a short break is ready but not started, **When** the user looks at the bunny, **Then** it holds its full cup without moving, as today.
 3. **Given** a short break is running, **When** the user pauses it, **Then** the movement stops at once and the bunny holds its cup still. Resume starts the movement again.
 4. **Given** a short break is running, **When** it ends, or the user presses Skip or Reset, **Then** the movement stops at once and the widget continues as it does today.
-5. **Given** the system is set to reduce motion, **When** a short break runs, **Then** nothing moves.
+5. **Given** the system is set to reduce motion, **When** a short break runs, **Then** nothing moves; the drink only goes down step by step.
 6. **Given** a short break is running, **When** the user opens the list or the settings, **Then** the cup scene keeps moving in the same way, and no word or button is covered.
 
 ---
@@ -58,11 +67,11 @@ During a long break the bunny naps under two Zs that stand still. Now the Zs mov
 
 **Why this priority**: It is the same wish for the other break. A long break comes once every four focus sessions, so it is seen less often than the short one.
 
-**Independent Test**: Reach a long break (for example by skipping four focus sessions), start it and watch the bunny for 30 seconds: the nap moves in the chosen way. Pause, and check that nothing moves.
+**Independent Test**: Reach a long break (for example by skipping four focus sessions), start it and watch the bunny for 30 seconds: the nap moves as approved. Pause, and check that nothing moves.
 
 **Acceptance Scenarios**:
 
-1. **Given** a long break is running, **When** the user looks at the bunny, **Then** the nap moves in the chosen way (FR-002), and the remaining time is fully readable.
+1. **Given** a long break is running, **When** the user looks at the bunny, **Then** the nap moves as approved (FR-002), and the remaining time is fully readable.
 2. **Given** a long break is ready but not started, or paused, **When** the user looks at the bunny, **Then** it naps under two Zs that stand still, as today.
 3. **Given** a long break is running, **When** it ends, or the user presses Skip or Reset, **Then** the movement stops at once and the widget continues as it does today.
 4. **Given** the system is set to reduce motion, **When** a long break runs, **Then** nothing moves.
@@ -91,9 +100,9 @@ When "Keep a log" is on and a session ends, the widget asks "Log this session?" 
 
 - **A break is paused in the middle of a movement** (for example with the cup at the bunny's mouth): the bunny goes back to its resting picture at once.
 - **A break ended while the screen was locked or the computer was asleep**: nothing is replayed; the widget shows what it shows today.
-- **The widget comes back during a running break**, after a lock, sleep, crash or restart: the movement goes on. If the chosen animation follows the time, the picture matches the time that has really passed.
+- **The widget comes back during a running break**, after a lock, sleep, crash or restart: the movement goes on. The cup is as full as the time that has really passed says.
 - **The reduced-motion setting is changed while a break runs**: it applies at once.
-- **A break of 1 minute or of 60 minutes**: an animation that follows the time is spread over the whole break, whatever its length. A loop looks the same at every length.
+- **A break of 1 minute or of 60 minutes**: the nine sips are spread over the whole break, whatever its length. The steam and the dream look the same at every length.
 - **The widget is hidden from the panel during a break**: nothing is drawn; when it is shown again, the movement goes on.
 - **The settings are open during a break**: the bunny wears its glasses, as today, and the break keeps moving.
 - **The log question is asked after a break**: the bunny shows that break's still picture, as today, because the break is over.
@@ -108,13 +117,13 @@ When "Keep a log" is on and a session ends, the widget asks "Log this session?" 
 
 **Breaks that move**
 
-- **FR-001**: While a short break is running, the bunny's cup scene MUST move: [NEEDS CLARIFICATION: which of the five short-break options of design page 36: 1 Steam, 2 A sip now and then, 3 The cup empties, 4 Blow to cool it, 5 Sip by sip].
-- **FR-002**: While a long break is running, the bunny's nap MUST move: [NEEDS CLARIFICATION: which of the five long-break options of design page 36: 1 Bobbing Zs, 2 Drifting Zs, 3 Zs pile up, 4 Sleep bubble, 5 Dreaming].
-- **FR-003**: The breaks MUST move only while they are running. A break that is ready but not started MUST show today's still picture: a full cup, or two Zs. A paused break MUST stand still in its resting picture; if its animation follows the time, the picture keeps what the passed time has changed (for example how full the cup is).
+- **FR-001**: While a short break is running, the bunny's cup scene MUST move: steam rises from the cup, and nine times, spread evenly over the break, the bunny lifts the cup, drinks with pink cheeks and puts it down again. Each sip lowers the drink by one step, and the ninth empties the cup at the end of the break. Two wisps of steam rise at first, and one from the third sip on, until the cup is empty.
+- **FR-002**: While a long break is running, the bunny's nap MUST move: Zs leave the bunny, grow as they float up, and fade. Then two puffs and a small cloud with a tomato in it appear, the tomato bobs, and the dream goes away again. This repeats about every 12 seconds.
+- **FR-003**: The breaks MUST move only while they are running. A break that is ready but not started MUST show today's still picture: a full cup, or two Zs. A paused break MUST stand still in its resting picture: the cup held low, as full as it was and without steam, or two Zs.
 - **FR-004**: The movement MUST be calm. Only the cup, the steam, the bunny's face, the Zs and what floats beside them may move; the bunny's body, ears, feet and tail MUST NOT. A loop MUST NOT change the picture more than four times a second. One quicker movement, such as a sip, MUST be over within 2 seconds and MUST NOT come more often than once every 5 seconds.
 - **FR-005**: The movement MUST NOT cover the remaining time, the session's type, a button, or anything in the list or the settings, at any size.
-- **FR-006**: When the system is set to reduce motion, nothing in a break MUST move. If the chosen animation follows the time, its picture MUST still change with the time, in steps, as the bubble does.
-- **FR-007**: If the chosen animation follows the time, the picture MUST show the share of the break that has passed, without the paused time, also after a lock, sleep or restart, as the bubble does (FR-037 of the first spec). A loop may begin again at its start.
+- **FR-006**: When the system is set to reduce motion, nothing in a break MUST move. The drink in the cup MUST still go down with the time, in its nine steps, without the cup being lifted. A long break then shows today's still picture.
+- **FR-007**: How full the cup is MUST show the share of the short break that has passed, without the paused time, also after a lock, sleep or restart, as the bubble does (FR-037 of the first spec). The steam and the dream may begin again at their start.
 - **FR-008**: The animations MUST be decoration only: the remaining time and the kind of session MUST still be shown as text, as today (FR-040 of the first spec).
 - **FR-009**: The animations MUST use only the colours that the break pictures already have, in the light and in the dark look.
 - **FR-010**: When a break ends, or is skipped or reset, the movement MUST stop at once. Nothing new is shown or played at the end of a break: no end animation and no new sound.
@@ -124,7 +133,7 @@ When "Keep a log" is on and a session ends, the widget asks "Log this session?" 
 **Log question**
 
 - **FR-013**: The log question MUST NOT let the user change the session's name, with the mouse or with the keyboard.
-- **FR-014**: The log question MUST show what will be logged about the session besides the note: its type and its start and end times. They are laid out as follows: [NEEDS CLARIFICATION: which of the five log-question options of design page 36: A Only the note, B A title above the note, C A line like in the settings, D A tag, E In the question].
+- **FR-014**: The log question MUST show what will be logged about the session besides the note: its type and its start and end times. They MUST be on the line under "Log this session?", as today (for example "Focus, 10:42 to 11:07"). The name field and its label MUST go away, so that only the note and the two buttons are below.
 - **FR-015**: The note MUST be the only thing to type in the log question, and MUST be ready to type in when the question opens. It stays optional.
 - **FR-016**: Log it MUST add the same entry as today: the session's type, real start time, real end time, name and note. The name MUST be the session's type. The format of the log file MUST NOT change, and files written by earlier versions MUST still be read.
 - **FR-017**: A session MUST always be called by its type: "Focus", "Short break" or "Long break". Before it starts, the word under the clock MUST NOT be editable, with the mouse or with the keyboard, and MUST NOT react as if it were. The starting screen MUST otherwise look exactly as today, with the line under the word. Changing the time by clicking the clock stays.
