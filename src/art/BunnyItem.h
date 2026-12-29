@@ -19,6 +19,9 @@ class BunnyItem : public QQuickItem
     Q_PROPERTY(bool lastSeconds READ lastSeconds WRITE setLastSeconds NOTIFY changed)
     Q_PROPERTY(int shiver READ shiver WRITE setShiver NOTIFY changed)        // -1, 0 or 1
     Q_PROPERTY(double burst READ burst WRITE setBurst NOTIFY changed)        // 0 to 1 while the gum flies out
+    Q_PROPERTY(int step READ step WRITE setStep NOTIFY changed)              // of a loop, -1 is the still picture
+    Q_PROPERTY(int level READ level WRITE setLevel NOTIFY changed)           // sips taken from the cup, 0 to 9
+    Q_PROPERTY(int lift READ lift WRITE setLift NOTIFY changed)              // how far the cup is raised
     Q_PROPERTY(bool dark MEMBER m_dark WRITE setDark NOTIFY changed)
     Q_PROPERTY(QRegion outline READ outline NOTIFY outlineChanged)
 public:
@@ -42,6 +45,12 @@ public:
     void setShiver(int shiver) { set(m_view.shiver, shiver); }
     double burst() const { return m_view.burst; }
     void setBurst(double burst) { set(m_view.burst, std::clamp(burst, 0., 1.)); }
+    int step() const { return m_view.step; }
+    void setStep(int step) { set(m_view.step, std::max(-1, step)); }
+    int level() const { return m_view.level; }
+    void setLevel(int level) { set(m_view.level, std::clamp(level, 0, 9)); }
+    int lift() const { return m_view.lift; }
+    void setLift(int lift) { set(m_view.lift, std::max(0, lift)); }
     void setDark(bool dark);
     QRegion outline() const { return m_outline; }
 

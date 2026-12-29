@@ -17,8 +17,8 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Build the app and run every test before any change, as in `specs/002-break-animations-log-title/quickstart.md`, and note the result: later failures must be new ones
-- [ ] T002 Extend `docs/design/export-reference.mjs` (local file) so that it also exports frames from pages 36 and 37 as 118 × 124 pictures, one pixel per bunny pixel, in the light and the dark look. Check that tea, nap and gum exported from page 37 have 0 different pixels from `tests/art/reference/`
+- [X] T001 Build the app and run every test before any change, as in `specs/002-break-animations-log-title/quickstart.md`, and note the result: later failures must be new ones
+- [X] T002 Extend `docs/design/export-reference.mjs` (local file) so that it also exports frames from pages 36 and 37 as 118 × 124 pictures, one pixel per bunny pixel, in the light and the dark look. Check that tea, nap and gum exported from page 37 have 0 different pixels from `tests/art/reference/`
 
 ---
 
@@ -27,12 +27,12 @@
 **Purpose**: the drawing can show a step, and something counts the steps only when it should. Nothing looks different yet.
 
 - [ ] T003 Try the locked screen by hand: follow `LockedHint` of `org.freedesktop.login1` (`contracts/desktop.md`) with `busctl monitor` or a loop of `busctl get-property` while the user locks and unlocks the screen. Write the result in `specs/002-break-animations-log-title/research.md`, section 6. If the value doesn't change, keep the fallback and leave out T004
-- [ ] T004 Create `src/desktop/ScreenLock.h` and `src/desktop/ScreenLock.cpp`: reads `LockedHint` on the system bus once without blocking, follows `PropertiesChanged`, and says "not locked" when the service is missing. Add both files to `CMakeLists.txt`
-- [ ] T005 Add the property `seen` (the window is shown and the screen isn't locked) to `src/desktop/BunnyWindow.h` and `src/desktop/BunnyWindow.cpp`, with a signal when it changes, also when the bunny steps aside for a fullscreen app
-- [ ] T006 In `src/art/BunnyArt.h` and `src/art/BunnyArt.cpp`, draw the body (tummy, ears, feet, tail) once for each look and stretch and keep it; `draw()` adds only the head's parts to a copy. All existing pictures in `tests/art/tst_bunnyart.cpp` must stay equal, pixel by pixel
-- [ ] T007 Add `step` (-1 is the still picture), `level` (0 to 9) and `lift` (0, 2 or 5) to `View` in `src/art/BunnyArt.h` and as properties of `BunnyPicture` in `src/art/BunnyItem.h`. With the defaults -1, 0 and 0 every picture stays as it is
-- [ ] T008 [P] Write `tests/qml/tst_motion.qml` for the step counter: it starts at step 0, moves on at the given pace, goes back to 0 after the last step, and gives -1 as soon as it isn't allowed to run
-- [ ] T009 Create `qml/BunnyMotion.qml`: one timer that counts the steps of the current loop at the pace and length in data-model.md ("The loops"), only while it is allowed to run. Add it to `CMakeLists.txt`. T008 passes
+- [X] T004 Create `src/desktop/ScreenLock.h` and `src/desktop/ScreenLock.cpp`: reads `LockedHint` on the system bus once without blocking, follows `PropertiesChanged`, and says "not locked" when the service is missing. Add both files to `CMakeLists.txt`
+- [X] T005 Add the property `seen` (the window is shown and the screen isn't locked) to `src/desktop/BunnyWindow.h` and `src/desktop/BunnyWindow.cpp`, with a signal when it changes, also when the bunny steps aside for a fullscreen app
+- [X] T006 In `src/art/BunnyArt.h` and `src/art/BunnyArt.cpp`, draw the body (tummy, ears, feet, tail) once for each look and stretch and keep it; `draw()` adds only the head's parts to a copy. All existing pictures in `tests/art/tst_bunnyart.cpp` must stay equal, pixel by pixel
+- [X] T007 Add `step` (-1 is the still picture), `level` (0 to 9) and `lift` (0, 2 or 5) to `View` in `src/art/BunnyArt.h` and as properties of `BunnyPicture` in `src/art/BunnyItem.h`. With the defaults -1, 0 and 0 every picture stays as it is
+- [X] T008 [P] Write `tests/qml/tst_motion.qml` for the step counter: it starts at step 0, moves on at the given pace, goes back to 0 after the last step, and gives -1 as soon as it isn't allowed to run
+- [X] T009 Create `qml/BunnyMotion.qml`: one timer that counts the steps of the current loop at the pace and length in data-model.md ("The loops"), only while it is allowed to run. Add it to `CMakeLists.txt`. T008 passes
 
 **Checkpoint**: all tests pass and the app looks exactly as before.
 

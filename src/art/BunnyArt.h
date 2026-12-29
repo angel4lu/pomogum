@@ -29,6 +29,9 @@ struct View {
     bool wholeGum = false;  // leave out flying gum that the edge of the picture would cut
     bool glasses = false;
     int stretch = 0;       // extra height of the tummy
+    int step = -1;         // which picture of a loop; -1: the still one
+    int level = 0;         // sips taken from the cup: 0 is full, 9 is empty
+    int lift = 0;          // how far the cup is raised
 
     bool operator==(const View &) const = default;
 };
