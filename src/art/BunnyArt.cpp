@@ -36,6 +36,7 @@ class Canvas
 {
 public:
     explicit Canvas(int stretch) : image(Wide, Shut + stretch, QImage::Format_ARGB32_Premultiplied) { image.fill(Qt::transparent); }
+    explicit Canvas(const QImage &start) : image(start) {}
     void set(int x, int y, int w, int h, QRgb c)
     {
         for (int j = y; j < y + h; ++j)
@@ -337,18 +338,32 @@ QList<Part> ears()
     return {{.shape = outer}, {.shape = inner, .flat = true, .tint = true}, {.shape = flip(outer)}, {.shape = flip(inner), .flat = true, .tint = true}};
 }
 
+// The bunny without its face. It takes most of the time to draw and never moves, so the last one is kept.
+const QImage &still(const Look &c, int stretch)
+{
+    static const QList<Part> bothEars = ears();
+    static const Shape head = egg(50, 27, 31, 26, 2, .16);
+    static QImage last;
+    static int lastStretch = -1;
+    static const Look *lastLook = nullptr;
+    if (stretch == lastStretch && lastLook == &c)
+        return last;
+    Canvas g(stretch);
+    QList<Part> parts{{.shape = egg(98, 88 + stretch, 7, 7)}, {.shape = body(stretch), .shade = true}};
+    parts << bothEars << Part{.shape = head};
+    stack(g, parts, c);
+    stack(g, {{.shape = egg(36, 102 + stretch, 12, 6, 2.4)}, {.shape = egg(64, 102 + stretch, 12, 6, 2.4)}}, c);
+    last = g.image;
+    lastStretch = stretch;
+    lastLook = &c;
+    return last;
+}
+
 }
 
 QImage draw(const Look &c, const View &v)
 {
-    static const QList<Part> bothEars = ears();
-    static const Shape head = egg(50, 27, 31, 26, 2, .16);
-    Canvas g(v.stretch);
-
-    QList<Part> parts{{.shape = egg(98, 88 + v.stretch, 7, 7)}, {.shape = body(v.stretch), .shade = true}};
-    parts << bothEars << Part{.shape = head};
-    stack(g, parts, c);
-    stack(g, {{.shape = egg(36, 102 + v.stretch, 12, 6, 2.4)}, {.shape = egg(64, 102 + v.stretch, 12, 6, 2.4)}}, c);
+    Canvas g(still(c, v.stretch));
 
     const bool wide = v.share >= .8, flying = v.mood == Mood::Popped && v.burst < 1;
     Eyes eyes = Eyes::Normal;
