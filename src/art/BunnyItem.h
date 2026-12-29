@@ -25,7 +25,7 @@ class BunnyItem : public QQuickItem
     Q_PROPERTY(bool dark MEMBER m_dark WRITE setDark NOTIFY changed)
     Q_PROPERTY(QRegion outline READ outline NOTIFY outlineChanged)
 public:
-    enum Mood { Plain, Bubble, Popped, Tea, Nap };
+    enum Mood { Plain, Bubble, Popped, Tea, Nap, Sipped, Drowsy };
     Q_ENUM(Mood)
 
     explicit BunnyItem(QQuickItem *parent = nullptr);

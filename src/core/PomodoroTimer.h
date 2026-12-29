@@ -35,6 +35,7 @@ class PomodoroTimer : public QObject
     Q_PROPERTY(int most READ most NOTIFY changed)
     Q_PROPERTY(int focusDone READ focusDone NOTIFY changed)
     Q_PROPERTY(bool gum READ gum NOTIFY changed)
+    Q_PROPERTY(bool complete READ complete NOTIFY changed)  // while asking: it reached its end, it wasn't skipped
     Q_PROPERTY(QString span READ span NOTIFY changed)  // while asking: "09:00 to 09:25"
     Q_PROPERTY(QString typedNote READ typedNote WRITE setTypedNote NOTIFY changed)
     Q_PROPERTY(int left READ left NOTIFY ticked)      // seconds, rounded up
@@ -58,6 +59,7 @@ public:
     int most() const;
     int focusDone() const { return m_now.focusDone; }
     bool gum() const { return m_now.gum; }
+    bool complete() const { return m_now.state == "asking" && !m_now.remaining; }
     QString span() const;
     QString typedNote() const { return m_now.typedNote; }
     void setTypedNote(const QString &note);

@@ -280,6 +280,7 @@ private slots:
         QCOMPARE(timer->left(), 0);
         QCOMPARE(timer->focusDone(), 1);
         QVERIFY(timer->gum());
+        QVERIFY(timer->complete());
         // nothing but an answer goes on
         timer->start();
         timer->pause();
@@ -311,6 +312,7 @@ private slots:
         timer->skip();
         QCOMPARE(timer->state(), "asking");
         QCOMPARE(timer->span(), "09:00 to 09:01");
+        QVERIFY(!timer->complete());
         QVERIFY(!timer->gum());
         timer->answer(false);
         QCOMPARE(logged.size(), 0);

@@ -179,6 +179,7 @@ Item {
         objectName: "motion"
         timer: main.timer
         allowed: main.desk.seen && !main.desk.reducedMotion
+        popping: main.ask === "end"
     }
     BunnyPicture {
         id: bunny
@@ -190,6 +191,7 @@ Item {
         readonly property bool blowing: main.timer.type === "focus" && ["running", "paused"].includes(main.timer.state)
         readonly property int steps: main.desk.reducedMotion ? 10 : 100
         mood: main.ask === "end" || main.timer.gum ? BunnyPicture.Popped
+            : motion.ending === "short" ? BunnyPicture.Sipped : motion.ending === "long" ? BunnyPicture.Drowsy
             : main.timer.type === "short" ? BunnyPicture.Tea : main.timer.type === "long" ? BunnyPicture.Nap
             : blowing ? BunnyPicture.Bubble : BunnyPicture.Plain
         share: blowing ? Math.floor(main.timer.share * steps + 1e-9) / steps : 0

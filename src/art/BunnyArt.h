@@ -12,7 +12,7 @@ constexpr int Shut = 124;  // its height with a closed tummy
 constexpr int Left = 6;    // where the bunny starts inside it
 constexpr int Top = 14;
 
-enum class Mood { Plain, Bubble, Popped, Tea, Nap };
+enum class Mood { Plain, Bubble, Popped, Tea, Nap, Sipped, Drowsy };  // the last two: after a break
 
 struct Look {
     QRgb fur, tint, line, eyes;

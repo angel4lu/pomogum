@@ -176,7 +176,7 @@ void put(Canvas &g, const Pixels &pixels)
 
 void stack(Canvas &g, const QList<Part> &parts, const Look &look) { put(g, stacked(parts, look)); }
 
-enum class Eyes { Normal, Wide, Shut, Tea, Nap };
+enum class Eyes { Normal, Wide, Shut, Tea, Nap, Blink, Up, Down, Half, Low };
 
 void face(Canvas &g, const Look &c, Eyes eyes, bool flush)
 {
@@ -187,10 +187,19 @@ void face(Canvas &g, const Look &c, Eyes eyes, bool flush)
     g.set(49, 33, 2, 2, c.line);
     g.set(48, 35, 4, 1, c.line);
 
-    if (eyes == Eyes::Normal || eyes == Eyes::Wide) {
+    if (eyes == Eyes::Half || eyes == Eyes::Low) {
+        // only the lower part, under a flat lid
+        const int rows[] = {8, 8, 8, 8, 6, 4}, lid = eyes == Eyes::Half ? 0 : 2;
+        for (int j = lid; j < 6; ++j)
+            g.both(31 - (j == lid ? 8 : rows[j]) / 2, 24 + j, j == lid ? 8 : rows[j], 1, c.eyes);
+        for (const int x : {32, 70})
+            g.set(x, 27, 1, 1, White);
+    } else if (eyes == Eyes::Blink) {
+        g.both(27, 25, 8, 2, c.line);
+    } else if (eyes == Eyes::Normal || eyes == Eyes::Wide || eyes == Eyes::Up || eyes == Eyes::Down) {
         const bool wide = eyes == Eyes::Wide;
         const QList<int> rows = wide ? QList<int>{4, 8, 8, 10, 10, 10, 10, 10, 10, 8, 8, 4} : QList<int>{4, 6, 8, 8, 8, 8, 8, 8, 6, 4};
-        const int top = wide ? 19 : 20, w = wide ? 10 : 8, shine = wide ? 3 : 2;
+        const int top = wide ? 19 : eyes == Eyes::Up ? 19 : eyes == Eyes::Down ? 21 : 20, w = wide ? 10 : 8, shine = wide ? 3 : 2;
         for (int j = 0; j < rows.size(); ++j)
             g.both(31 - rows[j] / 2, top + j, rows[j], 1, c.eyes);
         for (const int x : {31 - w / 2, 69 - w / 2}) {
@@ -271,12 +280,23 @@ void burst(Canvas &g, int x, int y, int radius, double p, const Look &c, bool wh
 
 void splat(Canvas &g, const Look &c, const Shape &shape) { stack(g, {{.shape = shape, .fill = Pink}}, c); }
 
-void leftoverGum(Canvas &g, const Look &c)
+// It drips: on the head, then on the ear, and at the mouth it stretches and pulls back. 24 steps.
+void leftoverGum(Canvas &g, const Look &c, int step)
 {
-    splat(g, c, egg(50, 40, 10, 5) + egg(43, 45, 3.4, 4.5));
+    const int k = step < 0 ? -1 : step % 24;
+    // how far each drip has run
+    const double head = k >= 0 && k < 4 ? k : k == 4 ? 1 : 0;
+    const double ear = k >= 8 && k < 12 ? k - 8 : k == 12 ? 1 : 0;
+    const double mouth = k == 17 || k == 19 ? 1 : k == 18 ? 2 : 0;
+    splat(g, c, egg(50, 40, 10, 5) + egg(43, 45 + mouth / 2, 3.4, 4.5 + mouth / 2));
     g.set(44, 37, 3, 2, White);
-    splat(g, c, egg(50, 5, 15, 5) + egg(41, 10, 3.6, 6));
-    splat(g, c, egg(84, 45, 5, 4) + egg(86, 50, 2, 4));
+    splat(g, c, egg(50, 5, 15, 5) + egg(41, 10 + head / 2, 3.6, 6 + head / 2));
+    splat(g, c, egg(84, 45, 5, 4) + egg(86, 50 + ear / 2, 2, 4 + ear / 2));
+    // drops that have let go
+    if (k >= 4 && k < 7)
+        splat(g, c, egg(41, 21 + 4 * (k - 4), 2, 2.6));
+    if (k >= 12 && k < 15)
+        splat(g, c, egg(86, 58 + 3 * (k - 12), 2, 2.6));
 }
 
 void glasses(Canvas &g, const Look &c)
@@ -418,6 +438,16 @@ QImage draw(const Look &c, const View &v)
         eyes = Eyes::Shut;
     else if (v.mood == Mood::Bubble && wide)
         eyes = Eyes::Wide;
+    else if (v.mood == Mood::Popped && v.step >= 0) {
+        const int k = v.step % 20;
+        eyes = k == 8 ? Eyes::Blink : k >= 14 && k < 17 ? Eyes::Up : Eyes::Normal;
+    } else if (v.mood == Mood::Sipped && v.step >= 0) {
+        const int k = v.step % 20;  // a look into the empty cup
+        eyes = k >= 8 && k < 13 ? Eyes::Down : k == 13 ? Eyes::Blink : Eyes::Normal;
+    } else if (v.mood == Mood::Drowsy) {
+        const int k = v.step < 0 ? 0 : v.step % 15;
+        eyes = k < 5 || k > 11 ? Eyes::Half : k < 7 || k > 9 ? Eyes::Low : Eyes::Nap;
+    }
     face(g, c, eyes, v.mood == Mood::Tea && v.lift);
 
     // the full bubble is a little wider than the face; its bottom edge stops above the clock
@@ -429,12 +459,18 @@ QImage draw(const Look &c, const View &v)
     } else if (flying) {
         burst(g, 50, 25, 28, v.burst, c, v.wholeGum);
     } else if (v.mood == Mood::Popped) {
-        leftoverGum(g, c);
+        leftoverGum(g, c, v.step);
     }
     if (v.glasses && v.mood != Mood::Bubble && v.mood != Mood::Popped)
         glasses(g, c);
     if (v.mood == Mood::Tea)
         teaCup(g, c, v.level, v.lift);
+    if (v.mood == Mood::Sipped)
+        teaCup(g, c, 9, 0);
+    if (v.mood == Mood::Drowsy && v.step % 15 == 8)
+        zed(g, c, 80, 10, 3);
+    if (v.mood == Mood::Drowsy && v.step % 15 == 9)
+        zed(g, c, 81, 8, 3);
     if (v.mood == Mood::Tea && !v.lift && v.step >= 0 && v.level < 9)
         steam(g, c, v.step, v.level < 3 ? 2 : 1);
     if (v.mood == Mood::Nap) {

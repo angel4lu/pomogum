@@ -5,13 +5,19 @@ Item {
     id: motion
     property var timer: null
     property bool allowed: false       // the bunny is seen and may move
-    property string loop: !timer || timer.state !== "running" ? "" : timer.type === "short" ? "steam"
-        : timer.type === "long" ? "snore" : ""   // "" for none
+    property bool popping: false       // the gum still flies: its ending comes after that
+    // the session whose ending is shown: "focus", "short", "long" or ""
+    readonly property string ending: once || (timer && timer.complete ? timer.type : "")
+    property string loop: ending ? (popping ? "" : ({focus: "drip", short: "look", long: "drowse"})[ending])
+        : !timer || timer.state !== "running" ? "" : timer.type === "short" ? "steam" : timer.type === "long" ? "snore" : ""   // "" for none
 
     readonly property var loops: ({
-        // pace in ms, and how many pictures
+        // pace in ms, how many pictures, and for an ending how many are one round
         steam: [400, 10],
-        snore: [600, 10]
+        snore: [600, 10],
+        drip: [300, 120, 24],          // 24 for the drips, 20 for the eyes
+        look: [250, 20, 20],
+        drowse: [400, 15, 15]
     })
     readonly property string active: allowed ? loop : ""
     readonly property int step: active ? count : -1
@@ -19,6 +25,25 @@ Item {
     onActiveChanged: {
         count = 0
         settle()
+    }
+
+    // Without a log question an ending plays one round, if the bunny was seen when the session ended.
+    property string once: ""
+    property string next: ""           // what waits meanwhile; anything else that happens stops the ending
+    function waiting(): string { return [timer.state, timer.type, timer.focusDone].join() }
+    onAllowedChanged: if (!allowed) once = ""
+    Connections {
+        target: motion.timer
+        function onEnded(type, late) {
+            if (motion.timer.state !== "ready" || late || !motion.allowed)
+                return
+            motion.next = motion.waiting()
+            motion.once = type
+        }
+        function onChanged() {
+            if (motion.once && motion.waiting() !== motion.next)
+                motion.once = ""
+        }
     }
 
     // The cup: nine sips in a short break. How many are due follows from the time that is left, so nothing is counted.
@@ -55,6 +80,12 @@ Item {
         interval: motion.active ? motion.loops[motion.active][0] : 1000
         repeat: true
         running: motion.active !== ""
-        onTriggered: motion.count = (motion.count + 1) % motion.loops[motion.active][1]
+        onTriggered: {
+            const [, pictures, round] = motion.loops[motion.active]
+            if (motion.once && motion.count + 1 >= round)
+                motion.once = ""
+            else
+                motion.count = (motion.count + 1) % pictures
+        }
     }
 }

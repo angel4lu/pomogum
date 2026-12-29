@@ -118,16 +118,16 @@
 
 ### Tests
 
-- [ ] T030 [P] [US4] Export from page 37 to `tests/art/reference/`, light and dark: dripping steps 2, 5, 8, 10, 13, 15, 17 and 18; the look into the cup still and at steps 10 and 13; drowsy still and at steps 5, 8 and 9. Add them to `tests/art/tst_bunnyart.cpp`
-- [ ] T031 [P] [US4] Write in `tests/core/tst_timer.cpp` and `tests/core/tst_timerstore.cpp`: `complete` is true in the log question after a full session and false after a skipped one, also after a restart and for a session that ended while the app was closed
-- [ ] T032 [P] [US4] Write in `tests/qml/tst_motion.qml`: with the log on, each ending repeats while the question is open, also during "Skip without logging?" and with the task list open, and stops at once with Log it or Skip it; after focus it starts when the pop is over; a skipped session has no ending. With the log off it plays one round ("24 steps after focus, 20 after a short break, 15 after a long break"), then stands still; Start, Skip and Reset stop it; a late or unseen end has none. With reduced motion the still ending shows with the log on, and with the log off the bunny waits as today (FR-026)
+- [X] T030 [P] [US4] Export from page 37 to `tests/art/reference/`, light and dark: dripping steps 2, 5, 8, 10, 13, 15, 17 and 18; the look into the cup still and at steps 10 and 13; drowsy still and at steps 5, 8 and 9. Add them to `tests/art/tst_bunnyart.cpp`
+- [X] T031 [P] [US4] Write in `tests/core/tst_timer.cpp` and `tests/core/tst_timerstore.cpp`: `complete` is true in the log question after a full session and false after a skipped one, also after a restart and for a session that ended while the app was closed
+- [X] T032 [P] [US4] Write in `tests/qml/tst_motion.qml`: with the log on, each ending repeats while the question is open, also during "Skip without logging?" and with the task list open, and stops at once with Log it or Skip it; after focus it starts when the pop is over; a skipped session has no ending. With the log off it plays one round ("24 steps after focus, 20 after a short break, 15 after a long break"), then stands still; Start, Skip and Reset stop it; a late or unseen end has none. With reduced motion the still ending shows with the log on, and with the log off the bunny waits as today (FR-026)
 
 ### Implementation
 
-- [ ] T033 [US4] Add `complete` to `src/core/PomodoroTimer.h` and `src/core/PomodoroTimer.cpp`: true while asking with no time left. It isn't saved. T031 passes
-- [ ] T034 [US4] Draw the endings in `src/art/BunnyArt.h` and `src/art/BunnyArt.cpp`, ported from page 37: dripping gum and blinking eyes (drips every 24 steps, eyes every 20, one pace), and the new moods `Sipped` and `Drowsy`. Step -1 of the gum stays today's picture. Add the moods to `src/art/BunnyItem.h`. T030 passes
-- [ ] T035 [US4] Add the endings to `qml/BunnyMotion.qml` and choose the picture in `qml/Main.qml`, as in data-model.md ("What the bunny shows" and "When a loop runs"), with the one round for the log off. T032 passes
-- [ ] T036 [US4] Compare with page 37 (options 5, 4 and 5) in the light and the dark look. Do check 8 of quickstart.md and measure the processor (check 9, log question)
+- [X] T033 [US4] Add `complete` to `src/core/PomodoroTimer.h` and `src/core/PomodoroTimer.cpp`: true while asking with no time left. It isn't saved. T031 passes
+- [X] T034 [US4] Draw the endings in `src/art/BunnyArt.h` and `src/art/BunnyArt.cpp`, ported from page 37: dripping gum and blinking eyes (drips every 24 steps, eyes every 20, one pace), and the new moods `Sipped` and `Drowsy`. Step -1 of the gum stays today's picture. Add the moods to `src/art/BunnyItem.h`. T030 passes
+- [X] T035 [US4] Add the endings to `qml/BunnyMotion.qml` and choose the picture in `qml/Main.qml`, as in data-model.md ("What the bunny shows" and "When a loop runs"), with the one round for the log off. T032 passes
+- [X] T036 [US4] Compare with page 37 (options 5, 4 and 5) in the light and the dark look. Do check 8 of quickstart.md and measure the processor (check 9, log question)
 
 **Checkpoint**: every session moves, ends and then stands still.
 

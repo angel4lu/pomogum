@@ -192,6 +192,139 @@ Item {
             verify(still())
             compare(bunny().mood, BunnyPicture.Plain)
         }
+        function reach(type) {             // waits, not started
+            for (let n = 0; timer.type !== type && n < 8; ++n)
+                timer.skip()
+            compare(timer.type, type)
+        }
+        function finish() {
+            timer.start()
+            bench.pass(timer.minutes * 60)
+        }
+        readonly property var endings: [
+            {tag: "focus", mood: BunnyPicture.Popped, round: 24, pictures: 120},
+            {tag: "short", mood: BunnyPicture.Sipped, round: 20, pictures: 20},
+            {tag: "long", mood: BunnyPicture.Drowsy, round: 15, pictures: 15}
+        ]
+        function keepLog() {
+            bench.today.keepLog(true)
+            bench.today.chooseLog(bench.file)
+        }
+        function test_endingRepeatsWhileTheQuestionIsOpen_data() { return endings }
+        function test_endingRepeatsWhileTheQuestionIsOpen(data) {
+            reach(data.tag)
+            keepLog()
+            const motion = findChild(main, "motion")
+            finish()
+            compare(timer.state, "asking")
+            if (data.tag === "focus") {
+                verify(bunny().burst < 1)
+                verify(still())                // the pop comes first
+            }
+            tryCompare(main, "view", "log", 2000)
+            compare(bunny().mood, data.mood)
+            tryVerify(() => bunny().step >= 1, 1000)
+            motion.count = data.pictures - 1
+            tryCompare(bunny(), "step", 0, 1000)      // again and again
+            main.sure = true
+            tryVerify(() => bunny().step >= 1, 1000)
+            main.sure = false
+            main.toggleList()
+            compare(main.view, "list")
+            const now = bunny().step
+            tryVerify(() => bunny().step > now, 1000)
+            fakeDesk.seen = false
+            verify(still())
+            compare(bunny().mood, data.mood)
+            fakeDesk.seen = true
+            compare(bunny().step, 0)
+            timer.answer(true)
+            verify(still())
+            verify(bunny().mood !== data.mood)
+        }
+        function test_skippedHasNoEnding_data() { return endings }
+        function test_skippedHasNoEnding(data) {
+            reach(data.tag)
+            keepLog()
+            timer.start()
+            bench.pass(30)
+            timer.skip()
+            compare(timer.state, "asking")
+            verify(still())
+            verify(bunny().mood !== data.mood)
+        }
+        function test_oneRoundWithoutTheLog_data() { return endings }
+        function test_oneRoundWithoutTheLog(data) {
+            reach(data.tag)
+            finish()
+            compare(timer.state, "ready")
+            tryVerify(() => bunny().step >= 1, 2500)
+            compare(bunny().mood, data.mood)
+            findChild(main, "motion").count = data.round - 1
+            tryCompare(bunny(), "step", -1, 1000)
+            verify(still())
+            compare(bunny().mood, data.tag === "focus" ? BunnyPicture.Popped : BunnyPicture.Plain)
+        }
+        function test_theNextSessionStopsTheEnding_data() { return endings }
+        function test_theNextSessionStopsTheEnding(data) {
+            for (const what of ["start", "skip"]) {
+                reach(data.tag)
+                finish()
+                tryVerify(() => bunny().step >= 1, 2500)
+                timer[what]()
+                verify(bunny().mood !== data.mood)
+                compare(findChild(main, "motion").once, "")
+                timer.reset()
+                verify(still())
+            }
+        }
+        function test_startingOverStopsTheEnding() {
+            reach("short")
+            finish()
+            tryVerify(() => bunny().step >= 1, 1000)
+            timer.startOver()
+            verify(still())
+            compare(bunny().mood, BunnyPicture.Plain)
+        }
+        function test_noEndingWhenNobodySaw() {
+            reach("short")
+            timer.start()
+            bench.pass(3600)                          // late: the computer slept
+            verify(still())
+            compare(bunny().mood, BunnyPicture.Plain)
+            timer.skip()
+            timer.start()
+            fakeDesk.seen = false
+            bench.pass(300)
+            fakeDesk.seen = true
+            verify(still())
+            compare(bunny().mood, BunnyPicture.Plain)
+        }
+        function test_lateEndingWithTheQuestionOpen() {
+            reach("short")
+            keepLog()
+            timer.start()
+            fakeDesk.seen = false
+            bench.pass(3600)
+            verify(still())
+            fakeDesk.seen = true
+            compare(bunny().mood, BunnyPicture.Sipped)
+            compare(bunny().step, 0)
+        }
+        function test_reducedMotionEndsWithAStillPicture_data() { return endings }
+        function test_reducedMotionEndsWithAStillPicture(data) {
+            fakeDesk.reducedMotion = true
+            reach(data.tag)
+            finish()                                  // the log is off: as before
+            verify(still())
+            compare(bunny().mood, data.tag === "focus" ? BunnyPicture.Popped : BunnyPicture.Plain)
+            reach(data.tag)
+            keepLog()
+            finish()
+            compare(bunny().mood, data.mood)
+            wait(700)
+            verify(still())
+        }
         function test_focusStaysStill() {
             verify(still())
             timer.start()

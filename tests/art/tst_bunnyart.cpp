@@ -68,6 +68,21 @@ private slots:
             {"burst", {.mood = Mood::Popped, .share = 1, .burst = .3}},
             {"burst70", {.mood = Mood::Popped, .share = 1, .burst = .7}},
             {"gum", {.mood = Mood::Popped, .share = 1}},
+            {"drip2", {.mood = Mood::Popped, .share = 1, .step = 2}},
+            {"drip5", {.mood = Mood::Popped, .share = 1, .step = 5}},
+            {"drip8", {.mood = Mood::Popped, .share = 1, .step = 8}},
+            {"drip10", {.mood = Mood::Popped, .share = 1, .step = 10}},
+            {"drip13", {.mood = Mood::Popped, .share = 1, .step = 13}},
+            {"drip15", {.mood = Mood::Popped, .share = 1, .step = 15}},
+            {"drip17", {.mood = Mood::Popped, .share = 1, .step = 17}},
+            {"drip18", {.mood = Mood::Popped, .share = 1, .step = 18}},
+            {"look", {.mood = Mood::Sipped}},
+            {"look10", {.mood = Mood::Sipped, .step = 10}},
+            {"look13", {.mood = Mood::Sipped, .step = 13}},
+            {"drowsy", {.mood = Mood::Drowsy}},
+            {"drowsy5", {.mood = Mood::Drowsy, .step = 5}},
+            {"drowsy8", {.mood = Mood::Drowsy, .step = 8}},
+            {"drowsy9", {.mood = Mood::Drowsy, .step = 9}},
         };
         for (const auto &[name, view] : views)
             QTest::newRow(name) << view;

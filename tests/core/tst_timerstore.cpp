@@ -99,6 +99,7 @@ private slots:
         time = time.addSecs(7200);
         open();  // it ended while the app was closed
         QCOMPARE(timer->state(), "asking");
+        QVERIFY(timer->complete());
         QCOMPARE(timer->span(), "09:00 to 09:25");
         timer->setTypedNote("two done");
         store->save();
@@ -112,6 +113,19 @@ private slots:
         open();
         QCOMPARE(timer->state(), "ready");
         QCOMPARE(timer->type(), "short");
+    }
+
+    void aSkippedSessionStaysSkipped()
+    {
+        asks = true;
+        open();
+        timer->start();
+        time = time.addSecs(60);
+        timer->skip();
+        QVERIFY(!timer->complete());
+        open();
+        QCOMPARE(timer->state(), "asking");
+        QVERIFY(!timer->complete());
     }
 
     void theNoteIsSavedSoon()
