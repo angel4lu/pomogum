@@ -200,22 +200,28 @@ Item {
                 timer.skip()
             }
         }
-        function test_name() {
-            const field = item("sessionName")
-            compare(field.text, "Focus")
-            go("Name this session")
-            type("Key papers")
-            keyClick(Qt.Key_Return)              // Enter starts
-            compare(timer.state, "running")
-            compare(message(), "Key papers")
-            compare(focused(), "Pause")
+        function test_theTypeCannotBeChanged() {
+            const word = item("sessionType")
+            compare(word.text, "Focus")
+            verify(!item("sessionName"))
+            main.forceActiveFocus()
+            const first = (keyClick(Qt.Key_Tab), root.Window.activeFocusItem)
+            for (let i = 0; i < 30; ++i) {
+                verify(root.Window.activeFocusItem !== word)
+                verify(root.Window.activeFocusItem.placeholderText === undefined, "nothing to type in")
+                keyClick(Qt.Key_Tab)
+                if (root.Window.activeFocusItem === first)
+                    break
+            }
+            compare(root.Window.activeFocusItem, first)
+            mouseClick(word)
+            type("x")
+            compare(word.text, "Focus")
+            compare(root.Window.activeFocusItem, first)
+            press("Start")
+            compare(message(), "Focus")
             bench.pass(25 * 60)
-            compare(field.text, "Short break")
-            go("Name this session")
-            keyClick(Qt.Key_Delete)
-            compare(field.text, "")
-            keyClick(Qt.Key_Tab)
-            compare(field.text, "Short break")
+            compare(word.text, "Short break")
         }
         function test_minutesForOneSession() {
             press("25:00. Change the time for this session")

@@ -35,7 +35,7 @@ private slots:
     void startsReady()
     {
         QCOMPARE(timer->state(), "ready");
-        QCOMPARE(timer->name(), "Focus");
+        QCOMPARE(timer->typeName(), "Focus");
         QCOMPARE(timer->left(), 25 * 60);
         QCOMPARE(timer->share(), 0.);
         timer->pause();
@@ -49,19 +49,18 @@ private slots:
         QSignalSpy started(timer.get(), &PomodoroTimer::started), ended(timer.get(), &PomodoroTimer::ended),
             logged(timer.get(), &PomodoroTimer::logged);
         timer->setAsks(true);
-        timer->setName("Key papers");
         timer->setMinutes(40);
         for (int done = 1; done <= 4; ++done) {
             QCOMPARE(timer->type(), "focus");
             timer->skip();
             QCOMPARE(timer->focusDone(), done);  // counts, even if it never started
             QCOMPARE(timer->type(), done < 4 ? "short" : "long");
-            QCOMPARE(timer->name(), done < 4 ? "Short break" : "Long break");
+            QCOMPARE(timer->typeName(), done < 4 ? "Short break" : "Long break");
             timer->skip();
             QCOMPARE(timer->state(), "ready");
         }
         QCOMPARE(timer->focusDone(), 0);
-        QCOMPARE(timer->name(), "Focus");
+        QCOMPARE(timer->typeName(), "Focus");
         QCOMPARE(timer->left(), 25 * 60);
         QCOMPARE(started.size() + ended.size() + logged.size(), 0);
     }
@@ -98,7 +97,6 @@ private slots:
     void runsAndEnds()
     {
         QSignalSpy ended(timer.get(), &PomodoroTimer::ended);
-        timer->setName("  Key   papers ");
         timer->start();
         QCOMPARE(timer->state(), "running");
         pass(10 * 60);
@@ -109,10 +107,10 @@ private slots:
         QCOMPARE(ended.size(), 0);
         pass(1);
         QCOMPARE(ended.size(), 1);
-        QCOMPARE(ended[0], (QVariantList{"focus", "Key papers", false}));
+        QCOMPARE(ended[0], (QVariantList{"focus", false}));
         QCOMPARE(timer->state(), "ready");  // the next one never starts on its own
         QCOMPARE(timer->type(), "short");
-        QCOMPARE(timer->name(), "Short break");
+        QCOMPARE(timer->typeName(), "Short break");
         QCOMPARE(timer->left(), 5 * 60);
         QVERIFY(timer->gum());
         pass(3600);
@@ -167,12 +165,10 @@ private slots:
     void resets()
     {
         timer->setMinutes(40);
-        timer->setName("Papers");
         timer->start();
         pass(60);
         timer->reset();
         QCOMPARE(timer->state(), "ready");
-        QCOMPARE(timer->name(), "Papers");
         QCOMPARE(timer->left(), 40 * 60);  // this session's full length
         timer->start();
         timer->pause();
@@ -191,7 +187,7 @@ private slots:
             if (i < 4)
                 finish();
         }
-        QCOMPARE(timer->name(), "Long break");
+        QCOMPARE(timer->typeName(), "Long break");
         QCOMPARE(timer->left(), 15 * 60);
         finish();
         QCOMPARE(timer->type(), "focus");
@@ -245,24 +241,13 @@ private slots:
         QCOMPARE(timer->left(), 50 * 60);
     }
 
-    void names()
-    {
-        timer->setName("Thesis");
-        QCOMPARE(timer->name(), "Thesis");
-        timer->setName("  ");
-        QCOMPARE(timer->name(), "Focus");
-        timer->start();
-        timer->setName("Too late");
-        QCOMPARE(timer->name(), "Focus");
-    }
-
     void endsWhileAsleep()
     {
         QSignalSpy ended(timer.get(), &PomodoroTimer::ended);
         timer->start();
         pass(3 * 3600);
         QCOMPARE(ended.size(), 1);
-        QCOMPARE(ended[0][2].toBool(), true);  // late: no pop
+        QCOMPARE(ended[0][1].toBool(), true);  // late: no pop
         QVERIFY(timer->gum());
         QCOMPARE(timer->type(), "short");
         timer->check();
@@ -282,7 +267,6 @@ private slots:
     {
         QSignalSpy logged(timer.get(), &PomodoroTimer::logged);
         timer->setAsks(true);
-        timer->setName("Papers");
         timer->start();
         pass(600);
         timer->pause();
@@ -304,16 +288,13 @@ private slots:
         pass(7200);
         QCOMPARE(timer->state(), "asking");
         QCOMPARE(timer->focusDone(), 1);
-        QCOMPARE(timer->typedName(), "Papers");
-        timer->setTypedName("Key papers");
         timer->setTypedNote("  two  done ");
         timer->answer(true);
         QCOMPARE(logged.size(), 1);
         QCOMPARE(logged[0][0].toDateTime().time(), QTime(9, 0));
         QCOMPARE(logged[0][1].toDateTime().time(), QTime(9, 35));
         QCOMPARE(logged[0][2].toString(), "Focus");
-        QCOMPARE(logged[0][3].toString(), "Key papers");
-        QCOMPARE(logged[0][4].toString(), "two done");
+        QCOMPARE(logged[0][3].toString(), "two done");
         QCOMPARE(timer->state(), "ready");
         QCOMPARE(timer->type(), "short");
         QVERIFY(!timer->gum());
@@ -336,9 +317,9 @@ private slots:
         finish();
         QCOMPARE(timer->state(), "asking");
         QCOMPARE(timer->type(), "short");
-        timer->setTypedName("");
         timer->answer(true);
-        QCOMPARE(logged[0][3].toString(), "Short break");  // an empty name is the type
+        QCOMPARE(logged[0][2].toString(), "Short break");
+        QCOMPARE(logged[0][3].toString(), "");
         QCOMPARE(timer->type(), "focus");
         QCOMPARE(timer->focusDone(), 1);
     }

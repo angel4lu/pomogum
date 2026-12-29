@@ -88,8 +88,8 @@ int main(int argc, char *argv[])
 
     QObject::connect(&only, &OnlyOne::asked, &window, &BunnyWindow::showBunny);
     QObject::connect(&notifier, &Notifier::clicked, &window, &BunnyWindow::showBunny);
-    QObject::connect(&timer, &PomodoroTimer::ended, &notifier, [&](const QString &type, const QString &name) {
-        notifier.sessionEnded(type, name, timer.state() == "asking" ? timer.nextType() : timer.type());
+    QObject::connect(&timer, &PomodoroTimer::ended, &notifier, [&](const QString &type) {
+        notifier.sessionEnded(type, timer.state() == "asking" ? timer.nextType() : timer.type());
     });
     QObject::connect(&app, &QCoreApplication::aboutToQuit, &today, [&] {
         today.saveNow();

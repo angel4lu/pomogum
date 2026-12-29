@@ -1,7 +1,7 @@
 import QtQuick
 import Bunny.Controls
 
-// The clock, the session's name and the buttons on the bunny's tummy, with the questions that take their place.
+// The clock, the session's type and the buttons on the bunny's tummy, with the questions that take their place.
 Item {
     id: panel
     required property var timer
@@ -128,34 +128,17 @@ Item {
             }
         }
 
-        PixelField {
-            id: name
-            objectName: "sessionName"
+        PixelText {
+            objectName: "sessionType"
             visible: panel.quiet
             width: parent.width
             height: Style.px(30)
-            leftPadding: Style.px(4)
-            rightPadding: Style.px(4)
-            horizontalAlignment: TextInput.AlignHCenter
-            maximumLength: 80
-            placeholderText: "Name this session"
-            Accessible.name: "What are you working on?"
-            background: Rectangle {
-                color: Style.fur
-                Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: Style.cell; color: Style.ink }
-                FocusRing { shown: name.activeFocus }
-            }
-            function reload() { if (text !== panel.timer.name) text = panel.timer.name }
-            Component.onCompleted: reload()
-            onVisibleChanged: reload()
-            onTextEdited: panel.timer.name = text
-            onActiveFocusChanged: activeFocus ? selectAll() : reload()
-            Keys.onReturnPressed: { panel.go(); main.forceActiveFocus() }
-            Keys.onEnterPressed: { panel.go(); main.forceActiveFocus() }
-            Connections {
-                target: panel.timer
-                function onChanged() { if (!name.activeFocus) name.reload() }
-            }
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+            text: panel.timer.typeName
+            Accessible.role: Accessible.StaticText
+            Accessible.name: text
+            Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: Style.cell; color: Style.ink }
         }
         PixelText {
             objectName: "message"
@@ -166,7 +149,7 @@ Item {
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
             text: ({skip: "Skip this session?", reset: "Reset this session?", over: "Start over?", quit: "Quit the app?", end: "Time’s up!",
-                    log: "Log this session?", sure: "Skip without logging?"})[panel.ask] ?? panel.timer.name
+                    log: "Log this session?", sure: "Skip without logging?"})[panel.ask] ?? panel.timer.typeName
             Accessible.role: panel.ask ? Accessible.AlertMessage : Accessible.StaticText
             Accessible.name: text
         }

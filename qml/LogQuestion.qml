@@ -13,17 +13,6 @@ Column {
     Accessible.role: Accessible.Dialog
     Accessible.name: "Log this session?"
 
-    PixelText { text: "Name"; height: Style.px(27) }
-    PixelField {
-        objectName: "logName"
-        width: parent.width
-        placeholderText: question.timer.typeName
-        Accessible.name: "Session name"
-        Component.onCompleted: text = question.timer.typedName
-        onTextEdited: question.timer.typedName = text
-        onAccepted: question.logIt()
-    }
-    Item { width: 1; height: Style.px(8) }
     PixelText { text: "Note"; height: Style.px(27) }
     PixelField {
         id: note

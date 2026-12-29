@@ -68,7 +68,7 @@ void PanelTimer::updateTime()
 {
     const int left = m_timer->left();
     QString text = m_timer->state() == "asking" ? tr("Log this session?")
-        : QString("%1, %2:%3").arg(m_timer->name()).arg(left / 60, 2, 10, QChar('0')).arg(left % 60, 2, 10, QChar('0'));
+        : QString("%1, %2:%3").arg(m_timer->typeName()).arg(left / 60, 2, 10, QChar('0')).arg(left % 60, 2, 10, QChar('0'));
     if (m_timer->state() == "paused")
         text += tr(", paused");
     if (text == m_text)

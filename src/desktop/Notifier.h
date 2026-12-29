@@ -12,8 +12,8 @@ public:
     struct Text {
         QString title, body;
     };
-    static Text textFor(const QString &type, const QString &name, const QString &next);
-    void sessionEnded(const QString &type, const QString &name, const QString &next);
+    static Text textFor(const QString &type, const QString &next);
+    void sessionEnded(const QString &type, const QString &next);
 
 signals:
     void clicked();

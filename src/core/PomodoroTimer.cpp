@@ -62,18 +62,9 @@ void PomodoroTimer::check()
         emit ticked();
         return;
     }
-    const QString type = m_now.type, name = this->name();
+    const QString type = m_now.type;
     finish(true);
-    emit ended(type, name, over > LateMs);
-}
-
-void PomodoroTimer::setName(const QString &name)
-{
-    const QString text = name.simplified();
-    if (m_now.state != "ready" || text == m_now.name)
-        return;
-    m_now.name = text == typeName() ? QString() : text;
-    emit changed();
+    emit ended(type, over > LateMs);
 }
 
 void PomodoroTimer::setMinutes(int minutes)
@@ -168,7 +159,6 @@ void PomodoroTimer::finish(bool full)
     m_now.endedAt = full ? m_now.endsAt : now();
     m_now.endsAt = 0;
     m_now.gum = gum;
-    m_now.typedName = name();
     m_now.typedNote.clear();
     m_now.state = "asking";
     update();
@@ -178,11 +168,9 @@ void PomodoroTimer::answer(bool log)
 {
     if (m_now.state != "asking")
         return;
-    if (log) {
-        const QString typed = m_now.typedName.simplified();
+    if (log)
         emit logged(QDateTime::fromMSecsSinceEpoch(m_now.startedAt), QDateTime::fromMSecsSinceEpoch(m_now.endedAt),
-                    typeName(), typed.isEmpty() ? typeName() : typed, m_now.typedNote.simplified());
-    }
+                    typeName(), m_now.typedNote.simplified());
     next(false);
 }
 
@@ -191,14 +179,6 @@ void PomodoroTimer::setAsks(bool asks)
     m_asks = asks;
     if (!asks)
         answer(false);
-}
-
-void PomodoroTimer::setTypedName(const QString &name)
-{
-    if (m_now.state != "asking" || name == m_now.typedName)
-        return;
-    m_now.typedName = name;
-    emit changed();
 }
 
 void PomodoroTimer::setTypedNote(const QString &note)

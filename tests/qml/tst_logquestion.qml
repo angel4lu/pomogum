@@ -71,7 +71,6 @@ Item {
         }
 
         function test_logWithEnter() {
-            timer.name = "Papers"
             end()
             compare(message(), "Log this session?")
             compare(focused(), "Optional")
@@ -79,13 +78,20 @@ Item {
             verify(!item("gear").enabled)
             verify(item("more").enabled)
             type("two done")
+            verify(!item("logName"))
+            keyClick(Qt.Key_Tab)
+            compare(focused(), "Log it")
+            keyClick(Qt.Key_Tab)
+            compare(focused(), "Skip it")
             keyClick(Qt.Key_Tab, Qt.ShiftModifier)
-            compare(item("logName").text, "Papers")
-            keyClick(Qt.Key_A, Qt.ControlModifier)
-            type("Key papers")
+            keyClick(Qt.Key_Tab, Qt.ShiftModifier)
+            compare(focused(), "Optional")
+            keyClick(Qt.Key_Tab, Qt.ShiftModifier)          // before the note comes a button, nothing to type in
+            verify(root.Window.activeFocusItem.placeholderText === undefined)
+            keyClick(Qt.Key_Tab)
             keyClick(Qt.Key_Return)
             wait(1)
-            verify(bench.read().includes("- 10:42-11:07 · Focus · Key papers · two done\n"), bench.read())
+            verify(bench.read().includes("- 10:42-11:07 · Focus · Focus · two done\n"), bench.read())
             compare(timer.state, "ready")
             compare(focused(), "Start")
             compare(main.view, "")
@@ -139,7 +145,6 @@ Item {
             timer.skip()
             wait(1)
             compare(message(), "Log this session?")
-            compare(item("logName").text, "Short break")
         }
         function test_replacesListAndSettings() {
             for (const panel of ["list", "settings"]) {
@@ -158,7 +163,6 @@ Item {
         }
         function test_questionWaitsForTheList() {
             bench.today.day.addTask("Read")
-            timer.name = "Papers"
             end()
             type("two done")
             press("Show tasks")
@@ -177,7 +181,7 @@ Item {
             compare(item("logNote").text, "two done")
             keyClick(Qt.Key_Return)
             wait(1)
-            verify(bench.read().includes("- 10:42-11:07 · Focus · Papers · two done\n"), bench.read())
+            verify(bench.read().includes("- 10:42-11:07 · Focus · Focus · two done\n"), bench.read())
             verify(bench.read().includes("- [ ] Tea"), bench.read())
             compare(bench.today.day.doneCount, 1)
             compare(main.view, "list")

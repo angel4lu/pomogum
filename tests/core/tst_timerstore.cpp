@@ -2,6 +2,7 @@
 #include "core/TimerStore.h"
 
 #include <QTemporaryDir>
+#include <QSignalSpy>
 #include <QTest>
 
 class TestTimerStore : public QObject
@@ -47,13 +48,11 @@ private slots:
 
     void crashWhileRunning()
     {
-        timer->setName("Papers");
         timer->setMinutes(40);
         timer->start();
         time = time.addSecs(600);
         open();
         QCOMPARE(timer->state(), "running");
-        QCOMPARE(timer->name(), "Papers");
         QCOMPARE(timer->left(), 30 * 60);
     }
 
@@ -101,14 +100,12 @@ private slots:
         open();  // it ended while the app was closed
         QCOMPARE(timer->state(), "asking");
         QCOMPARE(timer->span(), "09:00 to 09:25");
-        timer->setTypedName("Papers");
         timer->setTypedNote("two done");
         store->save();
         time = time.addDays(1);
         open();
         QCOMPARE(timer->state(), "asking");
         QCOMPARE(timer->span(), "09:00 to 09:25");
-        QCOMPARE(timer->typedName(), "Papers");
         QCOMPARE(timer->typedNote(), "two done");
         QCOMPARE(timer->focusDone(), 1);
         asks = false;  // the log was turned off meanwhile
@@ -117,10 +114,50 @@ private slots:
         QCOMPARE(timer->type(), "short");
     }
 
-    void nameIsSavedSoon()
+    void theNoteIsSavedSoon()
     {
-        timer->setName("Thesis");
-        QTRY_COMPARE_WITH_TIMEOUT(TimerStore::read(file()).name, "Thesis", 2000);
+        asks = true;
+        open();
+        timer->start();
+        time = time.addSecs(1500);
+        timer->check();
+        timer->setTypedNote("two done");
+        QTRY_COMPARE_WITH_TIMEOUT(TimerStore::read(file()).typedNote, "two done", 2000);
+        QFile f(file());
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        const QByteArray saved = f.readAll();
+        QVERIFY(!saved.contains("\"name\"") && !saved.contains("typedName"));
+    }
+
+    // Version 0.3 let the user name a session. The name is dropped, the rest stays.
+    void filesWithNames()
+    {
+        const QByteArray names = "'name': 'Papers', 'typedName': 'Key papers', 'typedNote': 'two done'}";
+        write(json("{'state': 'ready', 'type': 'short', 'minutes': 7, 'focusDone': 2, 'gum': true, " + names));
+        open();
+        QCOMPARE(timer->type(), "short");
+        QCOMPARE(timer->minutes(), 7);
+        QCOMPARE(timer->focusDone(), 2);
+        QVERIFY(timer->gum());
+
+        const qint64 now = time.toMSecsSinceEpoch();
+        write(json("{'state': 'running', 'type': 'focus', 'minutes': 25, 'startedAt': " + QByteArray::number(now - 600000)
+                   + ", 'endsAt': " + QByteArray::number(now + 900000) + ", " + names));
+        open();
+        QCOMPARE(timer->state(), "running");
+        QCOMPARE(timer->left(), 15 * 60);
+
+        write(json("{'state': 'asking', 'type': 'focus', 'minutes': 25, 'startedAt': " + QByteArray::number(now - 1500000)
+                   + ", 'endedAt': " + QByteArray::number(now) + ", 'focusDone': 1, " + names));
+        asks = true;
+        open();
+        QCOMPARE(timer->state(), "asking");
+        QCOMPARE(timer->span(), "08:35 to 09:00");
+        QCOMPARE(timer->typedNote(), "two done");
+        QSignalSpy logged(timer.get(), &PomodoroTimer::logged);
+        timer->answer(true);
+        QCOMPARE(logged[0][2].toString(), "Focus");
+        QCOMPARE(logged[0][3].toString(), "two done");
     }
 
     void damagedFile_data()

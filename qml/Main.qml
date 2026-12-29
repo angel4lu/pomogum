@@ -253,7 +253,7 @@ Item {
     }
     Connections {
         target: main.timer
-        function onEnded(type, name, late) {
+        function onEnded(type, late) {
             main.ask = ""          // whatever was asked, the session is over
             if (type === "focus" && !late && !main.desk.reducedMotion)
                 main.pop()

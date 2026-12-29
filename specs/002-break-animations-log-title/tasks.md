@@ -91,18 +91,18 @@
 
 ### Tests
 
-- [ ] T021 [P] [US3] Change `tests/core/tst_timer.cpp`: remove the checks of typed names; a logged session is announced with its type, its real times and its note
-- [ ] T022 [P] [US3] Change `tests/core/tst_timerstore.cpp`: the state file has no `name` and no `typedName`; an old file that has them is read, and "all other values are kept", for a waiting, a running and an asking session, with the typed note
-- [ ] T023 [P] [US3] Change `tests/qml/tst_timer.qml` and `tests/qml/tst_logquestion.qml`: Tab never reaches the word under the clock and a click on it changes nothing; clicking the clock still changes the time; the log question has no `logName`, the note has the keyboard when it opens, and Tab reaches only the note, Log it, Skip it and the buttons outside the question that are reachable today; Enter logs `- 10:42-11:07 · Focus · Focus · two done`; the note survives the task list, Skip it with Go back, and a restart; the question isn't taller than before
+- [X] T021 [P] [US3] Change `tests/core/tst_timer.cpp`: remove the checks of typed names; a logged session is announced with its type, its real times and its note
+- [X] T022 [P] [US3] Change `tests/core/tst_timerstore.cpp`: the state file has no `name` and no `typedName`; an old file that has them is read, and "all other values are kept", for a waiting, a running and an asking session, with the typed note
+- [X] T023 [P] [US3] Change `tests/qml/tst_timer.qml` and `tests/qml/tst_logquestion.qml`: Tab never reaches the word under the clock and a click on it changes nothing; clicking the clock still changes the time; the log question has no `logName`, the note has the keyboard when it opens, and Tab reaches only the note, Log it, Skip it and the buttons outside the question that are reachable today; Enter logs `- 10:42-11:07 · Focus · Focus · two done`; the note survives the task list, Skip it with Go back, and a restart; the question isn't taller than before
 
 ### Implementation
 
-- [ ] T024 [US3] Remove `name`, `typedName` and everything that sets them from `src/core/PomodoroTimer.h` and `src/core/PomodoroTimer.cpp`; the signals `ended` and `logged` lose their name
-- [ ] T025 [US3] Remove both keys from `src/core/TimerStore.cpp`; unknown keys in old files are ignored. T022 passes
-- [ ] T026 [US3] In `src/core/Today.h` and `src/core/Today.cpp`, `logSession` takes the type, the times and the note, and writes the type as the name. The file format doesn't change. Update the calls in `src/main.cpp`, `tests/qml/main.cpp` and `tests/core/tst_logfile.cpp`; keep a test there that old lines with a name are read and stay as they are
-- [ ] T027 [P] [US3] Show the type in `src/desktop/PanelTimer.cpp`, `src/desktop/Notifier.h` and `src/desktop/Notifier.cpp`, with the texts in contracts/desktop.md. Update `tests/desktop/tst_paneltimer.cpp`
-- [ ] T028 [US3] In `qml/TimerPanel.qml`, turn the field under the clock into plain text with the same place, font, size and line; it takes no keyboard and no mouse. In `qml/LogQuestion.qml`, remove the Name label, its field and the gap below. T021 and T023 pass
-- [ ] T029 [US3] Compare the starting screen before and after with two screenshots: no pixel differs. Compare the log question with page 36, option A. Do checks 5–7 and 13 of quickstart.md
+- [X] T024 [US3] Remove `name`, `typedName` and everything that sets them from `src/core/PomodoroTimer.h` and `src/core/PomodoroTimer.cpp`; the signals `ended` and `logged` lose their name
+- [X] T025 [US3] Remove both keys from `src/core/TimerStore.cpp`; unknown keys in old files are ignored. T022 passes
+- [X] T026 [US3] In `src/core/Today.h` and `src/core/Today.cpp`, `logSession` takes the type, the times and the note, and writes the type as the name. The file format doesn't change. Update the calls in `src/main.cpp`, `tests/qml/main.cpp` and `tests/core/tst_logfile.cpp`; keep a test there that old lines with a name are read and stay as they are
+- [X] T027 [P] [US3] Show the type in `src/desktop/PanelTimer.cpp`, `src/desktop/Notifier.h` and `src/desktop/Notifier.cpp`, with the texts in contracts/desktop.md. Update `tests/desktop/tst_paneltimer.cpp`
+- [X] T028 [US3] In `qml/TimerPanel.qml`, turn the field under the clock into plain text with the same place, font, size and line; it takes no keyboard and no mouse. In `qml/LogQuestion.qml`, remove the Name label, its field and the gap below. T021 and T023 pass
+- [X] T029 [US3] Compare the starting screen before and after with two screenshots: no pixel differs. Compare the log question with page 36, option A. Do checks 5–7 and 13 of quickstart.md
 
 **Checkpoint**: sessions have no names; the log file reads as before.
 

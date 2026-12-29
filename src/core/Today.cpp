@@ -51,12 +51,12 @@ void Today::dayChanged(QDate, QDate to)
     m_log.load(to);
 }
 
-void Today::logSession(const QDateTime &start, const QDateTime &end, const QString &typeName, const QString &name, const QString &note)
+void Today::logSession(const QDateTime &start, const QDateTime &end, const QString &typeName, const QString &note)
 {
     if (m_log.state() == LogFile::Off)
         return;
     m_clock.check();
-    const SessionData session{start.toString("HH:mm"), end.toString("HH:mm"), typeName, LogFormat::clean(name), LogFormat::clean(note)};
+    const SessionData session{start.toString("HH:mm"), end.toString("HH:mm"), typeName, typeName, LogFormat::clean(note)};  // it is named after its type
     const QDate date = DayClock::dateAt(start, m_settings->dayStart());
     if (date == m_clock.date())
         m_day.addSession(session);

@@ -19,16 +19,16 @@ Notifier::Notifier(const QString &appId, QObject *parent) : QObject(parent), m_a
     bus.connect(Service, Path, Service, "ActionInvoked", this, SLOT(invoked(uint, QString)));
 }
 
-Notifier::Text Notifier::textFor(const QString &type, const QString &name, const QString &next)
+Notifier::Text Notifier::textFor(const QString &type, const QString &next)
 {
     if (type != "focus")
         return {tr("Break’s over"), tr("Ready for the next focus session.")};
-    return {tr("Time’s up!"), tr("“%1” is done. Next: %2.").arg(name, PomodoroTimer::nameOf(next).toLower())};
+    return {tr("Time’s up!"), tr("“%1” is done. Next: %2.").arg(PomodoroTimer::nameOf(type), PomodoroTimer::nameOf(next).toLower())};
 }
 
-void Notifier::sessionEnded(const QString &type, const QString &name, const QString &next)
+void Notifier::sessionEnded(const QString &type, const QString &next)
 {
-    const Text text = textFor(type, name, next);
+    const Text text = textFor(type, next);
     // Sounds plays the app's own sound
     const QVariantMap hints{{"desktop-entry", m_appId}, {"category", "x-pomogum.ended"}, {"suppress-sound", true}};
     QDBusMessage call = method("Notify");

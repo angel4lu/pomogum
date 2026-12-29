@@ -25,7 +25,7 @@ public:
     Q_INVOKABLE void keepLog(bool on);
     Q_INVOKABLE void chooseLog(const QString &file);
     // Saves a session under the day it started, right away.
-    void logSession(const QDateTime &start, const QDateTime &end, const QString &typeName, const QString &name, const QString &note);
+    void logSession(const QDateTime &start, const QDateTime &end, const QString &typeName, const QString &note);
     Q_INVOKABLE bool hasUnsaved() const { return m_log.hasUnsaved(); }
     Q_INVOKABLE bool saveNow() { return m_log.flush(); }
 
